@@ -21,6 +21,7 @@
             --green: #22c55e;
             --blue: #60a5fa;
             --amber: #f59e0b;
+            --red: #ef4444;
         }
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
         body {
@@ -175,7 +176,50 @@
             text-align: center;
             font-weight: bold;
             margin-bottom: 12px;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
+        }
+        .aed-banner {
+            background: rgba(37, 99, 235, 0.16);
+            border: 1px solid var(--blue);
+            color: #dbeafe;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+        .aed-banner.shock {
+            background: rgba(239, 68, 68, 0.22);
+            border-color: var(--red);
+            color: #fecaca;
+            animation: pulse 1s infinite;
+        }
+        .aed-info {
+            font-size: 0.92rem;
+            line-height: 1.35;
+        }
+        .aed-info strong {
+            display: block;
+            font-size: 0.98rem;
+            letter-spacing: 0.5px;
+        }
+        .aed-timer {
+            font-family: monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--amber);
+            flex-shrink: 0;
+        }
+        .shock-btn {
+            background: var(--red);
+            border: 1px solid #fca5a5;
+            color: #ffffff;
+            padding: 8px 12px;
+            font-size: 0.9rem;
+            box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
+            flex-shrink: 0;
         }
         .log-wrapper {
             position: relative;
@@ -352,6 +396,15 @@
         Atemgeraeusch laeuft: <span id="rrCountdown">10</span>s
     </div>
 
+    <div class="aed-banner hidden" id="aedBanner">
+        <div class="aed-info">
+            <strong id="aedTitle">AED-MODUS AKTIV</strong>
+            <span id="aedSub">Zyklus laeuft...</span>
+        </div>
+        <button class="shock-btn hidden" id="shockBtn" type="button" onclick="deliverAedShock()">SCHOCK</button>
+        <div class="aed-timer" id="aedTimer">02:00</div>
+    </div>
+
     <div class="card">
         <div class="status-bar">
             <div class="mic-dot" id="micDot"></div>
@@ -398,13 +451,14 @@
             <span class="badge">Patient ansprechen</span>
             <span class="badge">Kein Blut, keine Wunde (1-5)</span>
             <span class="badge">Kein X/A/B/C/D/E Problem | [X-E] Problem versorgt / erkannt, weiter mit [A-E]</span><br>
-            <strong>Inspektion & Akustik:</strong><br>
+            <strong>Inspektion & Akustik (B–E):</strong><br>
             <span class="badge">Oberkoerper / Ruecken / Leiste checken (10-30s)</span>
             <span class="badge">Atemfrequenz / Pulsoximeter / Lunge</span>
             <span class="badge">Puls / Blutdruck / Recap Zeit / BZ / Pupillenreaktion</span><br>
-            <strong>Massnahmen & Ende:</strong><br>
+            <strong>Massnahmen & Reanimation:</strong><br>
             <span class="badge">Manueller Druck → Tourniquet / Druckverband / Tamponade / Chest Seal</span>
             <span class="badge">Guedel / Wendl / Larynxtubus / i-gel / Seitenlage</span>
+            <span class="badge">Herzdruckmassage starten / 30 zu 2 / AED holen / AED angelegt / Kein AED / Schock abgeben</span>
             <span class="badge">Sauerstoff [X] Liter / Oberkoerper hoch / Schocklage / Notarzt</span>
             <span class="badge">Uebergabe an den RTW / Uebergabe fertig</span>
         </div>
@@ -428,12 +482,17 @@
         </div>
 
         <div class="guide-section">
-            <h3>2. Besonderheiten im xABCDE-Ablauf</h3>
+            <h3>2. Besonderheiten im xABCDE- & Reanimations-Ablauf</h3>
             <ul>
                 <li><strong>Blood-Sweep (x):</strong> Taste den Patienten systematisch ab und sage 5× <em>„Kein Blut, keine Wunde“</em> (Hals, beide Arme, beide Beine). Versteckte Blutungen werden erst dadurch ausgeloest!</li>
-                <li><strong>Ebenen aktiv abschliessen:</strong> Beende jede Ebene ausdruecklich mit <em>„Kein [X–E]-Problem“</em> oder <em>„[X–E]-Problem versorgt, weiter mit [A–E]“</em>, damit die Status-Pills gruen werden.</li>
-                <li><strong>Echtzeit-Checks:</strong> Die Inspektion von Oberkoerper/Ruecken/Leiste dauert <strong>10–30 Sekunden</strong>. Bei <em>„Atemfrequenz“</em> hoerst du 10 Sekunden lang Atemzuege zum Mitzahlen (Ergebnis danach × 6 nennen).</li>
-                <li><strong>90-Sekunden-Timer:</strong> Ohne kritische Basismassnahme verschlechtert sich der Patient nach 90 Sekunden sichtbar.</li>
+                <li><strong>Reanimation & smarter AED:</strong>
+                    <ul>
+                        <li><em>Kein AED-Trainer dabei?</em> Sage <strong>„AED holen“</strong> → nach 20–40s bringt dein Buddy den AED und dein Smartphone uebernimmt akustisch Analyse, Schockempfehlung und 2-Minuten-Timer (oder meldet, dass kein AED vor Ort ist).</li>
+                        <li><em>Eigener AED-Trainer vor dir?</em> Sage <strong>„AED angelegt“</strong> oder <strong>„Elektroden geklebt“</strong> → das Handy bleibt leise, damit sich die Geraete nicht stoeren, und startet den 2-Minuten-Zyklus.</li>
+                        <li><em>Kein AED verfuegbar?</em> Sage <strong>„Kein AED“</strong> und reanimiere durchgehend im Wechsel 30:2 bis der RTW eintrifft.</li>
+                    </ul>
+                </li>
+                <li><strong>Thorax-Check erst bei B:</strong> Die Suche nach Stich- oder Schusswunden startest du gezielt unter <strong>B</strong> (<em>„Oberkoerper und Ruecken checken“</em>, dauert 10–30 Sekunden).</li>
             </ul>
         </div>
 
@@ -499,6 +558,13 @@ var waitingForRRCount = false, expectedRR = 16, mode = "idle", handoverTranscrip
 var recognition = null, isSpeaking = false, audioCtx = null;
 var buddyVoice = null, moderatorVoice = null;
 
+// Reanimation, AED & RTW State
+var isReanimation = false, cprStarted = false, ventilationStarted = false;
+var aedMode = "none"; // "none" | "fetching" | "virtual" | "physical"
+var aedFetchTimer = null, aedCycleInterval = null, aedCycleSeconds = 120;
+var aedShockRecommended = false, aedShockCount = 0, aedAnalysisCount = 0;
+var rtwArrivalTimer = null, rtwArrived = false;
+
 function loadVoices() {
     if (!('speechSynthesis' in window)) return;
     var voices = window.speechSynthesis.getVoices() || [];
@@ -543,6 +609,7 @@ function normalizeText(str) {
         .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
         .replace(/[-.,!?;:]/g, " ").replace(/\s+/g, " ").trim();
     clean = clean.replace(/\b(tour|tor|tuer|tur)\s+(ni|ne|nie|nik\w*|nek\w*|ket\w*)\b/g, "tourniquet");
+    clean = clean.replace(/\b(a\s+e\s+d|a\s+ed|ae\s+d)\b/g, "aed");
     return clean;
 }
 
@@ -559,6 +626,23 @@ function unlockAudioContext() {
         if (!AC) return;
         if (!audioCtx) audioCtx = new AC();
         if (audioCtx.state === 'suspended') audioCtx.resume();
+    } catch (e) {}
+}
+
+function playAedTone(freq, durationMs) {
+    try {
+        unlockAudioContext();
+        if (!audioCtx) return;
+        var osc = audioCtx.createOscillator();
+        var gain = audioCtx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.value = freq || 880;
+        gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + (durationMs / 1000));
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + (durationMs / 1000));
     } catch (e) {}
 }
 
@@ -596,22 +680,131 @@ function speak(text, type, callback) {
 
         if (type === "buddy") {
             if (buddyVoice) u.voice = buddyVoice;
-            u.pitch = 0.80;
-            u.rate = 0.96;
+            u.pitch = 0.85;
+            u.rate = 0.97;
         } else {
             if (moderatorVoice) u.voice = moderatorVoice;
-            u.pitch = 1.06;
+            u.pitch = 1.05;
             u.rate = 1.08;
         }
 
         u.onend = function() { clearTimeout(speakFallbackTimer); isSpeaking = false; if (callback) callback(); };
         u.onerror = function() { clearTimeout(speakFallbackTimer); isSpeaking = false; if (callback) callback(); };
         window.speechSynthesis.speak(u);
-        speakFallbackTimer = setTimeout(function() { isSpeaking = false; }, Math.min(4500, Math.max(1600, text.length * 60)));
+        speakFallbackTimer = setTimeout(function() { isSpeaking = false; }, Math.min(4800, Math.max(1600, text.length * 60)));
     } catch (e) {
         isSpeaking = false;
         if (callback) callback();
     }
+}
+
+function resetAedState() {
+    clearTimeout(aedFetchTimer);
+    clearInterval(aedCycleInterval);
+    clearTimeout(rtwArrivalTimer);
+    rtwArrivalTimer = null;
+    rtwArrived = false;
+    aedMode = "none";
+    aedCycleSeconds = 120;
+    aedShockRecommended = false;
+    aedShockCount = 0;
+    aedAnalysisCount = 0;
+    var banner = document.getElementById('aedBanner');
+    var shockBtn = document.getElementById('shockBtn');
+    if (banner) {
+        banner.classList.add('hidden');
+        banner.classList.remove('shock');
+    }
+    if (shockBtn) shockBtn.classList.add('hidden');
+}
+
+function formatSec(sec) {
+    return String(Math.floor(sec / 60)).padStart(2, '0') + ":" + String(sec % 60).padStart(2, '0');
+}
+
+function startAedCycleTimer(silentPhysical) {
+    clearInterval(aedCycleInterval);
+    aedCycleSeconds = 120;
+    var banner = document.getElementById('aedBanner');
+    var titleEl = document.getElementById('aedTitle');
+    var subEl = document.getElementById('aedSub');
+    var timerEl = document.getElementById('aedTimer');
+    var shockBtn = document.getElementById('shockBtn');
+
+    banner.classList.remove('hidden', 'shock');
+    shockBtn.classList.add('hidden');
+    timerEl.textContent = formatSec(aedCycleSeconds);
+
+    if (silentPhysical) {
+        titleEl.textContent = "EIGENER AED-TRAINER AKTIV";
+        subEl.textContent = "App-Sprachausgabe stumm – naechste Analyse in:";
+    } else {
+        titleEl.textContent = "SMARTPHONE-AED AKTIV";
+        subEl.textContent = "CPR fortsetzen – naechste Analyse in:";
+    }
+
+    aedCycleInterval = setInterval(function() {
+        if (mode !== "active") { clearInterval(aedCycleInterval); return; }
+        aedCycleSeconds--;
+        if (aedCycleSeconds > 0) {
+            timerEl.textContent = formatSec(aedCycleSeconds);
+        } else {
+            clearInterval(aedCycleInterval);
+            timerEl.textContent = "00:00";
+            if (silentPhysical) {
+                addLog("2-Minuten-Zyklus um – auf eigenen AED-Trainer achten!", "buddy");
+            } else {
+                runVirtualAedAnalysis();
+            }
+        }
+    }, 1000);
+}
+
+function runVirtualAedAnalysis() {
+    if (mode !== "active" || aedMode !== "virtual") return;
+    aedAnalysisCount++;
+    var banner = document.getElementById('aedBanner');
+    var titleEl = document.getElementById('aedTitle');
+    var subEl = document.getElementById('aedSub');
+    var shockBtn = document.getElementById('shockBtn');
+
+    banner.classList.remove('hidden', 'shock');
+    shockBtn.classList.add('hidden');
+    titleEl.textContent = "AED: ANALYSE LAEUFT";
+    subEl.textContent = "Patient nicht beruehren!";
+    playAedTone(660, 300);
+
+    speak("AED: Herzrhythmus wird analysiert. Patient nicht beruehren!", "app", function() {
+        setTimeout(function() {
+            if (mode !== "active" || aedMode !== "virtual") return;
+            aedShockRecommended = aedAnalysisCount === 1 ? (Math.random() < 0.75) : (Math.random() < 0.45);
+            if (aedShockRecommended) {
+                banner.classList.add('shock');
+                shockBtn.classList.remove('hidden');
+                titleEl.textContent = "AED: SCHOCK EMPFOHLEN!";
+                subEl.textContent = "Alle weg! Sage 'Schock abgeben' oder druecke SCHOCK.";
+                playAedTone(980, 600);
+                speak("AED: Schock empfohlen. Geraet laedt. Alle weg vom Patienten! Schock jetzt abgeben!", "alert");
+            } else {
+                titleEl.textContent = "AED: KEIN SCHOCK EMPFOHLEN";
+                subEl.textContent = "Sofort mit Herzdruckmassage fortfahren!";
+                playAedTone(520, 350);
+                speak("AED: Kein Schock empfohlen. Sofort mit der Herzdruckmassage fortfahren!", "app");
+                startAedCycleTimer(false);
+            }
+        }, 2500);
+    });
+}
+
+function deliverAedShock() {
+    if (aedMode !== "virtual" || !aedShockRecommended) return;
+    aedShockRecommended = false;
+    aedShockCount++;
+    interventionDone = true;
+    playAedTone(1200, 450);
+    addLog("AED-Schock #" + aedShockCount + " abgegeben!", "buddy");
+    speak("Schock abgegeben. Sofort mit der Herzdruckmassage fortfahren!", "app");
+    startAedCycleTimer(false);
 }
 
 function playBreathingAudio(rrPerMin, soundType) {
@@ -703,7 +896,9 @@ function startScenario() {
         }
         toggleGuide(false);
         loadVoices();
+        resetAedState();
         clearTimeout(thoraxSearchTimer); clearTimeout(speakFallbackTimer);
+
         var pool = [];
         for (var i = 0; i < SCENARIOS.length; i++) {
             var w = weights[SCENARIOS[i].id] || 1;
@@ -711,11 +906,14 @@ function startScenario() {
         }
         currentScenario = pool[Math.floor(Math.random() * pool.length)] || SCENARIOS[0];
         interventionDone = false; isWorse = false; waitingForRRCount = false;
+        isReanimation = !!currentScenario.reanimation;
+        cprStarted = false; ventilationStarted = false;
+
         schemaDone = { x: false, a: false, b: false, c: false, d: false, e: false };
         updateSchemaPills();
 
         airwayBlocked = !!currentScenario.a_problem;
-        hiddenBleedActive = Math.random() < 0.40;
+        hiddenBleedActive = !isReanimation && (Math.random() < 0.40);
         hiddenBleedStep = Math.floor(Math.random() * 5) + 1;
         bloodSweepCount = 0; hiddenBleedFound = false; hiddenBleedManualPressure = false; hiddenBleedTreated = false;
 
@@ -728,7 +926,7 @@ function startScenario() {
         ];
         hiddenBleedLocation = bleedLocs[hiddenBleedStep - 1];
 
-        hiddenThoraxActive = !hiddenBleedActive && currentScenario.id !== "pneumo" && (Math.random() < 0.35);
+        hiddenThoraxActive = !isReanimation && !hiddenBleedActive && currentScenario.id !== "pneumo" && (Math.random() < 0.35);
         hiddenThoraxType = Math.random() < 0.5 ? "open_wound" : "tension_pneumo";
         var thoraxSites = [
             "an der rechten vorderen Brustwand unterhalb des Schluesselbeins",
@@ -767,8 +965,17 @@ function updateTimer() {
     document.getElementById('timer').textContent = String(Math.floor(elapsed / 60)).padStart(2, '0') + ":" + String(elapsed % 60).padStart(2, '0');
     if (elapsed === 90 && !interventionDone && !isWorse && mode === "active") {
         isWorse = true;
-        addLog("90 Sekunden ohne kritische Intervention - Verschlechterung!", "alert");
-        speak("Achtung, der Zustand des Patienten verschlechtert sich sichtbar.", "alert");
+        if (!isReanimation && currentScenario.canArrest && Math.random() < 0.55) {
+            isReanimation = true;
+            addLog("90 Sekunden ohne Basismassnahme – KREISLAUFSTILLSTAND!", "alert");
+            speak("Achtung! Der Patient verliert das Bewusstsein und atmet nicht mehr normal. Kreislaufstillstand – starte sofort die Reanimation!", "alert");
+        } else if (isReanimation) {
+            addLog("90 Sekunden ohne Reanimationsbeginn – kritischer Zeitverlust!", "alert");
+            speak("Achtung, noch keine Herzdruckmassage eingeleitet – sofort mit der Reanimation beginnen!", "alert");
+        } else {
+            addLog("90 Sekunden ohne kritische Intervention - Verschlechterung!", "alert");
+            speak("Achtung, der Zustand des Patienten verschlechtert sich sichtbar.", "alert");
+        }
     }
 }
 
@@ -846,7 +1053,104 @@ function processCommand(cmd) {
         }
     }
 
+    // Reanimations- & AED-Sprachbefehle
+    if (hasAny(clean, ["herzdruckmassage", "thoraxkompression", "kompression", "reanimation", "cpr", "druecken"])) {
+        isReanimation = true;
+        cprStarted = true;
+        if (!interventionDone) {
+            interventionDone = true;
+            addLog("Kritische Basismassnahme (HERZDRUCKMASSAGE) bestaetigt!", "buddy");
+        }
+        if (!rtwArrivalTimer && !rtwArrived) {
+            var rtwEtaSec = Math.floor(Math.random() * 181) + 180; // 3 bis 6 Minuten
+            addLog("RTW-Anfahrt laeuft im Hintergrund (ETA ca. " + Math.round(rtwEtaSec / 60) + " Min.).", "buddy");
+            rtwArrivalTimer = setTimeout(function() {
+                if (mode !== "active") return;
+                rtwArrived = true;
+                addLog("RTW ist vor Ort eingetroffen (Uebergabe jederzeit per Sprachbefehl moeglich).", "alert");
+                speak("Info vom Buddy: Der Rettungswagen ist gerade eingetroffen. Sage 'Uebergabe an den RTW', sobald du bereit bist – oder arbeite noch weiter.", "buddy");
+            }, rtwEtaSec * 1000);
+        }
+        speak("Verstanden, Herzdruckmassage laeuft mit 100 bis 120 pro Minute, Drucktiefe 5 bis 6 Zentimeter.", "buddy");
+        return;
+    }
+
+    if (hasAny(clean, ["30 zu 2", "30 2", "beatmung", "beatmen", "beutel", "maske"])) {
+        ventilationStarted = true;
+        if (isReanimation && !interventionDone) {
+            interventionDone = true;
+            addLog("Kritische Basismassnahme (BEATMUNG) bestaetigt!", "buddy");
+        }
+        speak("Verstanden, Beatmung im Wechsel 30 zu 2 beziehungsweise kontinuierlich bei gesichertem Atemweg.", "buddy");
+        return;
+    }
+
+    if (hasAny(clean, ["schock abgeben", "schock ausloesen", "schock druecken", "alle weg"])) {
+        if (aedMode === "virtual" && aedShockRecommended) {
+            deliverAedShock();
+        } else if (aedMode === "physical") {
+            aedShockCount++;
+            addLog("Schock am physischen AED-Trainer dokumentiert.", "buddy");
+            speak("Verstanden, Schockabgabe dokumentiert, direkt weiter mit der Herzdruckmassage.", "buddy");
+        } else {
+            speak("Aktuell ist kein Schock vom AED freigegeben.", "buddy");
+        }
+        return;
+    }
+
+    if (hasAny(clean, ["aed", "defibrillator", "defi", "elektroden"])) {
+        // Variante 3: Bewusst ohne AED trainieren ("Kein AED", "Ohne AED")
+        if (hasAny(clean, ["kein aed", "keinen aed", "ohne aed", "kein defi", "ohne defi"])) {
+            clearTimeout(aedFetchTimer);
+            aedMode = "none";
+            addLog("Reanimation ohne AED bis zum Eintreffen des RTW.", "buddy");
+            speak("Verstanden, kein AED verfuegbar – wir reanimieren durchgehend im Wechsel 30 zu 2 bis der RTW eintrifft.", "buddy");
+            return;
+        }
+        // Variante 1: Physischer AED-Trainer liegt vor dir ("AED angelegt", "Elektroden geklebt")
+        if (hasAny(clean, ["angelegt", "geklebt", "aufgeklebt", "angeschaltet", "eingeschaltet", "bereit", "analyse"])) {
+            clearTimeout(aedFetchTimer);
+            aedMode = "physical";
+            if (isReanimation && !interventionDone) interventionDone = true;
+            addLog("Physischer AED-Trainer erkannt – Smartphone-AED bleibt stumm, 2-Minuten-Timer gestartet.", "buddy");
+            speak("Verstanden, AED angelegt. Ich halte den Funk frei fuer deinen AED-Trainer und starte den 2-Minuten-Timer.", "buddy");
+            startAedCycleTimer(true);
+            return;
+        }
+        // Variante 2: Kein AED vor dir -> Buddy / Ersthelfer soll einen AED holen
+        if (hasAny(clean, ["holen", "bringen", "besorgen", "suchen"])) {
+            if (aedMode === "fetching" || aedMode === "virtual") {
+                speak("AED ist bereits auf dem Weg beziehungsweise schon im Einsatz.", "buddy");
+                return;
+            }
+            aedMode = "fetching";
+            var fetchSec = Math.floor(Math.random() * 21) + 20; // 20 - 40 Sekunden
+            addLog("AED wird geholt (Ankunft in ca. " + fetchSec + "s)...", "buddy");
+            speak("Verstanden, AED wird geholt – fuehre solange die Herzdruckmassage fort.", "buddy");
+            clearTimeout(aedFetchTimer);
+            aedFetchTimer = setTimeout(function() {
+                if (mode !== "active" || aedMode !== "fetching") return;
+                if (Math.random() < 0.80) {
+                    aedMode = "virtual";
+                    addLog("AED eingetroffen! Starte Smartphone-AED-Simulation...", "alert");
+                    speak("AED ist da, Elektroden sind auf dem entbloessten Brustkorb geklebt!", "buddy", function() {
+                        runVirtualAedAnalysis();
+                    });
+                } else {
+                    aedMode = "none";
+                    addLog("Kein AED vor Ort verfuegbar – Reanimation ohne AED fortsetzen!", "alert");
+                    speak("Achtung, der Wandkasten ist leer – kein AED vor Ort! Fuehre die Reanimation ohne AED bis zum Eintreffen des RTW fort.", "alert");
+                }
+            }, fetchSec * 1000);
+            return;
+        }
+    }
+
     if (hasAny(clean, ["ansprech", "hoeren sie", "alles in ordnung", "hallo", "wach", "reagiert", "reaktion", "schmerzreiz", "bewusstlos"]) && clean.indexOf("bewusstsein") === -1 && clean.indexOf("pupille") === -1) {
+        if (isReanimation) {
+            speak("Patient reagiert nicht auf Ansprache und Schmerzreiz, keine normale Atmung erkennbar – reanimationspflichtig!", "alert");
+            return;
+        }
         speak(currentScenario.responsive || "Patient reagiert auf Ansprache.", "app");
         return;
     }
@@ -855,6 +1159,7 @@ function processCommand(cmd) {
         return;
     }
     if (hasAny(clean, ["atemfrequenz", "atemzuege", "auszaehlen"])) {
+        if (isReanimation) { speak("Keine normale Atmung vorhanden – Kreislaufstillstand!", "alert"); return; }
         if (airwayBlocked) { speak("Achtung, Atemwege verlegt! Keine effektiven Atemzuege hoerbar.", "alert"); return; }
         expectedRR = isWorse ? (currentScenario.rr_worse || currentScenario.rr || 24) : (currentScenario.rr || 18);
         if (hiddenThoraxActive && hiddenThoraxFound) expectedRR = Math.max(expectedRR, 30);
@@ -863,6 +1168,7 @@ function processCommand(cmd) {
         return;
     }
     if (hasAny(clean, ["recap", "rekap", "rekapillarisierung"])) {
+        if (isReanimation) { speak("Kein Kreislauf vorhanden – Reanimation laeuft.", "alert"); return; }
         speak(isWorse ? (currentScenario.recap_worse || currentScenario.recap) : (currentScenario.recap || "Recap-Zeit unauffaellig unter 2 Sekunden."), "app");
         return;
     }
@@ -871,7 +1177,29 @@ function processCommand(cmd) {
         return;
     }
 
-    var thoraxRegions = ["oberkoerper", "thorax", "brustkorb", "brust", "flanke", "ruecken", "leiste", "stich", "schuss", "wunde"];
+    // 1. Blood-Sweep (x): Strikt nur Hals & Extremitaeten
+    if (hasAny(clean, ["kein blut", "keine wunde", "haende sauber"])) {
+        var prevCount = bloodSweepCount;
+        if (clean.indexOf("hals") !== -1) bloodSweepCount = Math.max(bloodSweepCount + 1, 1);
+        else if (clean.indexOf("arm") !== -1) bloodSweepCount = bloodSweepCount < 2 ? 2 : 3;
+        else if (clean.indexOf("bein") !== -1) bloodSweepCount = bloodSweepCount < 4 ? 4 : 5;
+        else {
+            var bM = clean.match(/kein blut/g), wM = clean.match(/keine wunde/g), aM = clean.match(/kein blut|keine wunde|haende sauber/g);
+            var hits = (bM && wM) ? Math.max(bM.length, wM.length) : (aM ? aM.length : 1);
+            bloodSweepCount += hits;
+        }
+        if (hiddenBleedActive && !hiddenBleedFound && prevCount < hiddenBleedStep && bloodSweepCount >= hiddenBleedStep) {
+            hiddenBleedFound = true; schemaDone.x = false; updateSchemaPills();
+            addLog("MODERATION (Schritt " + hiddenBleedStep + "): Blut an Handschuhen " + hiddenBleedLocation + "!", "alert");
+            speak("Stopp! Frisches Blut an deinen Handschuhen - stark blutende Wunde " + hiddenBleedLocation + "!", "alert");
+        } else if (hiddenBleedActive && hiddenBleedFound && !hiddenBleedTreated) {
+            speak("Achtung, die entdeckte Blutung " + hiddenBleedLocation + " ist noch nicht dauerhaft versorgt!", "alert");
+        }
+        return;
+    }
+
+    // 2. Thorax-, Ruecken- & Leisten-Inspektion (B)
+    var thoraxRegions = ["oberkoerper", "thorax", "brustkorb", "brust", "flanke", "ruecken", "leiste", "stichwunde", "schusswunde"];
     var thoraxVerbs = ["check", "untersuch", "pruef", "abtast", "freimach", "frei mach", "entkleid", "inspektion", "anschauen", "ansehen", "absuch", "suchen", "kontrollier"];
     if (hasAny(clean, thoraxRegions) && hasAny(clean, thoraxVerbs)) {
         if (hiddenThoraxSearching) { speak("Suche laeuft noch, schau weiter nach...", "buddy"); return; }
@@ -903,27 +1231,8 @@ function processCommand(cmd) {
         return;
     }
 
-    if (hasAny(clean, ["kein blut", "keine wunde", "haende sauber"])) {
-        var prevCount = bloodSweepCount;
-        if (clean.indexOf("hals") !== -1) bloodSweepCount = Math.max(bloodSweepCount + 1, 1);
-        else if (clean.indexOf("arm") !== -1) bloodSweepCount = bloodSweepCount < 2 ? 2 : 3;
-        else if (clean.indexOf("bein") !== -1) bloodSweepCount = bloodSweepCount < 4 ? 4 : 5;
-        else {
-            var bM = clean.match(/kein blut/g), wM = clean.match(/keine wunde/g), aM = clean.match(/kein blut|keine wunde|haende sauber/g);
-            var hits = (bM && wM) ? Math.max(bM.length, wM.length) : (aM ? aM.length : 1);
-            bloodSweepCount += hits;
-        }
-        if (hiddenBleedActive && !hiddenBleedFound && prevCount < hiddenBleedStep && bloodSweepCount >= hiddenBleedStep) {
-            hiddenBleedFound = true; schemaDone.x = false; updateSchemaPills();
-            addLog("MODERATION (Schritt " + hiddenBleedStep + "): Blut an Handschuhen " + hiddenBleedLocation + "!", "alert");
-            speak("Stopp! Frisches Blut an deinen Handschuhen - stark blutende Wunde " + hiddenBleedLocation + "!", "alert");
-        } else if (hiddenBleedActive && hiddenBleedFound && !hiddenBleedTreated) {
-            speak("Achtung, die entdeckte Blutung " + hiddenBleedLocation + " ist noch nicht dauerhaft versorgt!", "alert");
-        }
-        return;
-    }
-
     if (hasAny(clean, ["pulsoxi", "saettigung", "spo2", "fingerclip", "sauerstoffwert"])) {
+        if (isReanimation) { speak("Unter Reanimation keine zuverlaessige Pulsoximetrie ableitbar.", "app"); return; }
         if (hiddenThoraxActive && hiddenThoraxFound) { speak("Pulsoximeter zeigt kritische 84 Prozent bei einer Herzfrequenz von 136 pro Minute.", "alert"); return; }
         speak(isWorse ? (currentScenario.spo2_worse || currentScenario.b_worse) : (currentScenario.spo2_only || currentScenario.b), "app");
         return;
@@ -1032,17 +1341,22 @@ function processCommand(cmd) {
         if (!schemaDone.x) addLog("Buddy-Hinweis: X wurde noch nicht abgeschlossen.", "alert");
         speak(airwayBlocked ? currentScenario.a : (currentScenario.a_problem ? "Mundraum ist frei, Atemweg durch deine Massnahme gesichert." : currentScenario.a), airwayBlocked ? "alert" : "app");
     } else if (hasAny(clean, ["atmung", "lunge", "abhoeren", "auskult", "check b"]) || clean === "b") {
-        if (airwayBlocked) speak("Achtung, Atemwege noch verlegt! Kaum Luftaustausch.", "alert");
+        if (isReanimation) speak("Keine normale Eigenatmung – Kreislaufstillstand!", "alert");
+        else if (airwayBlocked) speak("Achtung, Atemwege noch verlegt! Kaum Luftaustausch.", "alert");
         else if (hiddenThoraxActive && hiddenThoraxFound) speak("SpO2 84 Prozent, einseitig aufgehobenes Atemgeraeusch und hypersonorer Klopfschall.", "alert");
         else speak(isWorse ? currentScenario.b_worse : currentScenario.b, "app");
-    } else if (hasAny(clean, ["puls", "blutdruck", "kreislauf", "haut", "check c"]) || clean === "c") speak(isWorse ? currentScenario.c_worse : currentScenario.c, "app");
-    else if (hasAny(clean, ["bewusstsein", "pupillen", "blutzucker", "gcs", "check d"]) || clean === "d") speak(currentScenario.d, "app");
+    } else if (hasAny(clean, ["puls", "blutdruck", "kreislauf", "haut", "check c"]) || clean === "c") {
+        if (isReanimation) speak("Kein Puls tastbar – Kreislaufstillstand! Herzdruckmassage einleiten.", "alert");
+        else speak(isWorse ? currentScenario.c_worse : currentScenario.c, "app");
+    } else if (hasAny(clean, ["bewusstsein", "pupillen", "blutzucker", "gcs", "check d"]) || clean === "d") speak(currentScenario.d, "app");
     else if (hasAny(clean, ["temperatur", "bodycheck", "sampler", "check e"]) || clean === "e") speak(currentScenario.e, "app");
 }
 
 function triggerHandoverMode() {
     if (mode !== "active") return;
-    clearTimeout(thoraxSearchTimer); hiddenThoraxSearching = false;
+    clearTimeout(thoraxSearchTimer); clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval);
+    clearTimeout(rtwArrivalTimer);
+    hiddenThoraxSearching = false;
     mode = "handover"; handoverTranscript = "";
     statusText.textContent = "Uebergabe an den RTW aktiv. Sage am Ende Uebergabe fertig.";
     speak("Der Rettungswagen ist eingetroffen. Bitte gib deine Uebergabe an den RTW durch und sage am Ende: Uebergabe fertig.", "app");
@@ -1050,6 +1364,7 @@ function triggerHandoverMode() {
 
 function evaluateHandover() {
     mode = "idle"; clearInterval(timerInterval); clearTimeout(thoraxSearchTimer);
+    clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval); clearTimeout(rtwArrivalTimer);
     if (recognition) { try { recognition.stop(); } catch (e) {} }
     var elapsed = Math.floor((Date.now() - startTime) / 1000), hits = 0, missing = [];
     for (var i = 0; i < currentScenario.handoverKeywords.length; i++) {
@@ -1059,16 +1374,19 @@ function evaluateHandover() {
     }
     if (hiddenBleedFound && !hasAny(handoverTranscript, ["zweite", "weitere", "blutung"])) missing.push("entdeckte Blutung");
     if (hiddenThoraxFound && !hasAny(handoverTranscript, ["thorax", "chest", "pneumothorax", "stich", "ruecken"])) missing.push("Thoraxbefund / Chest Seal");
+    if (isReanimation && !hasAny(handoverTranscript, ["reanimation", "herzdruckmassage", "cpr", "stillstand"])) missing.push("Reanimationsbeginn / CPR");
 
     var score = Math.round((hits / currentScenario.handoverKeywords.length) * 100);
     document.getElementById('ratingControls').classList.remove('hidden');
     statusText.textContent = "Einsatz beendet. Bewerte deinen Durchlauf.";
 
     var feedback = "Einsatz beendet nach " + elapsed + " Sekunden. ";
-    if (hiddenBleedFound && !hiddenBleedTreated) feedback += "Achtung: Entdeckte Blutung wurde nicht dauerhaft versorgt! ";
+    if (isReanimation && !cprStarted) feedback += "Achtung: Es wurde keine Herzdruckmassage durchgefuehrt! ";
+    else if (hiddenBleedFound && !hiddenBleedTreated) feedback += "Achtung: Entdeckte Blutung wurde nicht dauerhaft versorgt! ";
     else if (hiddenThoraxFound && hiddenThoraxType === "open_wound" && !hiddenThoraxTreated) feedback += "Achtung: Offene Thoraxwunde wurde nicht mit Chest Seal versorgt! ";
     else if (airwayBlocked) feedback += "Achtung: Atemwegsverlegung wurde nicht behoben! ";
     else feedback += interventionDone ? "Kritische Basismassnahme kam rechtzeitig. " : "Kritische Basismassnahme hat gefehlt. ";
+    if (aedShockCount > 0) feedback += aedShockCount + " AED-Schock(s) abgegeben. ";
     feedback += "Uebergabe-Score: " + score + " Prozent. ";
     if (missing.length > 0) feedback += "Fehlende Punkte: " + missing.slice(0, 4).join(", ") + ". ";
     feedback += "Aufloesung: " + currentScenario.debriefing;

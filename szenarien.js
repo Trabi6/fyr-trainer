@@ -2,6 +2,7 @@ var SCENARIOS = [
     {
         id: "acs",
         title: "Akutes Koronarsyndrom",
+        canArrest: true,
         dispatch: "Einsatzmeldung: 58-jaehriger Mann, starke Brustschmerzen und Luftnot im Buero.",
         responsive: "Der Patient ist voll ansprechbar, wirkt aber aengstlich und spricht abgehackt.",
         x: "Keine offensichtliche aeussere Blutung erkennbar.",
@@ -187,5 +188,39 @@ var SCENARIOS = [
         criticalAction: ["seitenlage", "absaugen", "wendl", "wendel", "notarzt", "sauerstoff"],
         handoverKeywords: ["krampfanfall", "epilepsie", "seitenlage", "zungenbiss", "blutzucker", "notarzt"],
         debriefing: "Postiktaler Zustand nach generalisiertem tonisch-klonischem Krampfanfall. Sofort Atemwege durch Absaugen und stabile Seitenlage sichern, Sauerstoff geben, Sturzverletzungen und Blutzucker pruefen sowie Notarzt nachfordern."
+    },
+    {
+        id: "reanimation_baumarkt",
+        title: "Reanimation nach ploetzlichem Kollaps",
+        reanimation: true,
+        dispatch: "Einsatzmeldung: Leblose Person im Kassenbereich eines Baumarktes, ca. 58 Jahre alt, vor 2 Minuten vor Zeugen zusammengebrochen.",
+        x: "Keine sichtbaren oder tastbaren aeusseren Blutungen im Blood-Sweep.",
+        a: "Patient reagiert weder auf laute Ansprache noch auf Schmerzreiz. Mundraum frei, kein Erbrochenes sichtbar.",
+        b: "Keine normale Atmung feststellbar, nur vereinzelte Schnappatmung – Kreislaufstillstand!",
+        b_worse: "Keine Eigenatmung mehr vorhanden.",
+        c: "Kein Karotispuls tastbar, blass-zyanotische Hautfarbe – sofortige Reanimation erforderlich!",
+        c_worse: "Anhaltender Kreislaufstillstand ohne Basismassnahmen.",
+        d: "Tief bewusstlos, GCS 3, weite Pupillen mit traege bis fehlender Lichtreaktion.",
+        e: "Keine Verletzungszeichen durch Sturz erkennbar. Ehefrau berichtet von bekanntem Bluthochdruck.",
+        criticalAction: ["herzdruckmassage", "reanimation", "cpr"],
+        handoverKeywords: ["58", "kollaps", "reanimation", "herzdruckmassage", "beatmung", "aed", "notarzt"],
+        debriefing: "Beobachteter Kreislaufstillstand mit initialer Schnappatmung: Entscheidend sind das sofortige Erkennen der fehlenden normalen Atmung, unverzueglicher Beginn der Herzdruckmassage (100–120/min), Beatmung 30:2 bzw. Atemwegssicherung sowie der fruehzeitige Einsatz eines AED und Nachforderung des Notarztes."
+    },
+    {
+        id: "reanimation_waldweg",
+        title: "Reanimation auf Waldweg ohne AED",
+        reanimation: true,
+        dispatch: "Einsatzmeldung: Bewusstlose Person auf einem Waldweg am Ortsrand, ca. 64 Jahre alt, beim Spaziergang vor wenigen Minuten kollabiert. Kein AED in Reichweite.",
+        x: "Keine sichtbaren oder tastbaren aeusseren Blutungen im Blood-Sweep.",
+        a: "Patient reagiert nicht auf Ansprache oder Schmerzreiz. Mundraum frei.",
+        b: "Keine Eigenatmung vorhanden, Brustkorb hebt sich nicht – Kreislaufstillstand!",
+        b_worse: "Anhaltender Atemstillstand.",
+        c: "Kein Karotispuls tastbar, blass-graue Hautfarbe – sofortige Herzdruckmassage einleiten!",
+        c_worse: "Anhaltender Kreislaufstillstand ohne Basismassnahmen.",
+        d: "Tief bewusstlos, GCS 3, weite reaktionslose Pupillen.",
+        e: "Keine Sturzverletzungen erkennbar. Begleiter berichtet von ploetzlicher Luftnot vor dem Zusammenbruch.",
+        criticalAction: ["herzdruckmassage", "reanimation", "cpr"],
+        handoverKeywords: ["64", "waldweg", "reanimation", "herzdruckmassage", "beatmung", "kein aed", "notarzt"],
+        debriefing: "Kreislaufstillstand abseits oeffentlicher AED-Standorte: Entscheidend sind unverzuegliche, unterbrechungsarme Herzdruckmassage (100–120/min), suffiziente Beatmung im Wechsel 30:2 (oder kontinuierlich ueber supraglottische Atemwegshilfe), Notarzt-Nachforderung und lueckenlose Uebergabe der Reanimationsdauer an den RTW."
     }
 ];
