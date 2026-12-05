@@ -192,16 +192,16 @@
 
     <div class="card" style="margin-top: 16px;">
         <div class="commands-hint">
-            <strong>Ansprache &amp; Abschluss:</strong><br>
+            <strong>Ansprache & Abschluss:</strong><br>
             <span class="badge">Patient ansprechen</span>
             <span class="badge">Kein Blut, keine Wunde (1-5)</span>
-            <span class="badge">Kein X/A/B/C/D/E Problem | Atemwege frei</span><br>
-            <strong>Inspektion &amp; Akustik:</strong><br>
-            <span class="badge">Oberkoerper / Ruecken / Leiste untersuchen (10-30s)</span>
+            <span class="badge">Kein X/A/B/C/D/E Problem | [X-E] Problem versorgt / erkannt, weiter mit [A-E]</span><br>
+            <strong>Inspektion & Akustik:</strong><br>
+            <span class="badge">Oberkoerper / Ruecken / Leiste checken (10-30s)</span>
             <span class="badge">Atemfrequenz / Pulsoximeter / Lunge</span>
             <span class="badge">Puls / Blutdruck / Recap Zeit / BZ / Pupillenreaktion</span><br>
-            <strong>Massnahmen &amp; Ende:</strong><br>
-            <span class="badge">Manueller Druck &rarr; Tourniquet / Druckverband / Tamponade / Chest Seal</span>
+            <strong>Massnahmen & Ende:</strong><br>
+            <span class="badge">Manueller Druck → Tourniquet / Druckverband / Tamponade / Chest Seal</span>
             <span class="badge">Guedel / Wendl / Larynxtubus / i-gel / Seitenlage</span>
             <span class="badge">Sauerstoff [X] Liter / Oberkoerper hoch / Schocklage / Notarzt</span>
             <span class="badge">Uebergabe starten / Uebergabe fertig</span>
@@ -248,9 +248,11 @@ var waitingForRRCount = false, expectedRR = 16, mode = "idle", handoverTranscrip
 var recognition = null, isSpeaking = false, audioCtx = null;
 
 function normalizeText(str) {
-    return str.toLowerCase()
+    var clean = str.toLowerCase()
         .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
         .replace(/[-.,!?;:]/g, " ").replace(/\s+/g, " ").trim();
+    clean = clean.replace(/\b(tour|tor|tuer|tur)\s+(ni|ne|nie|nik\w*|nek\w*|ket\w*)\b/g, "tourniquet");
+    return clean;
 }
 
 function hasAny(text, list) {
@@ -414,11 +416,11 @@ function startScenario() {
         bloodSweepCount = 0; hiddenBleedFound = false; hiddenBleedManualPressure = false; hiddenBleedTreated = false;
 
         var bleedLocs = [
-            "am seitlichen Hals unter dem Kragen (erst manueller Druck, dann Wundtamponade erforderlich)",
-            "am ersten geprueften Oberarm (erst manueller Druck, dann Tourniquet oder Druckverband)",
-            "am zweiten geprueften Unterarm (erst manueller Druck, dann Tourniquet oder Druckverband)",
-            "am ersten geprueften Oberschenkel (erst manueller Druck, dann Tourniquet oder Druckverband)",
-            "am zweiten geprueften Unterschenkel (erst manueller Druck, dann Tourniquet oder Druckverband)"
+            "am seitlichen Hals unter dem Kragen",
+            "am ersten geprueften Oberarm",
+            "am zweiten geprueften Unterarm",
+            "am ersten geprueften Oberschenkel",
+            "am zweiten geprueften Unterschenkel"
         ];
         hiddenBleedLocation = bleedLocs[hiddenBleedStep - 1];
 
@@ -461,6 +463,60 @@ function updateTimer() {
         addLog("90 Sekunden ohne kritische Intervention - Verschlechterung!", "alert");
         speak("Achtung, der Zustand des Patienten verschlechtert sich sichtbar.", "alert");
     }
+}
+
+function detectClosedLayer(clean) {
+    var normLetter = " " + clean + " ";
+    normLetter = normLetter
+        .replace(/\b(ex|ix)\b/g, " x ")
+        .replace(/\b(ah|ab|haar|art|er)\b(?=\s*(problem|versorgt|erkannt|kritisch|unauffaellig|kontrolliert|fertig|abgeschlossen|weiter))/g, " a ")
+        .replace(/\babproblem\b/g, " a problem ")
+        .replace(/\b(be|bee)\b/g, " b ")
+        .replace(/\bbproblem\b/g, " b problem ")
+        .replace(/\b(ze|ce|see)\b/g, " c ")
+        .replace(/\bcproblem\b/g, " c problem ")
+        .replace(/\b(de|dee)\b/g, " d ")
+        .replace(/\bdproblem\b/g, " d problem ")
+        .replace(/\b(eh|ee)\b/g, " e ")
+        .replace(/\beproblem\b/g, " e problem ");
+
+    var layers = [
+        { key: "x", names: ["x", "blutung", "blutungsproblem"] },
+        { key: "a", names: ["a", "atemweg", "atemwege", "atemwegsproblem"] },
+        { key: "b", names: ["b", "atmung", "atmungsproblem", "chest seal", "wunde abgeklebt"] },
+        { key: "c", names: ["c", "kreislauf", "kreislaufproblem"] },
+        { key: "d", names: ["d", "neurologie", "glukose", "glucose", "orale gabe", "aspirationsgefahr"] },
+        { key: "e", names: ["e", "bodycheck"] }
+    ];
+
+    var statusWords = [
+        "unauffaellig", "versorgt", "kontrolliert", "behoben", "stabil",
+        "stabilisiert", "gesichert", "frei", "fertig", "abgeschlossen",
+        "erkannt", "kritisch", "dokumentiert", "gestoppt", "abgeklebt",
+        "keine massnahmen", "keine orale gabe", "aspirationsgefahr"
+    ];
+
+    for (var i = 0; i < layers.length; i++) {
+        var layer = layers[i];
+        for (var n = 0; n < layer.names.length; n++) {
+            var name = layer.names[n];
+            var reKein = new RegExp("\\bkein[e]?\\s+" + name + "\\b");
+            if (reKein.test(normLetter)) return layer.key;
+
+            var reName = new RegExp("\\b" + name + "\\b");
+            if (reName.test(normLetter) && hasAny(normLetter, statusWords)) {
+                return layer.key;
+            }
+        }
+    }
+
+    if (/\bweiter\s+(mit|zu)\s+a\b/.test(normLetter)) return "x";
+    if (/\bweiter\s+(mit|zu)\s+b\b/.test(normLetter)) return "a";
+    if (/\bweiter\s+(mit|zu)\s+c\b/.test(normLetter)) return "b";
+    if (/\bweiter\s+(mit|zu)\s+d\b/.test(normLetter)) return "c";
+    if (/\bweiter\s+(mit|zu)\s+e\b/.test(normLetter)) return "d";
+
+    return null;
 }
 
 function processCommand(cmd) {
@@ -508,7 +564,9 @@ function processCommand(cmd) {
         return;
     }
 
-    if (hasAny(clean, ["stich", "schuss", "leiste", "ruecken", "oberkoerper untersuchen", "oberkoerper pruefen", "oberkoerper abtasten", "oberkoerper check", "thorax untersuchen", "thorax pruefen", "thorax abtasten", "brustkorb untersuchen"])) {
+    var thoraxRegions = ["oberkoerper", "thorax", "brustkorb", "brust", "flanke", "ruecken", "leiste", "stich", "schuss", "wunde"];
+    var thoraxVerbs = ["check", "untersuch", "pruef", "abtast", "freimach", "frei mach", "entkleid", "inspektion", "anschauen", "ansehen", "absuch", "suchen", "kontrollier"];
+    if (hasAny(clean, thoraxRegions) && hasAny(clean, thoraxVerbs)) {
         if (hiddenThoraxSearching) { speak("Suche laeuft noch, schau weiter nach...", "buddy"); return; }
         if (hiddenThoraxFound) {
             speak(hiddenThoraxType === "open_wound" ? ("Du hast bereits die luftziehende Stichwunde " + hiddenThoraxLocation + " entdeckt.") : "Du hast bereits die Zeichen eines Spannungspneumothorax entdeckt.", "alert");
@@ -526,10 +584,10 @@ function processCommand(cmd) {
                 hiddenThoraxFound = true; schemaDone.b = false; updateSchemaPills();
                 if (hiddenThoraxType === "open_wound") {
                     addLog("MODERATION (B nach " + delaySec + "s): Offene Thoraxwunde " + hiddenThoraxLocation + "!", "alert");
-                    speak("Stopp! Du entdeckst " + hiddenThoraxLocation + " eine blubbernde, luftziehende Stichwunde! Klebe sofort ein Chest Seal auf.", "alert");
+                    speak("Stopp! Du entdeckst " + hiddenThoraxLocation + " eine blubbernde, luftziehende Stichwunde!", "alert");
                 } else {
                     addLog("MODERATION (B nach " + delaySec + "s): Spannungspneumothorax-Zeichen entdeckt!", "alert");
-                    speak("Achtung! Einseitig fehlendes Atemgeraeusch, hypersonorer Klopfschall und gestaute Halsvenen - Verdacht auf Spannungspneumothorax! Sofort Sauerstoff, Oberkoerper hoch und Notarzt nachfordern.", "alert");
+                    speak("Achtung! Einseitig fehlendes Atemgeraeusch, hypersonorer Klopfschall und gestaute Halsvenen!", "alert");
                 }
             } else {
                 speak(currentScenario.b_inspect || "Oberkoerper, Ruecken und Leiste unauffaellig.", "app");
@@ -558,31 +616,6 @@ function processCommand(cmd) {
         return;
     }
 
-    var closeChecks = [
-        { key: "x", phrases: ["kein x", "keine x", "kein ex", "kein ix", "kein blutungsproblem", "x unauffaellig", "x versorgt", "x kontrolliert", "x behoben", "blutung gestoppt", "blutung versorgt", "x fertig", "x abgeschlossen"], reply: "Verstanden, X-Ebene unter Kontrolle." },
-        { key: "a", phrases: ["kein a", "keine a", "kein ah", "kein ab", "keine ab", "kein haar", "kein art", "kein er problem", "kein atemweg", "kein atemwegsproblem", "atemweg frei", "atemwege frei", "atemwege sind frei", "atemweg unauffaellig", "atemwege unauffaellig", "atemwege gesichert", "atemweg gesichert", "a unauffaellig", "a versorgt", "a kontrolliert", "a behoben", "a fertig", "a abgeschlossen"], reply: "Verstanden, Atemweg unter Kontrolle, weiter zu B." },
-        { key: "b", phrases: ["kein b", "keine b", "kein be", "kein bee", "kein atmungsproblem", "atmung frei", "atmung stabil", "atmung unauffaellig", "b unauffaellig", "b versorgt", "b kontrolliert", "b stabilisiert", "b kritisch", "chest seal klebt", "wunde abgeklebt", "b fertig", "b abgeschlossen"], reply: "Verstanden, B-Ebene unter Kontrolle, weiter zu C." },
-        { key: "c", phrases: ["kein c", "keine c", "kein ze", "kein ce", "kein see", "kein kreislaufproblem", "kreislauf stabil", "kreislauf unauffaellig", "c unauffaellig", "c versorgt", "c kontrolliert", "c stabilisiert", "c fertig", "c abgeschlossen"], reply: "Verstanden, C-Ebene unter Kontrolle, weiter zu D." },
-        { key: "d", phrases: ["kein d", "keine d", "kein de", "kein dee", "neurologie unauffaellig", "neurologie stabil", "d unauffaellig", "d versorgt", "d kontrolliert", "d kritisch", "d problem", "d dokumentiert", "keine glukose", "keine glucose", "keine orale gabe", "aspirationsgefahr", "weiter zu e", "d fertig", "d abgeschlossen"], reply: "Verstanden, D-Ebene erfasst und ueberwacht, weiter zu E." },
-        { key: "e", phrases: ["kein e", "keine e", "kein eh", "kein ee", "bodycheck fertig", "bodycheck abgeschlossen", "e unauffaellig", "e versorgt", "e kontrolliert", "e fertig", "e abgeschlossen"], reply: "Verstanden, E-Ebene abgeschlossen." }
-    ];
-
-    for (var i = 0; i < closeChecks.length; i++) {
-        var item = closeChecks[i];
-        if (hasAny(clean, item.phrases)) {
-            if (item.key === "x" && hiddenBleedActive && hiddenBleedFound && !hiddenBleedTreated) {
-                speak(hiddenBleedManualPressure ? "Manueller Druck haelt die Blutung auf, aber deine Haende sind gebunden! Lege zuerst Tourniquet, Druckverband oder Wundtamponade an." : "Stopp, du hast noch eine unversorgte Blutung entdeckt.", "alert");
-                return;
-            }
-            if (item.key === "a" && airwayBlocked) { speak("Stopp, die Atemwege sind noch verlegt! Sichere zuerst den Atemweg.", "alert"); return; }
-            if (item.key === "b" && hiddenThoraxSearching) { speak("Warte kurz, die Inspektion von Oberkoerper und Ruecken laeuft noch!", "alert"); return; }
-            if (item.key === "b" && hiddenThoraxActive && hiddenThoraxFound && hiddenThoraxType === "open_wound" && !hiddenThoraxTreated) { speak("Stopp, die offene Thoraxwunde zieht noch Luft! Klebe zuerst ein Chest Seal auf.", "alert"); return; }
-            schemaDone[item.key] = true; updateSchemaPills();
-            speak(item.reply, "buddy");
-            return;
-        }
-    }
-
     if (hasAny(clean, ["pulsoxi", "saettigung", "spo2", "fingerclip", "sauerstoffwert"])) {
         if (hiddenThoraxActive && hiddenThoraxFound) { speak("Pulsoximeter zeigt kritische 84 Prozent bei einer Herzfrequenz von 136 pro Minute.", "alert"); return; }
         speak(isWorse ? (currentScenario.spo2_worse || currentScenario.b_worse) : (currentScenario.spo2_only || currentScenario.b), "app");
@@ -601,9 +634,9 @@ function processCommand(cmd) {
     }
 
     var actions = [
-        { keywords: ["manueller druck", "manuelle kompression", "direkter druck", "manuell abdruecken", "wunde abdruecken", "blutung abdruecken", "hand auf die wunde", "kompression auf die wunde"], type: "manual_pressure", reply: "Verstanden, manueller Druck auf die Wunde steht! Jetzt Tourniquet, Druckverband oder Wundtamponade anschliessen." },
-        { keywords: ["chest seal", "chestseal", "thoraxpflaster", "ventilpflaster", "luftdicht abkleben"], type: "thorax", reply: "Verstanden, Chest Seal mit Ventil ist luftdicht aufgeklebt. Ueberwache engmaschig auf Spannungspneumothorax!" },
-        { keywords: ["tourniquet", "turniket", "turnikett", "turnikee", "turnike", "toniquet", "tonikett", "tourniket", "tour ni", "abbinder", "abbinden"], type: "tourniquet", reply: "Verstanden, Tourniquet wird angelegt und Uhrzeit notiert." },
+        { keywords: ["manueller druck", "manuelle kompression", "direkter druck", "manuell abdruecken", "wunde abdruecken", "blutung abdruecken", "hand auf die wunde", "kompression auf die wunde"], type: "manual_pressure", reply: "Verstanden, manueller Druck auf die Wunde steht." },
+        { keywords: ["chest seal", "chestseal", "thoraxpflaster", "ventilpflaster", "luftdicht abkleben"], type: "thorax", reply: "Verstanden, Chest Seal mit Ventil ist luftdicht aufgeklebt." },
+        { keywords: ["tourniquet", "turniquet", "turniket", "turnikett", "turnikee", "turnike", "toniquet", "tonikett", "tourniket", "tuernik", "tunike", "turni", "abbinder", "abbinden", "abgebunden"], type: "tourniquet", reply: "Verstanden, Tourniquet wird angelegt und Uhrzeit notiert." },
         { keywords: ["druckverband"], type: "bleed", reply: "Verstanden, Druckverband wird angelegt." },
         { keywords: ["tamponade", "wundtamponade", "haemostyptikum"], type: "bleed", reply: "Verstanden, Wundtamponade und direkter Druck werden durchgefuehrt." },
         { keywords: ["guedel", "guedeltubus", "guertel", "mundtubus"], type: "airway", reply: "Verstanden, Guedel-Tubus ist eingesetzt, Atemwege frei." },
@@ -620,6 +653,7 @@ function processCommand(cmd) {
         { keywords: ["notarzt", "nef"], type: "other", reply: "Verstanden, Notarzt wird ueber Leitstelle nachgefordert." }
     ];
 
+    var matchedActionReply = null;
     for (var aIdx = 0; aIdx < actions.length; aIdx++) {
         var act = actions[aIdx];
         if (hasAny(clean, act.keywords)) {
@@ -635,13 +669,53 @@ function processCommand(cmd) {
             if ((act.type === "bleed" || act.type === "tourniquet") && hiddenBleedFound && !hiddenBleedTreated) { hiddenBleedTreated = true; addLog("Entdeckte Blutung versorgt!", "buddy"); }
             if (act.type === "airway" && airwayBlocked) { airwayBlocked = false; addLog("Atemwegsverlegung behoben!", "buddy"); }
             for (var crIdx = 0; crIdx < currentScenario.criticalAction.length; crIdx++) {
-                if (clean.indexOf(currentScenario.criticalAction[crIdx]) !== -1 && !interventionDone) {
-                    interventionDone = true; addLog("Kritische Basismassnahme (" + currentScenario.criticalAction[crIdx].toUpperCase() + ") bestaetigt!", "buddy");
+                var crit = currentScenario.criticalAction[crIdx];
+                if ((clean.indexOf(crit) !== -1 || (act.type === "tourniquet" && crit === "tourniquet")) && !interventionDone) {
+                    interventionDone = true;
+                    addLog("Kritische Basismassnahme (" + crit.toUpperCase() + ") bestaetigt!", "buddy");
                 }
             }
-            speak(act.reply, "buddy");
+            matchedActionReply = act.reply;
+            break;
+        }
+    }
+
+    var closedKey = detectClosedLayer(clean);
+    if (closedKey) {
+        if (closedKey === "x" && hiddenBleedActive && hiddenBleedFound && !hiddenBleedTreated) {
+            speak(hiddenBleedManualPressure ? "Manueller Druck haelt die Blutung auf, aber deine Haende sind gebunden! Versorge die Blutung zuerst dauerhaft." : "Stopp, du hast noch eine unversorgte Blutung entdeckt.", "alert");
             return;
         }
+        if (closedKey === "a" && airwayBlocked) {
+            speak("Stopp, die Atemwege sind noch verlegt! Sichere zuerst den Atemweg.", "alert");
+            return;
+        }
+        if (closedKey === "b" && hiddenThoraxSearching) {
+            speak("Warte kurz, die Inspektion von Oberkoerper und Ruecken laeuft noch!", "alert");
+            return;
+        }
+        if (closedKey === "b" && hiddenThoraxActive && hiddenThoraxFound && hiddenThoraxType === "open_wound" && !hiddenThoraxTreated) {
+            speak("Stopp, die offene Thoraxwunde zieht noch Luft! Versorge sie zuerst.", "alert");
+            return;
+        }
+
+        schemaDone[closedKey] = true;
+        updateSchemaPills();
+        var layerReplies = {
+            x: "Verstanden, X-Ebene unter Kontrolle, weiter zu A.",
+            a: "Verstanden, A-Ebene unter Kontrolle, weiter zu B.",
+            b: "Verstanden, B-Ebene unter Kontrolle, weiter zu C.",
+            c: "Verstanden, C-Ebene unter Kontrolle, weiter zu D.",
+            d: "Verstanden, D-Ebene erfasst und ueberwacht, weiter zu E.",
+            e: "Verstanden, E-Ebene abgeschlossen."
+        };
+        speak((matchedActionReply ? matchedActionReply + " " : "") + layerReplies[closedKey], "buddy");
+        return;
+    }
+
+    if (matchedActionReply) {
+        speak(matchedActionReply, "buddy");
+        return;
     }
 
     if (clean.indexOf("uebergabe") !== -1) { triggerHandoverMode(); return; }
