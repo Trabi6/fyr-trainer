@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Responder xABCDE Trainer</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--accent:#ef4444;--green:#22c55e;--blue:#3b82f6;--amber:#f59e0b}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--text);margin:0;padding:16px;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+.container{width:100%;max-width:600px}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #334155;padding-bottom:12px;margin-bottom:16px}
+h1{font-size:1.25rem;margin:0;color:var(--accent);letter-spacing:.5px}
+.timer{font-family:monospace;font-size:1.25rem;font-weight:bold;color:var(--amber)}
+.card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:16px;border:1px solid #334155}
+.status-bar{display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--muted);margin-bottom:12px}
+.mic-dot{width:12px;height:12px;border-radius:50%;background:#64748b;flex-shrink:0}
+.mic-dot.active{background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.5s infinite}
+@keyframes pulse{0%{opacity:1}50%{opacity:.4}100%{opacity:1}}
+.schema-pills{display:flex;gap:6px;margin-bottom:12px}
+.pill{flex:1;text-align:center;padding:6px 0;border-radius:6px;background:#0f172a;border:1px solid #334155;font-weight:bold;font-size:.85rem;color:var(--muted)}
+.pill.done{background:rgba(34,197,94,.2);border-color:var(--green);color:var(--green)}
+.dispatch-box{background:#020617;border-left:4px solid var(--accent);padding:12px;border-radius:6px;font-size:1.05rem;line-height:1.4}
+.rr-banner{background:rgba(245,158,11,.2);border:1px solid var(--amber);color:var(--amber);padding:12px;border-radius:8px;text-align:center;font-weight:bold;margin-bottom:12px;font-size:1.1rem}
+.log{height:200px;overflow-y:auto;background:#020617;padding:12px;border-radius:8px;font-size:.9rem;display:flex;flex-direction:column;gap:8px}
+.log-entry.user{color:var(--blue)}.log-entry.app{color:var(--text)}.log-entry.buddy{color:var(--green)}.log-entry.alert{color:var(--amber);font-weight:bold}
+.btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{background:var(--accent);color:#fff;border:none;padding:14px;border-radius:8px;font-size:1rem;font-weight:600;cursor:pointer}
+button:active{transform:scale(.98)}button.secondary{background:#334155}button.success{background:var(--green);color:#020617}
+.commands-hint{font-size:.8rem;color:var(--muted);line-height:1.6}
+.badge{display:inline-block;background:#334155;padding:2px 6px;border-radius:4px;margin:2px;color:#e2e8f0}
+.hidden{display:none}
+</style>
+<script>
+window.onerror=function(m,u,l,c){var e=document.getElementById('statusText');if(e){e.style.color='#ef4444';e.textContent='Fehler Z.'+l+':'+c+' - '+m;}return false;};
+</script>
+</head>
+<body>
+<div class="container">
+<header><h1>FR xABCDE TRAINER</h1><div class="timer" id="timer">00:00</div></header>
+<div class="rr-banner hidden" id="rrBanner">Atemgeraeusch laeuft: <span id="rrCountdown">10</span>s</div>
+<div class="card">
+<div class="status-bar"><div class="mic-dot" id="micDot"></div><span id="statusText">Lade Skript...</span></div>
+<div class="schema-pills">
+<div class="pill" id="pill-x">x</div><div class="pill" id="pill-a">A</div><div class="pill" id="pill-b">B</div>
+<div class="pill" id="pill-c">C</div><div class="pill" id="pill-d">D</div><div class="pill" id="pill-e">E</div>
+</div>
+<div class="dispatch-box" id="dispatchText">Kein aktiver Einsatz.</div>
+</div>
+<div class="card"><div class="log" id="logBox"></div></div>
+<div class="btn-grid" id="mainControls">
+<button id="startBtn" type="button" onclick="startScenario()">Neuer Zufalls-Einsatz</button>
+<button class="secondary" id="handoverBtn" type="button" onclick="triggerHandoverMode()">Uebergabe starten</button>
+</div>
+<div class="btn-grid hidden" id="ratingControls" style="margin-top:10px">
+<button class="success" id="rateGoodBtn" type="button" onclick="rateScenario(true)">Sicher</button>
+<button class="secondary" id="rateBadBtn" type="button" onclick="rateScenario(false)">Unsicher</button>
+</div>
+<div class="card" style="margin-top:16px">
+<div class="commands-hint">
+<strong>Ansprache &amp; Abschluss:</strong><br>
+<span class="badge">Patient ansprechen</span><span class="badge">Kein Blut, keine Wunde (1-5)</span><span class="badge">Kein X/A/B/C/D/E Problem | Atemwege frei</span><br>
+<strong>Inspektion &amp; Akustik:</strong><br>
+<span class="badge">Oberkoerper / Ruecken / Leiste untersuchen (10-30s)</span><span class="badge">Atemfrequenz / Pulsoximeter / Lunge</span><span class="badge">Puls / Blutdruck / Recap Zeit / BZ / Pupillenreaktion</span><br>
+<strong>Massnahmen &amp; Ende:</strong><br>
+<span class="badge">Manueller Druck &rarr; Tourniquet / Druckverband / Tamponade / Chest Seal</span><span class="badge">Guedel / Wendl / Larynxtubus / i-gel / Seitenlage</span><span class="badge">Sauerstoff [X] Liter / Oberkoerper hoch / Schocklage / Notarzt</span><span class="badge">Uebergabe starten / Uebergabe fertig</span>
+</div></div></div>
+<script>
+var statusText=document.getElementById('statusText'),logBox=document.getElementById('logBox'),micDot=document.getElementById('micDot');
+if(statusText)statusText.textContent="Bereit. Druecke Start fuer Einsatzalarmierung.";
+
+var SCENARIOS=[
+{id:"acs",title:"Akutes Koronarsyndrom",dispatch:"Einsatzmeldung: 58-jaehriger Mann, starke Brustschmerzen und Luftnot im Buero.",responsive:"Der Patient ist voll ansprechbar, wirkt aber aengstlich und spricht abgehackt.",x:"Keine offensichtliche aeussere Blutung erkennbar.",a:"Mundraum frei, keine Fremdkoerper oder Schwellungen. Patient spricht abgehackt in kurzen Saetzen.",a_problem:false,rr:24,rr_worse:30,breathSoundType:"normal",b_inspect:"Thorax symmetrisch, Ruecken und Flanken frei, keine Stich- oder Schusswunden, Leiste unauffaellig.",b:"SpO2 90 Prozent, leichtes Knisterrasseln ueber beiden Lungenbasen.",b_worse:"Verschlechterung: SpO2 85 Prozent, deutliche Zyanose der Lippen.",spo2_only:"Pulsoximeter zeigt 90 Prozent bei einer Herzfrequenz von 118 pro Minute.",spo2_worse:"Pulsoximeter zeigt 85 Prozent bei einer Herzfrequenz von 135 pro Minute.",c:"Puls 118 pro Minute, rhythmisch aber schwach, Blutdruck 95 zu 60, Haut blass und kaltschweissig.",c_worse:"Verschlechterung: Puls 135, fadenfoermig, Blutdruck 80 zu 50.",recap:"Recap-Zeit verzoegert auf 3 Sekunden, kuehle Akren bei beginnender Zentralisation.",recap_worse:"Recap-Zeit deutlich verlaengert auf 4 bis 5 Sekunden, marmorierte Knie.",d:"GCS 15, Blutzucker 124 Milligramm pro Deziliter.",pupil_reaction:"Pupillen beidseits isokor und mittelweit mit prompter, seitengleicher Lichtreaktion. Kein zentrales Defizit, deutliche Angstsymptomatik.",e:"Temperatur 36,6 Grad. Keine Verletzungen. Bekannter Bluthochdruck, nimmt Ramipril.",criticalAction:["sauerstoff","oberkoerper hoch","oberkoerper erhoeht","oberkoerper lagern"],handoverKeywords:["infarkt","koronar","brust","sauerstoff","oberkoerper","puls","blutdruck"],debriefing:"Verdachtsdiagnose Akutes Koronarsyndrom. Oberkoerper hochlagern, Sauerstoff, Waermeerhalt und Notarzt nachfordern."},
+{id:"pneumo",title:"Spannungspneumothorax",dispatch:"Einsatzmeldung: 34-jaehriger Radfahrer nach Sturz auf den Lenker, zunehmende Atemnot.",responsive:"Der Patient ist ansprechbar, ringt aber stark nach Luft und ist unruhig.",x:"Keine spritzende Blutung, Schuerfwunde am rechten Unterarm.",a:"Mundraum frei, Patient ringt nach Luft, gestaute Halsvenen sichtbar.",a_problem:false,rr:32,rr_worse:38,breathSoundType:"normal",b_inspect:"Deutliche Prellmarke rechts am Thorax, asymmetrische Atemexkursion, keine Stich- oder Schusswunden, Leiste unauffaellig.",b:"SpO2 84 Prozent. Rechts fehlendes Atemgeraeusch, hypersonorer Klopfschall.",b_worse:"Kritisch: SpO2 76 Prozent, extreme Atemnot.",spo2_only:"Pulsoximeter zeigt 84 Prozent bei einer Herzfrequenz von 138 pro Minute.",spo2_worse:"Pulsoximeter zeigt 76 Prozent bei einer Herzfrequenz von 150 pro Minute.",c:"Puls 138 pro Minute, Blutdruck 85 zu 50, kaltschweissig.",c_worse:"Kritisch: Puls 150 kaum tastbar, Blutdruck 70 zu 40, akute Schockgefahr.",recap:"Recap-Zeit verlaengert auf 3 bis 4 Sekunden durch beginnenden obstruktiven Schock.",recap_worse:"Recap-Zeit kritisch ueber 5 Sekunden, ausgepraegte periphere Minderperfusion.",d:"GCS 14, unruhig und aengstlich, Blutzucker 105.",pupil_reaction:"Pupillen beidseits isokor und stress- sowie hypoxiebedingt weit, prompte Lichtreaktion. Begleitsymptome: starke motorische Unruhe und Luftnot.",e:"Temperatur 36,2 Grad. Prellmarke rechts am Thorax. Keine Vorerkrankungen.",criticalAction:["sauerstoff","oberkoerper hoch","oberkoerper erhoeht","oberkoerper lagern","notarzt"],handoverKeywords:["pneumothorax","thorax","atemgeraeusch","sauerstoff","notarzt","sturz"],debriefing:"Verdachtsdiagnose Spannungspneumothorax. Hochdosiert Sauerstoff, Oberkoerper erhoeht lagern, sofort Notarzt nachfordern."},
+{id:"bleed",title:"Kritische Extremitaetenblutung",dispatch:"Einsatzmeldung: 45-jaehriger Mann, Schnittverletzung am linken Oberschenkel.",responsive:"Der Patient ist schlaefrig, oeffnet aber auf laute Ansprache die Augen und stoehnt.",x:"Achtung: Stark pulsierende, hellrote Blutung aus dem linken Oberschenkel!",a:"Mundraum frei, Patient stoehnt vor Schmerz.",a_problem:false,rr:26,rr_worse:32,breathSoundType:"normal",b_inspect:"Thorax und Ruecken symmetrisch und stabil, keine Stich- oder Schusswunden am Oberkoerper, Leiste unauffaellig.",b:"SpO2 94 Prozent, Lunge frei.",b_worse:"Verschlechterung: Flache Atmung, SpO2 89 Prozent.",spo2_only:"Pulsoximeter zeigt 94 Prozent bei einer Herzfrequenz von 132 pro Minute.",spo2_worse:"Pulsoximeter zeigt 89 Prozent bei einer Herzfrequenz von 148 pro Minute.",c:"Puls 132 pro Minute, schwach, Blutdruck 90 zu 55, Haut kreidebleich.",c_worse:"Kritisch: Puls 148 kaum tastbar, Blutdruck 65 zu 40 durch Blutverlust.",recap:"Recap-Zeit verlaengert auf 4 Sekunden, Fingerbeeren blass und kuehl.",recap_worse:"Recap-Zeit deutlich ueber 5 Sekunden, akuter Volumenmangelschock.",d:"GCS 13, auf Ansprache erweckbar, Blutzucker 98.",pupil_reaction:"Pupillen beidseits isokor, weit mit leicht verzoegerter Lichtreaktion durch beginnende zerebrale Minderperfusion. Begleitsymptome: Schlaefrigkeit, Gaehnen und Blaesse.",e:"Temperatur 35,8 Grad, Patient zittert stark. Keine Vorerkrankungen.",criticalAction:["manueller druck","manuelle kompression","direkter druck","abdruecken","tourniquet","turniket","turnikett","turnikee","toniquet","druckverband","abbinder","abbinden","tamponade"],handoverKeywords:["blutung","oberschenkel","tourniquet","druckverband","schock","waerme"],debriefing:"Kritische arterielle Blutung. Sofort manueller Druck, dann Tourniquet anlegen und Uhrzeit notieren, Blood-Sweep, Schocklage, Sauerstoff und Waerme."},
+{id:"hypo",title:"Schwere Hypoglykaemie",dispatch:"Einsatzmeldung: 29-jaehrige Frau, nicht ansprechbar auf dem Sofa aufgefunden.",responsive:"Keine Reaktion auf lautes Ansprechen oder Ruetteln - Patientin ist bewusstlos!",x:"Keine offensichtliche Blutung erkennbar.",a:"Mundraum frei, aber die Zunge faellt zurueck und verursacht Schnarchgeraeusche. Atemweg verlegt!",a_problem:true,rr:14,rr_worse:10,breathSoundType:"normal",b_inspect:"Oberkoerper, Ruecken und Leiste unauffaellig, keine Verletzungen.",b:"SpO2 96 Prozent nach Atemwegssicherung, Vesikulaeratmen beidseits.",b_worse:"Atemwege verlegt, SpO2 faellt auf 86 Prozent!",spo2_only:"Pulsoximeter zeigt 96 Prozent bei einer Herzfrequenz von 104 pro Minute.",spo2_worse:"Pulsoximeter zeigt 86 Prozent bei einer Herzfrequenz von 115 pro Minute.",c:"Puls 104 pro Minute, kraeftig, Blutdruck 125 zu 80, Haut stark kaltschweissig.",c_worse:"Puls 115, Blutdruck 130 zu 85.",recap:"Recap-Zeit unauffaellig unter 2 Sekunden, warme aber stark schweissige Peripherie.",recap_worse:"Recap-Zeit weiterhin bei 2 Sekunden.",d:"GCS 7, gezielte Abwehr auf Schmerzreiz. Blutzucker 32 Milligramm pro Deziliter!",pupil_reaction:"Pupillen beidseits isokor und mittelweit mit deutlich verzoegerter Lichtreaktion bei schwerer Hypoglykaemie. Begleitsymptome: Bewusstlosigkeit, starker Kaltschweiss und ungerichtete Abwehr.",e:"Temperatur 36,5 Grad. Insulinpumpe sichtbar. Bekannter Typ-1-Diabetes.",criticalAction:["seitenlage","guedel","guertel","wendl","esmarch","ueberstrecken","larynx","igel"],handoverKeywords:["hypoglykaemie","unterzucker","blutzucker","32","seitenlage","diabetes"],debriefing:"Schwere Hypoglykaemie bei Typ-1-Diabetes. Bei GCS unter 8 sofort Atemwege sichern, keine orale Gabe, Notarzt nachfordern."},
+{id:"anaphylaxis",title:"Anaphylaktischer Schock Grad III",dispatch:"Einsatzmeldung: 41-jaehriger Mann, Ausschlag und Atemnot nach Wespenstich.",responsive:"Der Patient ist noch wach und ansprechbar, wirkt aber panisch und spricht heiser.",x:"Keine offensichtliche Blutung erkennbar.",a:"Inspiratorischer Stridor, Zunge und Lippen geschwollen, heisere Stimme.",a_problem:false,rr:28,rr_worse:34,breathSoundType:"wheeze",b_inspect:"Urtikaria am gesamten Oberkoerper und Ruecken, keine Stich- oder Schusswunden, Leiste unauffaellig.",b:"SpO2 88 Prozent, exspiratorisches Giemen.",b_worse:"Kritisch: Zuschwellung, SpO2 80 Prozent.",spo2_only:"Pulsoximeter zeigt 88 Prozent bei einer Herzfrequenz von 140 pro Minute.",spo2_worse:"Pulsoximeter zeigt 80 Prozent bei einer Herzfrequenz von 155 pro Minute.",c:"Puls 140 pro Minute, schwach, Blutdruck 75 zu 40, Haut geroetet mit Quaddeln.",c_worse:"Kritisch: Puls 155 fadenfoermig, Blutdruck 60 zu 30.",recap:"Recap-Zeit verlaengert auf 3 Sekunden trotz geroeteter Haut durch Gefaessweitstellung im distributiven Schock.",recap_worse:"Recap-Zeit kritisch ueber 4 Sekunden bei massivem Blutdruckabfall.",d:"GCS 14, starke Unruhe, Blutzucker 112.",pupil_reaction:"Pupillen beidseits isokor und stressbedingt weit mit erhaltener Lichtreaktion. Begleitsymptome: starke Unruhe, Panik und Schwindelgefuehl.",e:"Temperatur 37,0 Grad. Stich am Hals. Bekannte Allergie, kein Notfallset vorhanden.",criticalAction:["sauerstoff","notarzt","schocklage","oberkoerper hoch","oberkoerper erhoeht","kuehlen"],handoverKeywords:["anaphylaxie","allergie","wespe","stridor","sauerstoff","notarzt"],debriefing:"Anaphylaxie Grad III ohne eigenes Notfallset. Sofort Notarzt nachfordern, hochdosiert Sauerstoff, Hals kuehlen und Lagerung anpassen."}
+];
+
+var weights={};try{weights=JSON.parse(localStorage.getItem('fr_weights'))||{};}catch(e){}
+for(var sIdx=0;sIdx<SCENARIOS.length;sIdx++)if(!weights[SCENARIOS[sIdx].id])weights[SCENARIOS[sIdx].id]=1;
+
+var currentScenario=null,startTime=null,timerInterval=null,thoraxSearchTimer=null,speakFallbackTimer=null;
+var interventionDone=false,isWorse=false,schemaDone={x:false,a:false,b:false,c:false,d:false,e:false};
+var airwayBlocked=false,hiddenBleedActive=false,hiddenBleedStep=1,bloodSweepCount=0,hiddenBleedLocation="",hiddenBleedFound=false,hiddenBleedManualPressure=false,hiddenBleedTreated=false;
+var hiddenThoraxActive=false,hiddenThoraxType="",hiddenThoraxLocation="",hiddenThoraxSearching=false,hiddenThoraxFound=false,hiddenThoraxTreated=false;
+var waitingForRRCount=false,expectedRR=16,mode="idle",handoverTranscript="",recognition=null,isSpeaking=false,audioCtx=null;
+
+function normalizeText(s){return s.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss").replace(/[-.,!?;:]/g," ").replace(/\s+/g," ").trim();}
+function hasAny(t,l){for(var i=0;i<l.length;i++)if(t.indexOf(l[i])!==-1)return true;return false;}
+function unlockAudioContext(){try{var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')audioCtx.resume();}catch(e){}}
+function addLog(t,type){var d=document.createElement('div');d.className="log-entry "+(type||"app");d.textContent=(type==="user"?"Du: ":type==="buddy"?"Buddy: ":type==="alert"?"ACHTUNG: ":"Lage: ")+t;logBox.appendChild(d);logBox.scrollTop=logBox.scrollHeight;}
+function updateSchemaPills(){var k=["x","a","b","c","d","e"];for(var i=0;i<k.length;i++){var e=document.getElementById("pill-"+k[i]);if(e)e.classList.toggle('done',!!schemaDone[k[i]]);}}
+
+function speak(text,type,cb){
+addLog(text,type||"app");clearTimeout(speakFallbackTimer);
+if(!('speechSynthesis' in window)){isSpeaking=false;if(cb)cb();return;}
+try{
+window.speechSynthesis.cancel();isSpeaking=true;
+var u=new SpeechSynthesisUtterance(text);u.lang='de-DE';u.rate=1.08;
+u.onend=function(){clearTimeout(speakFallbackTimer);isSpeaking=false;if(cb)cb();};
+u.onerror=function(){clearTimeout(speakFallbackTimer);isSpeaking=false;if(cb)cb();};
+window.speechSynthesis.speak(u);
+speakFallbackTimer=setTimeout(function(){isSpeaking=false;},Math.min(4000,Math.max(1500,text.length*55)));
+}catch(e){isSpeaking=false;if(cb)cb();}
+}
+
+function playBreathingAudio(rr,st){
+try{window.speechSynthesis.cancel();}catch(e){}
+var banner=document.getElementById('rrBanner'),cdEl=document.getElementById('rrCountdown');
+banner.classList.remove('hidden');var sec=10;cdEl.textContent=sec;
+var cdInt=setInterval(function(){sec--;if(sec>0)cdEl.textContent=sec;else{clearInterval(cdInt);banner.classList.add('hidden');}},1000);
+try{
+unlockAudioContext();
+var dur=10.0,sr=audioCtx.sampleRate,len=sr*dur,buf=audioCtx.createBuffer(1,len,sr),data=buf.getChannelData(0);
+var b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
+for(var i=0;i<len;i++){var w=Math.random()*2-1;b0=.99886*b0+w*.0555179;b1=.99332*b1+w*.0750759;b2=.969*b2+w*.153852;b3=.8665*b3+w*.3104856;b4=.55*b4+w*.5329522;b5=-.7616*b5-w*.016898;data[i]=(b0+b1+b2+b3+b4+b5+b6+w*.5362)*.12;b6=w*.115926;}
+var src=audioCtx.createBufferSource();src.buffer=buf;
+var flt=audioCtx.createBiquadFilter();flt.type='bandpass';flt.frequency.value=st==="wheeze"?650:420;flt.Q.value=st==="wheeze"?3.5:1.2;
+var gain=audioCtx.createGain(),now=audioCtx.currentTime;gain.gain.setValueAtTime(.001,now);
+var cyc=60/rr;
+for(var t=0;t<dur;t+=cyc){var iE=t+cyc*.4,eE=Math.min(t+cyc*.9,dur);if(iE<=dur){gain.gain.linearRampToValueAtTime(1,now+t+cyc*.2);gain.gain.linearRampToValueAtTime(.2,now+iE);gain.gain.linearRampToValueAtTime(.7,now+t+cyc*.6);gain.gain.linearRampToValueAtTime(.01,now+eE);}}
+src.connect(flt);flt.connect(gain);gain.connect(audioCtx.destination);
+isSpeaking=true;statusText.textContent="10-Sekunden-Messung laeuft... Zaehle mit!";src.start(now);src.stop(now+dur);
+setTimeout(function(){isSpeaking=false;waitingForRRCount=true;banner.classList.add('hidden');statusText.textContent="Messung beendet - nenne Atemfrequenz!";speak("10 Sekunden sind um. Wie hoch ist die Atemfrequenz pro Minute?","app");},10200);
+}catch(e){isSpeaking=false;banner.classList.add('hidden');speak("Audio nicht verfuegbar. Atemfrequenz betraegt "+rr+" pro Minute.","app");}
+}
+
+function initSpeechRecognition(){
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){statusText.textContent="Browser unterstuetzt keine Spracherkennung.";return false;}
+recognition=new SR();recognition.lang='de-DE';recognition.continuous=true;recognition.interimResults=false;
+recognition.onstart=function(){micDot.classList.add('active');if(!waitingForRRCount)statusText.textContent=mode==="handover"?"Hoere Uebergabe zu... (Sag Uebergabe fertig)":"Mikrofon aktiv - Buddy hoert zu.";};
+recognition.onend=function(){micDot.classList.remove('active');if(mode!=="idle")setTimeout(function(){try{recognition.start();}catch(e){}},300);};
+recognition.onresult=function(ev){if(isSpeaking)return;var t=ev.results[ev.results.length-1][0].transcript;addLog(t,"user");processCommand(t);};
+return true;
+}
+
+function startScenario(){
+try{
+clearTimeout(thoraxSearchTimer);clearTimeout(speakFallbackTimer);
+var pool=[];for(var i=0;i<SCENARIOS.length;i++){var w=weights[SCENARIOS[i].id]||1;for(var j=0;j<w;j++)pool.push(SCENARIOS[i]);}
+currentScenario=pool[Math.floor(Math.random()*pool.length)]||SCENARIOS[0];
+interventionDone=false;isWorse=false;waitingForRRCount=false;
+schemaDone={x:false,a:false,b:false,c:false,d:false,e:false};updateSchemaPills();
+airwayBlocked=!!currentScenario.a_problem;
+hiddenBleedActive=Math.random()<.40;hiddenBleedStep=Math.floor(Math.random()*5)+1;
+bloodSweepCount=0;hiddenBleedFound=false;hiddenBleedManualPressure=false;hiddenBleedTreated=false;
+var bLocs=["am seitlichen Hals unter dem Kragen (erst manueller Druck, dann Wundtamponade erforderlich)","am ersten geprueften Oberarm (erst manueller Druck, dann Tourniquet oder Druckverband)","am zweiten geprueften Unterarm (erst manueller Druck, dann Tourniquet oder Druckverband)","am ersten geprueften Oberschenkel (erst manueller Druck, dann Tourniquet oder Druckverband)","am zweiten geprueften Unterschenkel (erst manueller Druck, dann Tourniquet oder Druckverband)"];
+hiddenBleedLocation=bLocs[hiddenBleedStep-1];
+hiddenThoraxActive=!hiddenBleedActive&&currentScenario.id!=="pneumo"&&(Math.random()<.35);
+hiddenThoraxType=Math.random()<.5?"open_wound":"tension_pneumo";
+var tSites=["an der rechten vorderen Brustwand unterhalb des Schluesselbeins","in der linken seitlichen Flanke unter dem Arm","am Ruecken rechts unterhalb des Schulterblatts","am Ruecken links paravertebral"];
+hiddenThoraxLocation=tSites[Math.floor(Math.random()*tSites.length)];
+hiddenThoraxSearching=false;hiddenThoraxFound=false;hiddenThoraxTreated=false;
+mode="active";handoverTranscript="";logBox.innerHTML="";
+document.getElementById('rrBanner').classList.add('hidden');
+document.getElementById('ratingControls').classList.add('hidden');
+document.getElementById('dispatchText').textContent=currentScenario.dispatch;
+startTime=Date.now();clearInterval(timerInterval);timerInterval=setInterval(updateTimer,1000);
+setTimeout(function(){unlockAudioContext();if(!recognition)initSpeechRecognition();if(recognition){try{recognition.start();}catch(e){}}speak(currentScenario.dispatch+" Starte jetzt mit deiner Beurteilung.","app");},100);
+}catch(err){addLog("Startfehler: "+err.message,"alert");}
+}
+
+function updateTimer(){
+var el=Math.floor((Date.now()-startTime)/1000);
+document.getElementById('timer').textContent=String(Math.floor(el/60)).padStart(2,'0')+":"+String(el%60).padStart(2,'0');
+if(el===90&&!interventionDone&&!isWorse&&mode==="active"){isWorse=true;addLog("90 Sekunden ohne kritische Intervention - Verschlechterung!","alert");speak("Achtung, der Zustand des Patienten verschlechtert sich sichtbar.","alert");}
+}
+
+function processCommand(cmd){
+var clean=normalizeText(cmd);
+if(mode==="handover"){if(hasAny(clean,["uebergabe fertig","fertig","ende"]))evaluateHandover();else handoverTranscript+=" "+clean;return;}
+if(mode!=="active")return;
+if(waitingForRRCount){var m=clean.match(/(\d+)/);if(m){waitingForRRCount=false;var uRR=parseInt(m[1],10);speak(Math.abs(uRR-expectedRR)<=3?"Verstanden, Atemfrequenz "+uRR+" pro Minute korrekt.":"Du hast "+uRR+" gezaehlt, tatsaechlich sind es "+expectedRR+" pro Minute.",Math.abs(uRR-expectedRR)<=3?"buddy":"alert");return;}}
+if(hasAny(clean,["ansprech","hoeren sie","alles in ordnung","hallo","wach","reagiert","reaktion","schmerzreiz","bewusstlos"])&&clean.indexOf("bewusstsein")===-1&&clean.indexOf("pupille")===-1){speak(currentScenario.responsive||"Patient reagiert auf Ansprache.","app");return;}
+if(hasAny(clean,["autoinjektor","auto injektor","notfallset","adrenalin","epipen","epi pen","allergiepass","eigenmedikation"])){speak("Der Patient hat leider kein eigenes Notfallset und keinen Autoinjektor dabei.","app");return;}
+if(hasAny(clean,["atemfrequenz","atemzuege","auszaehlen"])){
+if(airwayBlocked){speak("Achtung, Atemwege verlegt! Keine effektiven Atemzuege hoerbar.","alert");return;}
+expectedRR=isWorse?(currentScenario.rr_worse||currentScenario.rr||24):(currentScenario.rr||18);
+if(hiddenThoraxActive&&hiddenThoraxFound)expectedRR=Math.max(expectedRR,30);
+addLog("Starte 10-Sekunden-Atemgeraeusch (Soll: "+expectedRR+"/min)...","buddy");
+playBreathingAudio(expectedRR,currentScenario.breathSoundType||"normal");return;
+}
+if(hasAny(clean,["recap","rekap","rekapillarisierung"])){speak(isWorse?(currentScenario.recap_worse||currentScenario.recap):(currentScenario.recap||"Recap-Zeit unauffaellig unter 2 Sekunden."),"app");return;}
+if(hasAny(clean,["pupillenreaktion","pupillen lichtreaktion","pupillen leuchten","pupillencheck","pupillen pruefen","pupillen untersuchen","pupillenreaktion pruefen"])){speak(currentScenario.pupil_reaction||"Pupillen beidseits isokor und mittelweit mit prompter Lichtreaktion.","app");return;}
+if(hasAny(clean,["stich","schuss","leiste","ruecken","oberkoerper untersuchen","oberkoerper pruefen","oberkoerper abtasten","oberkoerper check","thorax untersuchen","thorax pruefen","thorax abtasten","brustkorb untersuchen"])){
+if(hiddenThoraxSearching){speak("Suche laeuft noch, schau weiter nach...","buddy");return;}
+if(hiddenThoraxFound){speak(hiddenThoraxType==="open_wound"?"Du hast bereits die luftziehende Stichwunde "+hiddenThoraxLocation+" entdeckt.":"Du hast bereits die Zeichen eines Spannungspneumothorax entdeckt.","alert");return;}
+hiddenThoraxSearching=true;var dSec=Math.floor(Math.random()*21)+10;
+addLog("Oberkoerper-, Ruecken- und Leisteninspektion laeuft ("+dSec+"s)...","buddy");
+speak("Suche laeuft, pruefe Vorderseite, Flanken und Ruecken...","buddy");
+clearTimeout(thoraxSearchTimer);
+thoraxSearchTimer=setTimeout(function(){
+hiddenThoraxSearching=false;if(mode!=="active")return;
+if(hiddenThoraxActive){
+hiddenThoraxFound=true;schemaDone.b=false;updateSchemaPills();
+if(hiddenThoraxType==="open_wound"){addLog("MODERATION (B nach "+dSec+"s): Offene Thoraxwunde "+hiddenThoraxLocation+"!","alert");speak("Stopp! Du entdeckst "+hiddenThoraxLocation+" eine blubbernde, luftziehende Stichwunde! Klebe sofort ein Chest Seal auf.","alert");}
+else{addLog("MODERATION (B nach "+dSec+"s): Spannungspneumothorax-Zeichen entdeckt!","alert");speak("Achtung! Einseitig fehlendes Atemgeraeusch, hypersonorer Klopfschall und gestaute Halsvenen - Verdacht auf Spannungspneumothorax! Sofort Sauerstoff, Oberkoerper hoch und Notarzt nachfordern.","alert");}
+}else speak(currentScenario.b_inspect||"Oberkoerper, Ruecken und Leiste unauffaellig.","app");
+},dSec*1000);return;
+}
+if(hasAny(clean,["kein blut","keine wunde","haende sauber"])){
+var prev=bloodSweepCount;
+if(clean.indexOf("hals")!==-1)bloodSweepCount=Math.max(bloodSweepCount+1,1);
+else if(clean.indexOf("arm")!==-1)bloodSweepCount=bloodSweepCount<2?2:3;
+else if(clean.indexOf("bein")!==-1)bloodSweepCount=bloodSweepCount<4?4:5;
+else{var bM=clean.match(/kein blut/g),wM=clean.match(/keine wunde/g),aM=clean.match(/kein blut|keine wunde|haende sauber/g);bloodSweepCount+=(bM&&wM)?Math.max(bM.length,wM.length):(aM?aM.length:1);}
+if(hiddenBleedActive&&!hiddenBleedFound&&prev<hiddenBleedStep&&bloodSweepCount>=hiddenBleedStep){
+hiddenBleedFound=true;schemaDone.x=false;updateSchemaPills();
+addLog("MODERATION (Schritt "+hiddenBleedStep+"): Blut an Handschuhen "+hiddenBleedLocation+"!","alert");
+speak("Stopp! Frisches Blut an deinen Handschuhen - stark blutende Wunde "+hiddenBleedLocation+"!","alert");
+}else if(hiddenBleedActive&&hiddenBleedFound&&!hiddenBleedTreated)speak("Achtung, die entdeckte Blutung "+hiddenBleedLocation+" ist noch nicht dauerhaft versorgt!","alert");
+return;
+}
+var closeChecks=[
+{key:"x",phrases:["kein x","keine x","kein ex","kein ix","kein blutungsproblem","x unauffaellig","x versorgt","x kontrolliert","x behoben","blutung gestoppt","blutung versorgt","x fertig","x abgeschlossen"],reply:"Verstanden, X-Ebene unter Kontrolle."},
+{key:"a",phrases:["kein a","keine a","kein ah","kein ab","keine ab","kein haar","kein art","kein er problem","kein atemweg","kein atemwegsproblem","atemweg frei","atemwege frei","atemwege sind frei","atemweg unauffaellig","atemwege unauffaellig","atemwege gesichert","atemweg gesichert","a unauffaellig","a versorgt","a kontrolliert","a behoben","a fertig","a abgeschlossen"],reply:"Verstanden, Atemweg unter Kontrolle, weiter zu B."},
+{key:"b",phrases:["kein b","keine b","kein be","kein bee","kein atmungsproblem","atmung frei","atmung stabil","atmung unauffaellig","b unauffaellig","b versorgt","b kontrolliert","b stabilisiert","b kritisch","chest seal klebt","wunde abgeklebt","b fertig","b abgeschlossen"],reply:"Verstanden, B-Ebene unter Kontrolle, weiter zu C."},
+{key:"c",phrases:["kein c","keine c","kein ze","kein ce","kein see","kein kreislaufproblem","kreislauf stabil","kreislauf unauffaellig","c unauffaellig","c versorgt","c kontrolliert","c stabilisiert","c fertig","c abgeschlossen"],reply:"Verstanden, C-Ebene unter Kontrolle, weiter zu D."},
+{key:"d",phrases:["kein d","keine d","kein de","kein dee","neurologie unauffaellig","neurologie stabil","d unauffaellig","d versorgt","d kontrolliert","d kritisch","d problem","d dokumentiert","keine glukose","keine glucose","keine orale gabe","aspirationsgefahr","weiter zu e","d fertig","d abgeschlossen"],reply:"Verstanden, D-Ebene erfasst und ueberwacht, weiter zu E."},
+{key:"e",phrases:["kein e","keine e","kein eh","kein ee","bodycheck fertig","bodycheck abgeschlossen","e unauffaellig","e versorgt","e kontrolliert","e fertig","e abgeschlossen"],reply:"Verstanden, E-Ebene abgeschlossen."}
+];
+for(var i=0;i<closeChecks.length;i++){
+var it=closeChecks[i];
+if(hasAny(clean,it.phrases)){
+if(it.key==="x"&&hiddenBleedActive&&hiddenBleedFound&&!hiddenBleedTreated){speak(hiddenBleedManualPressure?"Manueller Druck haelt die Blutung auf, aber deine Haende sind gebunden! Lege zuerst Tourniquet, Druckverband oder Wundtamponade an.":"Stopp, du hast noch eine unversorgte Blutung entdeckt.","alert");return;}
+if(it.key==="a"&&airwayBlocked){speak("Stopp, die Atemwege sind noch verlegt! Sichere zuerst den Atemweg.","alert");return;}
+if(it.key==="b"&&hiddenThoraxSearching){speak("Warte kurz, die Inspektion von Oberkoerper und Ruecken laeuft noch!","alert");return;}
+if(it.key==="b"&&hiddenThoraxActive&&hiddenThoraxFound&&hiddenThoraxType==="open_wound"&&!hiddenThoraxTreated){speak("Stopp, die offene Thoraxwunde zieht noch Luft! Klebe zuerst ein Chest Seal auf.","alert");return;}
+schemaDone[it.key]=true;updateSchemaPills();speak(it.reply,"buddy");return;
+}
+}
+if(hasAny(clean,["pulsoxi","saettigung","spo2","fingerclip","sauerstoffwert"])){
+if(hiddenThoraxActive&&hiddenThoraxFound){speak("Pulsoximeter zeigt kritische 84 Prozent bei einer Herzfrequenz von 136 pro Minute.","alert");return;}
+speak(isWorse?(currentScenario.spo2_worse||currentScenario.b_worse):(currentScenario.spo2_only||currentScenario.b),"app");return;
+}
+if(hasAny(clean,["sauerstoff","o2"])&&clean.indexOf("wert")===-1&&clean.indexOf("saettigung")===-1){
+var lM=clean.match(/(\d+)/);
+for(var cI=0;cI<currentScenario.criticalAction.length;cI++)if(currentScenario.criticalAction[cI]==="sauerstoff"&&!interventionDone){interventionDone=true;addLog("Kritische Basismassnahme (SAUERSTOFF) bestaetigt!","buddy");}
+speak(lM?"Verstanden, "+lM[1]+" Liter Sauerstoff werden verabreicht.":"Verstanden, Sauerstoff wird verabreicht.","buddy");return;
+}
+var actions=[
+{k:["manueller druck","manuelle kompression","direkter druck","manuell abdruecken","wunde abdruecken","blutung abdruecken","hand auf die wunde","kompression auf die wunde"],t:"mp",r:"Verstanden, manueller Druck auf die Wunde steht! Jetzt Tourniquet, Druckverband oder Wundtamponade anschliessen."},
+{k:["chest seal","chestseal","thoraxpflaster","ventilpflaster","luftdicht abkleben"],t:"th",r:"Verstanden, Chest Seal mit Ventil ist luftdicht aufgeklebt. Ueberwache engmaschig auf Spannungspneumothorax!"},
+{k:["tourniquet","turniket","turnikett","turnikee","turnike","toniquet","tonikett","tourniket","tour ni","abbinder","abbinden"],t:"tq",r:"Verstanden, Tourniquet wird angelegt und Uhrzeit notiert."},
+{k:["druckverband"],t:"bl",r:"Verstanden, Druckverband wird angelegt."},
+{k:["tamponade","wundtamponade","haemostyptikum"],t:"bl",r:"Verstanden, Wundtamponade und direkter Druck werden durchgefuehrt."},
+{k:["guedel","guedeltubus","guertel","mundtubus"],t:"aw",r:"Verstanden, Guedel-Tubus ist eingesetzt, Atemwege frei."},
+{k:["wendl","wendel","nasentubus"],t:"aw",r:"Verstanden, Wendl-Tubus ist eingesetzt, Atemwege frei."},
+{k:["larynxtubus","larynx tubus","larynx","larinx"],t:"aw",r:"Verstanden, Larynxtubus ist platziert und geblockt."},
+{k:["igel","i gel"],t:"aw",r:"Verstanden, i-gel-Maske ist platziert, Atemwege gesichert."},
+{k:["esmarch","ueberstrecken","kinn anheben"],t:"aw",r:"Verstanden, Atemwege werden durch Esmarch-Handgriff freigehalten."},
+{k:["absaugen","absaugung"],t:"aw",r:"Verstanden, Mundraum wird abgesaugt."},
+{k:["seitenlage"],t:"aw",r:"Verstanden, Patient wird in stabile Seitenlage gedreht."},
+{k:["kuehlen","eis","kuehlpack"],t:"ot",r:"Verstanden, Halsbereich wird vorsichtig gekuehlt."},
+{k:["oberkoerper hoch","oberkoerper erhoeht","oberkoerper lagern","halbsitzend","sitzend lagern"],t:"ot",r:"Verstanden, Oberkoerper wird erhoeht gelagert."},
+{k:["schocklage","beine hoch"],t:"ot",r:"Verstanden, Patient wird in Schocklage gebracht."},
+{k:["waerme","decke","rettungsdecke"],t:"ot",r:"Verstanden, Waermeerhalt mit Rettungsdecke ist sichergestellt."},
+{k:["notarzt","nef"],t:"ot",r:"Verstanden, Notarzt wird ueber Leitstelle nachgefordert."}
+];
+for(var aI=0;aI<actions.length;aI++){
+var act=actions[aI];
+if(hasAny(clean,act.k)){
+if(act.t==="mp"){hiddenBleedManualPressure=true;if(hiddenBleedFound&&!hiddenBleedTreated)addLog("Sofortmassnahme: Manueller Druck auf entdeckte Blutung!","buddy");}
+if(act.t==="tq"&&hiddenBleedFound&&hiddenBleedStep===1&&!hiddenBleedTreated){speak("Achtung, am Hals ist kein Tourniquet moeglich! Nutze Wundtamponade und direkten Druck.","alert");return;}
+if(act.t==="th"&&hiddenThoraxFound&&!hiddenThoraxTreated){hiddenThoraxTreated=true;addLog("Thoraxwunde mit Chest Seal versorgt!","buddy");}
+if((act.t==="bl"||act.t==="tq")&&hiddenBleedFound&&!hiddenBleedTreated){hiddenBleedTreated=true;addLog("Entdeckte Blutung versorgt!","buddy");}
+if(act.t==="aw"&&airwayBlocked){airwayBlocked=false;addLog("Atemwegsverlegung behoben!","buddy");}
+for(var crI=0;crI<currentScenario.criticalAction.length;crI++)if(clean.indexOf(currentScenario.criticalAction[crI])!==-1&&!interventionDone){interventionDone=true;addLog("Kritische Basismassnahme ("+currentScenario.criticalAction[crI].toUpperCase()+") bestaetigt!","buddy");}
+speak(act.r,"buddy");return;
+}
+}
+if(clean.indexOf("uebergabe")!==-1){triggerHandoverMode();return;}
+if(hasAny(clean,["blutung","check x"])||clean==="x"||clean==="ex")speak(currentScenario.x,"app");
+else if(hasAny(clean,["mund","rachen","atemweg","check a"])||clean==="a"){if(!schemaDone.x)addLog("Buddy-Hinweis: X wurde noch nicht abgeschlossen.","alert");speak(airwayBlocked?currentScenario.a:(currentScenario.a_problem?"Mundraum ist frei, Atemweg durch deine Massnahme gesichert.":currentScenario.a),airwayBlocked?"alert":"app");}
+else if(hasAny(clean,["atmung","lunge","abhoeren","auskult","check b"])||clean==="b"){if(airwayBlocked)speak("Achtung, Atemwege noch verlegt! Kaum Luftaustausch.","alert");else if(hiddenThoraxActive&&hiddenThoraxFound)speak("SpO2 84 Prozent, einseitig aufgehobenes Atemgeraeusch und hypersonorer Klopfschall.","alert");else speak(isWorse?currentScenario.b_worse:currentScenario.b,"app");}
+else if(hasAny(clean,["puls","blutdruck","kreislauf","haut","check c"])||clean==="c")speak(isWorse?currentScenario.c_worse:currentScenario.c,"app");
+else if(hasAny(clean,["bewusstsein","pupillen","blutzucker","gcs","check d"])||clean==="d")speak(currentScenario.d,"app");
+else if(hasAny(clean,["temperatur","bodycheck","sampler","check e"])||clean==="e")speak(currentScenario.e,"app");
+}
+
+function triggerHandoverMode(){
+if(mode!=="active")return;clearTimeout(thoraxSearchTimer);hiddenThoraxSearching=false;mode="handover";handoverTranscript="";
+statusText.textContent="Uebergabe aktiv. Sage am Ende Uebergabe fertig.";
+speak("Der Rettungswagen ist eingetroffen. Bitte gib deine Uebergabe durch und sage am Ende: Uebergabe fertig.","app");
+}
+
+function evaluateHandover(){
+mode="idle";clearInterval(timerInterval);clearTimeout(thoraxSearchTimer);if(recognition){try{recognition.stop();}catch(e){}}
+var el=Math.floor((Date.now()-startTime)/1000),hits=0,miss=[];
+for(var i=0;i<currentScenario.handoverKeywords.length;i++){var kw=currentScenario.handoverKeywords[i];if(handoverTranscript.indexOf(kw)!==-1)hits++;else miss.push(kw);}
+if(hiddenBleedFound&&!hasAny(handoverTranscript,["zweite","weitere","blutung"]))miss.push("entdeckte Blutung");
+if(hiddenThoraxFound&&!hasAny(handoverTranscript,["thorax","chest","pneumothorax","stich","ruecken"]))miss.push("Thoraxbefund / Chest Seal");
+var score=Math.round((hits/currentScenario.handoverKeywords.length)*100);
+document.getElementById('ratingControls').classList.remove('hidden');statusText.textContent="Einsatz beendet. Bewerte deinen Durchlauf.";
+var fb="Einsatz beendet nach "+el+" Sekunden. ";
+if(hiddenBleedFound&&!hiddenBleedTreated)fb+="Achtung: Entdeckte Blutung wurde nicht dauerhaft versorgt! ";
+else if(hiddenThoraxFound&&hiddenThoraxType==="open_wound"&&!hiddenThoraxTreated)fb+="Achtung: Offene Thoraxwunde wurde nicht mit Chest Seal versorgt! ";
+else if(airwayBlocked)fb+="Achtung: Atemwegsverlegung wurde nicht behoben! ";
+else fb+=interventionDone?"Kritische Basismassnahme kam rechtzeitig. ":"Kritische Basismassnahme hat gefehlt. ";
+fb+="Uebergabe-Score: "+score+" Prozent. "+(miss.length>0?"Fehlende Punkte: "+miss.slice(0,4).join(", ")+". ":"")+"Aufloesung: "+currentScenario.debriefing;
+speak(fb,"app");
+}
+
+function rateScenario(ok){
+if(!currentScenario)return;weights[currentScenario.id]=ok?1:3;
+try{localStorage.setItem('fr_weights',JSON.stringify(weights));}catch(e){}
+addLog(ok?"Bewertung: Normaler Rhythmus.":"Bewertung: Erscheint oefter.","alert");
+document.getElementById('ratingControls').classList.add('hidden');
+}
+</script>
+</body>
+</html>
