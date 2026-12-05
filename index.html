@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>First Responder xABCDE Trainer</title>
+    <title>FYR – xABCDE Tactical Trainer</title>
     <style>
         :root {
             --bg: #05070b;
@@ -12,7 +12,7 @@
             --border: #1b2434;
             --text: #f1f5f9;
             --muted: #7c8ba1;
-            --accent: #dc2626;
+            --accent: #2563eb;
             --tbl: #2563eb;
             --tbl-glow: rgba(37, 99, 235, 0.55);
             --green: #22c55e;
@@ -41,16 +41,26 @@
             border-bottom: 2px solid var(--tbl);
             box-shadow: 0 4px 14px -4px var(--tbl-glow);
         }
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
         h1 {
-            font-size: 1.25rem;
+            font-size: 1.55rem;
             margin: 0;
             color: var(--text);
-            letter-spacing: 0.8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            letter-spacing: 2.5px;
+            font-weight: 800;
+            line-height: 1.05;
         }
         h1 span { color: var(--blue); }
+        .subtitle {
+            font-size: 0.7rem;
+            color: var(--muted);
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            margin-top: 3px;
+        }
         .timer { font-family: monospace; font-size: 1.25rem; font-weight: bold; color: var(--amber); }
         .card {
             background: var(--card);
@@ -99,6 +109,35 @@
             color: var(--green);
             box-shadow: inset 0 0 8px rgba(34, 197, 94, 0.15);
         }
+        .hero-box {
+            background: var(--deep);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+        }
+        .hero-box img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: cover;
+            object-position: center 22%;
+            display: block;
+            filter: contrast(1.08);
+        }
+        .hero-caption {
+            padding: 8px 12px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            background: linear-gradient(180deg, rgba(2, 4, 8, 0.85), var(--deep));
+            border-top: 1px solid rgba(37, 99, 235, 0.35);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hero-caption strong {
+            color: var(--blue);
+            letter-spacing: 0.8px;
+        }
         .dispatch-box {
             background: var(--deep);
             border-left: 3px solid var(--tbl);
@@ -119,13 +158,30 @@
             margin-bottom: 12px;
             font-size: 1.1rem;
         }
-        .log {
-            height: 200px;
-            overflow-y: auto;
+        .log-wrapper {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
             background: var(--deep);
             border: 1px solid #111827;
+        }
+        .log-watermark {
+            position: absolute;
+            inset: 0;
+            background-image: url('reaper.png');
+            background-size: cover;
+            background-position: center 25%;
+            opacity: 0.14;
+            filter: grayscale(35%) contrast(1.15);
+            pointer-events: none;
+        }
+        .log {
+            position: relative;
+            z-index: 1;
+            height: 200px;
+            overflow-y: auto;
+            background: transparent;
             padding: 12px;
-            border-radius: 8px;
             font-size: 0.9rem;
             display: flex;
             flex-direction: column;
@@ -139,7 +195,8 @@
         button {
             background: var(--accent);
             color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(96, 165, 250, 0.35);
+            box-shadow: 0 2px 12px rgba(37, 99, 235, 0.35);
             padding: 14px;
             border-radius: 8px;
             font-size: 1rem;
@@ -150,9 +207,15 @@
         button.secondary {
             background: #111827;
             border: 1px solid rgba(37, 99, 235, 0.45);
+            box-shadow: none;
             color: #dbeafe;
         }
-        button.success { background: var(--green); color: #020408; }
+        button.success {
+            background: var(--green);
+            border-color: rgba(34, 197, 94, 0.4);
+            box-shadow: none;
+            color: #020408;
+        }
         .commands-hint { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
         .commands-hint strong { color: #cbd5e1; }
         .badge {
@@ -181,7 +244,10 @@
 
 <div class="container">
     <header>
-        <h1>FR <span>xABCDE</span> TRAINER</h1>
+        <div class="brand">
+            <h1>F<span>Y</span>R</h1>
+            <div class="subtitle">xABCDE Tactical Trainer</div>
+        </div>
         <div class="timer" id="timer">00:00</div>
     </header>
 
@@ -202,11 +268,21 @@
             <div class="pill" id="pill-d">D</div>
             <div class="pill" id="pill-e">E</div>
         </div>
-        <div class="dispatch-box" id="dispatchText">Kein aktiver Einsatz.</div>
+        <div class="hero-box" id="heroBox">
+            <img src="reaper.png" alt="FYR" onerror="document.getElementById('heroBox').classList.add('hidden');">
+            <div class="hero-caption">
+                <span>Kein aktiver Einsatz</span>
+                <strong>NOT TODAY, REAPER</strong>
+            </div>
+        </div>
+        <div class="dispatch-box hidden" id="dispatchText">Kein aktiver Einsatz.</div>
     </div>
 
     <div class="card">
-        <div class="log" id="logBox"></div>
+        <div class="log-wrapper">
+            <div class="log-watermark"></div>
+            <div class="log" id="logBox"></div>
+        </div>
     </div>
 
     <div class="btn-grid" id="mainControls">
@@ -467,7 +543,10 @@ function startScenario() {
         mode = "active"; handoverTranscript = ""; logBox.innerHTML = "";
         document.getElementById('rrBanner').classList.add('hidden');
         document.getElementById('ratingControls').classList.add('hidden');
-        document.getElementById('dispatchText').textContent = currentScenario.dispatch;
+        document.getElementById('heroBox').classList.add('hidden');
+        var dispatchEl = document.getElementById('dispatchText');
+        dispatchEl.classList.remove('hidden');
+        dispatchEl.textContent = currentScenario.dispatch;
 
         startTime = Date.now();
         clearInterval(timerInterval);
