@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FYR – xABCDE Tactical Trainer</title>
+    <link rel="icon" type="image/png" href="reaper.png">
+    <link rel="apple-touch-icon" href="reaper.png">
+    <meta name="theme-color" content="#05070b">
     <style>
         :root {
             --bg: #05070b;
@@ -60,6 +63,22 @@
             letter-spacing: 1.4px;
             text-transform: uppercase;
             margin-top: 3px;
+        }
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .help-btn {
+            background: #111827;
+            border: 1px solid rgba(37, 99, 235, 0.5);
+            color: #dbeafe;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            box-shadow: none;
+            cursor: pointer;
         }
         .timer { font-family: monospace; font-size: 1.25rem; font-weight: bold; color: var(--amber); }
         .card {
@@ -227,7 +246,82 @@
             margin: 2px;
             color: #cbd5e1;
         }
-        .hidden { display: none; }
+
+        /* Briefing Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 4, 8, 0.86);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .modal-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: 2px solid var(--tbl);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 560px;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 18px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.85);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+        .modal-header h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: var(--blue);
+            letter-spacing: 0.6px;
+        }
+        .close-x {
+            background: #111827;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 4px 10px;
+            font-size: 0.9rem;
+            box-shadow: none;
+        }
+        .guide-section {
+            margin-bottom: 14px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
+        .guide-section h3 {
+            margin: 0 0 6px 0;
+            font-size: 0.92rem;
+            color: var(--text);
+        }
+        .guide-section ul {
+            margin: 0;
+            padding-left: 18px;
+        }
+        .guide-section li {
+            margin-bottom: 6px;
+        }
+        .example-flow {
+            background: var(--deep);
+            border-left: 3px solid var(--green);
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.83rem;
+            color: #94a3b8;
+            line-height: 1.55;
+        }
+        .example-flow strong { color: var(--green); }
+        .hidden { display: none !important; }
     </style>
     <script>
         window.onerror = function(msg, url, line, col) {
@@ -248,7 +342,10 @@
             <h1>F<span>Y</span>R</h1>
             <div class="subtitle">xABCDE Tactical Trainer</div>
         </div>
-        <div class="timer" id="timer">00:00</div>
+        <div class="header-right">
+            <button class="help-btn" type="button" onclick="toggleGuide(true)">? Briefing</button>
+            <div class="timer" id="timer">00:00</div>
+        </div>
     </header>
 
     <div class="rr-banner hidden" id="rrBanner">
@@ -286,7 +383,7 @@
     </div>
 
     <div class="btn-grid" id="mainControls">
-        <button id="startBtn" type="button" onclick="startScenario()">Neuer Zufalls-Einsatz</button>
+        <button id="startBtn" type="button" onclick="startScenario()">Einsatzuebernahme</button>
         <button class="secondary" id="handoverBtn" type="button" onclick="triggerHandoverMode()">Uebergabe an den RTW</button>
     </div>
 
@@ -314,6 +411,48 @@
     </div>
 </div>
 
+<!-- Briefing Modal -->
+<div class="modal-backdrop hidden" id="guideModal" onclick="if(event.target === this) toggleGuide(false)">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2>FYR – Einsatz-Briefing</h2>
+            <button class="close-x" type="button" onclick="toggleGuide(false)">X</button>
+        </div>
+
+        <div class="guide-section">
+            <h3>1. Technik & Sprachsteuerung</h3>
+            <ul>
+                <li><strong>Browser:</strong> Nutze am besten <strong>Chrome</strong> oder <strong>Edge</strong> (Android/Desktop) und erlaube beim Start den Mikrofonzugriff.</li>
+                <li><strong>Funkdisziplin:</strong> Warte kurz, bis die App bzw. dein Buddy fertig ausgesprochen hat. Solange die Sprachausgabe laeuft, ist das Mikrofon stummgeschaltet.</li>
+            </ul>
+        </div>
+
+        <div class="guide-section">
+            <h3>2. Besonderheiten im xABCDE-Ablauf</h3>
+            <ul>
+                <li><strong>Blood-Sweep (x):</strong> Taste den Patienten systematisch ab und sage 5× <em>„Kein Blut, keine Wunde“</em> (Hals, beide Arme, beide Beine). Versteckte Blutungen werden erst dadurch ausgeloest!</li>
+                <li><strong>Ebenen aktiv abschliessen:</strong> Beende jede Ebene ausdruecklich mit <em>„Kein [X–E]-Problem“</em> oder <em>„[X–E]-Problem versorgt, weiter mit [A–E]“</em>, damit die Status-Pills gruen werden.</li>
+                <li><strong>Echtzeit-Checks:</strong> Die Inspektion von Oberkoerper/Ruecken/Leiste dauert <strong>10–30 Sekunden</strong>. Bei <em>„Atemfrequenz“</em> hoerst du 10 Sekunden lang Atemzuege zum Mitzahlen (Ergebnis danach × 6 nennen).</li>
+                <li><strong>90-Sekunden-Timer:</strong> Ohne kritische Basismassnahme verschlechtert sich der Patient nach 90 Sekunden sichtbar.</li>
+            </ul>
+        </div>
+
+        <div class="guide-section">
+            <h3>3. Beispiel-Durchlauf</h3>
+            <div class="example-flow">
+                <strong>Du:</strong> „Patient ansprechen.“ → <em>Lage antwortet</em><br>
+                <strong>Du:</strong> 5× „Kein Blut, keine Wunde.“ → „Kein X-Problem, weiter mit A.“<br>
+                <strong>Du:</strong> „Mundraum und Atemweg checken.“ → „Atemweg gesichert, weiter mit B.“<br>
+                <strong>Du:</strong> „Oberkoerper, Ruecken und Leiste checken. Atemfrequenz. Pulsoximeter.“<br>
+                <strong>Du:</strong> „Puls, Blutdruck und Recap-Zeit. Blutzucker und Pupillenreaktion. Bodycheck.“<br>
+                <strong>Du:</strong> „Uebergabe an den RTW.“ → <em>Deine Uebergabe sprechen</em> → „Uebergabe fertig.“
+            </div>
+        </div>
+
+        <button type="button" style="width: 100%;" onclick="toggleGuide(false)">Verstanden, zurueck zum Einsatz</button>
+    </div>
+</div>
+
 <!-- Externe Falldatenbank -->
 <script src="szenarien.js"></script>
 
@@ -323,6 +462,13 @@ var statusText = document.getElementById('statusText');
 var logBox = document.getElementById('logBox');
 var micDot = document.getElementById('micDot');
 
+function toggleGuide(show) {
+    var modal = document.getElementById('guideModal');
+    if (!modal) return;
+    if (show) modal.classList.remove('hidden');
+    else modal.classList.add('hidden');
+}
+
 if (typeof SCENARIOS === 'undefined' || !SCENARIOS.length) {
     if (statusText) {
         statusText.style.color = '#ef4444';
@@ -330,7 +476,7 @@ if (typeof SCENARIOS === 'undefined' || !SCENARIOS.length) {
     }
 } else {
     if (statusText) {
-        statusText.textContent = 'Bereit (' + SCENARIOS.length + ' Einsaetze geladen). Druecke Start.';
+        statusText.textContent = 'Bereit (' + SCENARIOS.length + ' Einsaetze geladen). Druecke Einsatzuebernahme.';
     }
 }
 
@@ -351,6 +497,46 @@ var hiddenThoraxActive = false, hiddenThoraxType = "", hiddenThoraxLocation = ""
 var hiddenThoraxSearching = false, hiddenThoraxFound = false, hiddenThoraxTreated = false;
 var waitingForRRCount = false, expectedRR = 16, mode = "idle", handoverTranscript = "";
 var recognition = null, isSpeaking = false, audioCtx = null;
+var buddyVoice = null, moderatorVoice = null;
+
+function loadVoices() {
+    if (!('speechSynthesis' in window)) return;
+    var voices = window.speechSynthesis.getVoices() || [];
+    var deVoices = [];
+    for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('de') === 0) {
+            deVoices.push(voices[i]);
+        }
+    }
+    if (!deVoices.length) return;
+
+    var maleHints = ["markus", "stefan", "conrad", "florian", "killian", "jonas", "christoph", "male", "mann", "daniel", "hans"];
+    var femaleHints = ["katja", "hedda", "anna", "petra", "vicki", "marlene", "amala", "female", "frau", "gisela"];
+
+    for (var j = 0; j < deVoices.length; j++) {
+        var n = deVoices[j].name.toLowerCase();
+        if (!buddyVoice) {
+            for (var m = 0; m < maleHints.length; m++) {
+                if (n.indexOf(maleHints[m]) !== -1) { buddyVoice = deVoices[j]; break; }
+            }
+        }
+        if (!moderatorVoice) {
+            for (var f = 0; f < femaleHints.length; f++) {
+                if (n.indexOf(femaleHints[f]) !== -1) { moderatorVoice = deVoices[j]; break; }
+            }
+        }
+    }
+
+    if (!buddyVoice) buddyVoice = deVoices[0];
+    if (!moderatorVoice) {
+        moderatorVoice = deVoices.length > 1 ? deVoices[1] : deVoices[0];
+    }
+}
+
+if ('speechSynthesis' in window) {
+    loadVoices();
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+}
 
 function normalizeText(str) {
     var clean = str.toLowerCase()
@@ -402,15 +588,26 @@ function speak(text, type, callback) {
         return;
     }
     try {
+        if (!buddyVoice || !moderatorVoice) loadVoices();
         window.speechSynthesis.cancel();
         isSpeaking = true;
         var u = new SpeechSynthesisUtterance(text);
         u.lang = 'de-DE';
-        u.rate = 1.08;
+
+        if (type === "buddy") {
+            if (buddyVoice) u.voice = buddyVoice;
+            u.pitch = 0.80;
+            u.rate = 0.96;
+        } else {
+            if (moderatorVoice) u.voice = moderatorVoice;
+            u.pitch = 1.06;
+            u.rate = 1.08;
+        }
+
         u.onend = function() { clearTimeout(speakFallbackTimer); isSpeaking = false; if (callback) callback(); };
         u.onerror = function() { clearTimeout(speakFallbackTimer); isSpeaking = false; if (callback) callback(); };
         window.speechSynthesis.speak(u);
-        speakFallbackTimer = setTimeout(function() { isSpeaking = false; }, Math.min(4000, Math.max(1500, text.length * 55)));
+        speakFallbackTimer = setTimeout(function() { isSpeaking = false; }, Math.min(4500, Math.max(1600, text.length * 60)));
     } catch (e) {
         isSpeaking = false;
         if (callback) callback();
@@ -504,6 +701,8 @@ function startScenario() {
             addLog("Fehler: szenarien.js fehlt!", "alert");
             return;
         }
+        toggleGuide(false);
+        loadVoices();
         clearTimeout(thoraxSearchTimer); clearTimeout(speakFallbackTimer);
         var pool = [];
         for (var i = 0; i < SCENARIOS.length; i++) {
