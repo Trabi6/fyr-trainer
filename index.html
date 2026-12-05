@@ -6,13 +6,17 @@
     <title>First Responder xABCDE Trainer</title>
     <style>
         :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f8fafc;
-            --muted: #94a3b8;
-            --accent: #ef4444;
+            --bg: #05070b;
+            --card: #0b0f17;
+            --deep: #020408;
+            --border: #1b2434;
+            --text: #f1f5f9;
+            --muted: #7c8ba1;
+            --accent: #dc2626;
+            --tbl: #2563eb;
+            --tbl-glow: rgba(37, 99, 235, 0.55);
             --green: #22c55e;
-            --blue: #3b82f6;
+            --blue: #60a5fa;
             --amber: #f59e0b;
         }
         * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
@@ -31,18 +35,30 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #334155;
             padding-bottom: 12px;
             margin-bottom: 16px;
+            position: relative;
+            border-bottom: 2px solid var(--tbl);
+            box-shadow: 0 4px 14px -4px var(--tbl-glow);
         }
-        h1 { font-size: 1.25rem; margin: 0; color: var(--accent); letter-spacing: 0.5px; }
+        h1 {
+            font-size: 1.25rem;
+            margin: 0;
+            color: var(--text);
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        h1 span { color: var(--blue); }
         .timer { font-family: monospace; font-size: 1.25rem; font-weight: bold; color: var(--amber); }
         .card {
             background: var(--card);
             border-radius: 12px;
             padding: 16px;
             margin-bottom: 16px;
-            border: 1px solid #334155;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
         }
         .status-bar {
             display: flex;
@@ -56,7 +72,7 @@
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background: #64748b;
+            background: #334155;
             flex-shrink: 0;
         }
         .mic-dot.active {
@@ -71,23 +87,29 @@
             text-align: center;
             padding: 6px 0;
             border-radius: 6px;
-            background: #0f172a;
-            border: 1px solid #334155;
+            background: var(--deep);
+            border: 1px solid var(--border);
             font-weight: bold;
             font-size: 0.85rem;
             color: var(--muted);
         }
-        .pill.done { background: rgba(34, 197, 94, 0.2); border-color: var(--green); color: var(--green); }
+        .pill.done {
+            background: rgba(34, 197, 94, 0.14);
+            border-color: var(--green);
+            color: var(--green);
+            box-shadow: inset 0 0 8px rgba(34, 197, 94, 0.15);
+        }
         .dispatch-box {
-            background: #020617;
-            border-left: 4px solid var(--accent);
+            background: var(--deep);
+            border-left: 3px solid var(--tbl);
             padding: 12px;
             border-radius: 6px;
             font-size: 1.05rem;
             line-height: 1.4;
+            color: #e2e8f0;
         }
         .rr-banner {
-            background: rgba(245, 158, 11, 0.2);
+            background: rgba(245, 158, 11, 0.14);
             border: 1px solid var(--amber);
             color: var(--amber);
             padding: 12px;
@@ -100,7 +122,8 @@
         .log {
             height: 200px;
             overflow-y: auto;
-            background: #020617;
+            background: var(--deep);
+            border: 1px solid #111827;
             padding: 12px;
             border-radius: 8px;
             font-size: 0.9rem;
@@ -115,8 +138,8 @@
         .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         button {
             background: var(--accent);
-            color: white;
-            border: none;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.08);
             padding: 14px;
             border-radius: 8px;
             font-size: 1rem;
@@ -124,16 +147,22 @@
             cursor: pointer;
         }
         button:active { transform: scale(0.98); }
-        button.secondary { background: #334155; }
-        button.success { background: var(--green); color: #020617; }
+        button.secondary {
+            background: #111827;
+            border: 1px solid rgba(37, 99, 235, 0.45);
+            color: #dbeafe;
+        }
+        button.success { background: var(--green); color: #020408; }
         .commands-hint { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+        .commands-hint strong { color: #cbd5e1; }
         .badge {
             display: inline-block;
-            background: #334155;
+            background: #111827;
+            border: 1px solid var(--border);
             padding: 2px 6px;
             border-radius: 4px;
             margin: 2px;
-            color: #e2e8f0;
+            color: #cbd5e1;
         }
         .hidden { display: none; }
     </style>
@@ -152,7 +181,7 @@
 
 <div class="container">
     <header>
-        <h1>FR xABCDE TRAINER</h1>
+        <h1>FR <span>xABCDE</span> TRAINER</h1>
         <div class="timer" id="timer">00:00</div>
     </header>
 
@@ -182,7 +211,7 @@
 
     <div class="btn-grid" id="mainControls">
         <button id="startBtn" type="button" onclick="startScenario()">Neuer Zufalls-Einsatz</button>
-        <button class="secondary" id="handoverBtn" type="button" onclick="triggerHandoverMode()">Uebergabe starten</button>
+        <button class="secondary" id="handoverBtn" type="button" onclick="triggerHandoverMode()">Uebergabe an den RTW</button>
     </div>
 
     <div class="btn-grid hidden" id="ratingControls" style="margin-top: 10px;">
@@ -204,7 +233,7 @@
             <span class="badge">Manueller Druck → Tourniquet / Druckverband / Tamponade / Chest Seal</span>
             <span class="badge">Guedel / Wendl / Larynxtubus / i-gel / Seitenlage</span>
             <span class="badge">Sauerstoff [X] Liter / Oberkoerper hoch / Schocklage / Notarzt</span>
-            <span class="badge">Uebergabe starten / Uebergabe fertig</span>
+            <span class="badge">Uebergabe an den RTW / Uebergabe fertig</span>
         </div>
     </div>
 </div>
@@ -378,7 +407,7 @@ function initSpeechRecognition() {
     recognition.interimResults = false;
     recognition.onstart = function() {
         micDot.classList.add('active');
-        if (!waitingForRRCount) statusText.textContent = mode === "handover" ? "Hoere Uebergabe zu... (Sag Uebergabe fertig)" : "Mikrofon aktiv - Buddy hoert zu.";
+        if (!waitingForRRCount) statusText.textContent = mode === "handover" ? "Hoere Uebergabe an den RTW zu... (Sag Uebergabe fertig)" : "Mikrofon aktiv - Buddy hoert zu.";
     };
     recognition.onend = function() {
         micDot.classList.remove('active');
@@ -737,8 +766,8 @@ function triggerHandoverMode() {
     if (mode !== "active") return;
     clearTimeout(thoraxSearchTimer); hiddenThoraxSearching = false;
     mode = "handover"; handoverTranscript = "";
-    statusText.textContent = "Uebergabe aktiv. Sage am Ende Uebergabe fertig.";
-    speak("Der Rettungswagen ist eingetroffen. Bitte gib deine Uebergabe durch und sage am Ende: Uebergabe fertig.", "app");
+    statusText.textContent = "Uebergabe an den RTW aktiv. Sage am Ende Uebergabe fertig.";
+    speak("Der Rettungswagen ist eingetroffen. Bitte gib deine Uebergabe an den RTW durch und sage am Ende: Uebergabe fertig.", "app");
 }
 
 function evaluateHandover() {
