@@ -157,7 +157,9 @@ var SCENARIOS = [
         recap_worse: "Recap-Zeit weiterhin unter 2 Sekunden.",
         d: "GCS 13, rechtsseitige Hemiparese in Arm und Bein, verwaschene Sprache, Symptombeginn vor 25 Minuten. Blutzucker 118 Milligramm pro Deziliter.",
         pupil_reaction: "Pupillen beidseits mittelweit mit leicht verzoegerter Lichtreaktion links.",
+        befast: "BEFAST eindeutig positiv: Gleichgewicht unsicher, Patient gibt Doppelbilder an, linksseitiger Mundwinkel haengt deutlich, linker Arm sinkt im Vorhalteversuch innerhalb von 5 Sekunden ab, Sprache verwaschen.",
         e: "Temperatur 36,8 Grad. Keine Sturzverletzungen. Bekanntes Vorhofflimmern, nimmt Eliquis.",
+        onset: "Die Ehefrau berichtet, dass der Patient vor etwa 35 Minuten beim Fruehstueck ploetzlich nicht mehr richtig sprechen konnte und die Tasse fallen liess – zuvor war er voellig unauffaellig.",
         criticalAction: ["notarzt", "oberkoerper hoch", "oberkoerper erhoeht", "oberkoerper lagern", "sauerstoff"],
         handoverKeywords: ["schlaganfall", "apoplex", "hemiparese", "sprachstoerung", "symptombeginn", "blutzucker", "notarzt"],
         debriefing: "Akuter Schlaganfall mit rechtsseitiger Halbseitenschwaeche und Sprachstoerung innerhalb des Lyse-Zeitfensters. Symptombeginn dokumentieren, Blutzucker messen, Oberkoerper 30 Grad hochlagern, keine orale Gabe und Notarzt nachfordern."
