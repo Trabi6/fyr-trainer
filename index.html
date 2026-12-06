@@ -4,9 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FYR – xABCDE Tactical Trainer</title>
-    <link rel="icon" type="image/png" href="reaper.png">
-    <link rel="apple-touch-icon" href="reaper.png">
+    <link id="appFavicon" rel="icon" type="image/png" href="reaper.png">
+    <link id="appTouchIcon" rel="apple-touch-icon" href="reaper.png">
+    <link id="appManifest" rel="manifest">
     <meta name="theme-color" content="#05070b">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="FYR">
     <style>
         :root {
             --bg: #05070b;
@@ -2207,6 +2211,93 @@ function rateScenario(isConfident) {
     addLog(isConfident ? "Bewertung: Normaler Rhythmus." : "Bewertung: Erscheint oefter.", "alert");
     document.getElementById('ratingControls').classList.add('hidden');
 }
+
+function buildFyrAppIcon() {
+    var img = new Image();
+    img.onload = function() {
+        try {
+            var size = 512;
+            var canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            var ctx = canvas.getContext('2d');
+
+            // 1. Vollflaechiger dunkler Hintergrund (verhindert weissen Rahmen)
+            var bgGrad = ctx.createRadialGradient(size / 2, size * 0.42, 30, size / 2, size / 2, size * 0.72);
+            bgGrad.addColorStop(0, '#0f172a');
+            bgGrad.addColorStop(1, '#05070b');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, size, size);
+
+            // 2. Reaper randfuellend einpassen (Cover-Skalierung)
+            var scale = Math.max(size / img.width, size / img.height);
+            var drawW = img.width * scale;
+            var drawH = img.height * scale;
+            var drawX = (size - drawW) / 2;
+            var drawY = (size - drawH) * 0.28;
+            ctx.drawImage(img, drawX, drawY, drawW, drawH);
+
+            // 3. Dezente Abdunklung in der Mitte fuer optimale Lesbarkeit von "FYR"
+            var shade = ctx.createRadialGradient(size / 2, size * 0.56, 20, size / 2, size * 0.56, 230);
+            shade.addColorStop(0, 'rgba(5, 7, 11, 0.78)');
+            shade.addColorStop(0.65, 'rgba(5, 7, 11, 0.42)');
+            shade.addColorStop(1, 'rgba(5, 7, 11, 0.0)');
+            ctx.fillStyle = shade;
+            ctx.fillRect(0, 0, size, size);
+
+            // 4. "FYR" mittig im Header-Stil (F weiss, Y #60a5fa, R weiss)
+            ctx.font = '900 124px system-ui, -apple-system, sans-serif';
+            ctx.textBaseline = 'middle';
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.95)';
+            ctx.shadowBlur = 16;
+            ctx.shadowOffsetY = 4;
+
+            var letters = [
+                { ch: 'F', color: '#f1f5f9' },
+                { ch: 'Y', color: '#60a5fa' },
+                { ch: 'R', color: '#f1f5f9' }
+            ];
+            var spacing = 8;
+            var totalW = 0;
+            for (var i = 0; i < letters.length; i++) {
+                letters[i].w = ctx.measureText(letters[i].ch).width;
+                totalW += letters[i].w + (i < letters.length - 1 ? spacing : 0);
+            }
+            var curX = (size - totalW) / 2;
+            var centerY = size * 0.56;
+            for (var j = 0; j < letters.length; j++) {
+                ctx.fillStyle = letters[j].color;
+                ctx.fillText(letters[j].ch, curX, centerY);
+                curX += letters[j].w + spacing;
+            }
+
+            var dataUrl = canvas.toDataURL('image/png');
+            var fav = document.getElementById('appFavicon');
+            var touch = document.getElementById('appTouchIcon');
+            if (fav) fav.href = dataUrl;
+            if (touch) touch.href = dataUrl;
+
+            // 5. Dynamisches Web-App-Manifest fuer vollflaechiges Homescreen-Icon
+            var manifestObj = {
+                name: 'FYR – xABCDE Tactical Trainer',
+                short_name: 'FYR',
+                start_url: window.location.href,
+                display: 'standalone',
+                background_color: '#05070b',
+                theme_color: '#05070b',
+                icons: [
+                    { src: dataUrl, sizes: '512x512', type: 'image/png', purpose: 'any' },
+                    { src: dataUrl, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+                ]
+            };
+            var blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+            var manifestEl = document.getElementById('appManifest');
+            if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+        } catch (e) {}
+    };
+    img.src = 'reaper.png';
+}
+buildFyrAppIcon();
 </script>
 </body>
 </html>
