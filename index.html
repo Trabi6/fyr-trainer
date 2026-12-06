@@ -28,7 +28,7 @@
             background-color: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 16px;
+            padding: 12px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -39,8 +39,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-bottom: 12px;
-            margin-bottom: 16px;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
             position: relative;
             border-bottom: 2px solid var(--tbl);
             box-shadow: 0 4px 14px -4px var(--tbl-glow);
@@ -50,7 +50,7 @@
             flex-direction: column;
         }
         h1 {
-            font-size: 1.55rem;
+            font-size: 1.4rem;
             margin: 0;
             color: var(--text);
             letter-spacing: 2.5px;
@@ -59,48 +59,48 @@
         }
         h1 span { color: var(--blue); }
         .subtitle {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             color: var(--muted);
-            letter-spacing: 1.4px;
+            letter-spacing: 1.3px;
             text-transform: uppercase;
-            margin-top: 3px;
+            margin-top: 2px;
         }
         .header-right {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         .help-btn {
             background: #111827;
             border: 1px solid rgba(37, 99, 235, 0.5);
             color: #dbeafe;
-            padding: 6px 10px;
+            padding: 5px 9px;
             border-radius: 6px;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             box-shadow: none;
             cursor: pointer;
         }
-        .timer { font-family: monospace; font-size: 1.25rem; font-weight: bold; color: var(--amber); }
+        .timer { font-family: monospace; font-size: 1.15rem; font-weight: bold; color: var(--amber); }
         .card {
             background: var(--card);
-            border-radius: 12px;
-            padding: 16px;
-            margin-bottom: 16px;
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
             border: 1px solid var(--border);
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
         }
         .status-bar {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 0.9rem;
+            gap: 8px;
+            font-size: 0.85rem;
             color: var(--muted);
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
         .mic-dot {
-            width: 12px;
-            height: 12px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
             background: #334155;
             flex-shrink: 0;
@@ -111,16 +111,16 @@
             animation: pulse 1.5s infinite;
         }
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
-        .schema-pills { display: flex; gap: 6px; margin-bottom: 12px; }
+        .schema-pills { display: flex; gap: 5px; margin-bottom: 10px; }
         .pill {
             flex: 1;
             text-align: center;
-            padding: 6px 0;
+            padding: 5px 0;
             border-radius: 6px;
             background: var(--deep);
             border: 1px solid var(--border);
             font-weight: bold;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--muted);
         }
         .pill.done {
@@ -138,15 +138,15 @@
         }
         .hero-box img {
             width: 100%;
-            max-height: 250px;
+            max-height: 175px;
             object-fit: cover;
             object-position: center 22%;
             display: block;
             filter: contrast(1.08);
         }
         .hero-caption {
-            padding: 8px 12px;
-            font-size: 0.8rem;
+            padding: 6px 10px;
+            font-size: 0.76rem;
             color: var(--muted);
             background: linear-gradient(180deg, rgba(2, 4, 8, 0.85), var(--deep));
             border-top: 1px solid rgba(37, 99, 235, 0.35);
@@ -161,30 +161,30 @@
         .dispatch-box {
             background: var(--deep);
             border-left: 3px solid var(--tbl);
-            padding: 12px;
+            padding: 10px;
             border-radius: 6px;
-            font-size: 1.05rem;
-            line-height: 1.4;
+            font-size: 1rem;
+            line-height: 1.38;
             color: #e2e8f0;
         }
         .rr-banner {
             background: rgba(245, 158, 11, 0.14);
             border: 1px solid var(--amber);
             color: var(--amber);
-            padding: 12px;
+            padding: 10px;
             border-radius: 8px;
             text-align: center;
             font-weight: bold;
-            margin-bottom: 12px;
-            font-size: 1.05rem;
+            margin-bottom: 10px;
+            font-size: 1rem;
         }
         .aed-banner {
             background: rgba(37, 99, 235, 0.16);
             border: 1px solid var(--blue);
             color: #dbeafe;
-            padding: 12px;
+            padding: 10px;
             border-radius: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -197,17 +197,17 @@
             animation: pulse 1s infinite;
         }
         .aed-info {
-            font-size: 0.92rem;
+            font-size: 0.88rem;
             line-height: 1.35;
         }
         .aed-info strong {
             display: block;
-            font-size: 0.98rem;
+            font-size: 0.94rem;
             letter-spacing: 0.5px;
         }
         .aed-timer {
             font-family: monospace;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: bold;
             color: var(--amber);
             flex-shrink: 0;
@@ -217,52 +217,144 @@
             border: 1px solid #fca5a5;
             color: #ffffff;
             padding: 8px 12px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             box-shadow: 0 0 12px rgba(239, 68, 68, 0.5);
             flex-shrink: 0;
         }
         .log-wrapper {
-            position: relative;
             border-radius: 8px;
-            overflow: hidden;
             background: var(--deep);
             border: 1px solid #111827;
         }
-        .log-watermark {
-            position: absolute;
-            inset: 0;
-            background-image: url('reaper.png');
-            background-size: cover;
-            background-position: center 25%;
-            opacity: 0.14;
-            filter: grayscale(35%) contrast(1.15);
-            pointer-events: none;
-        }
         .log {
-            position: relative;
-            z-index: 1;
-            height: 200px;
+            height: 185px;
             overflow-y: auto;
             background: transparent;
-            padding: 12px;
-            font-size: 0.9rem;
+            padding: 10px;
+            font-size: 0.88rem;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 7px;
         }
         .log-entry.user { color: var(--blue); }
         .log-entry.app { color: var(--text); }
         .log-entry.buddy { color: var(--green); }
         .log-entry.alert { color: var(--amber); font-weight: bold; }
-        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+        /* Debriefing Card */
+        .debrief-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-top: 3px solid var(--tbl);
+            border-radius: 10px;
+            padding: 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.7);
+        }
+        .debrief-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        .debrief-header h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--blue);
+        }
+        .debrief-metrics {
+            display: flex;
+            gap: 6px;
+            font-family: monospace;
+            font-size: 0.82rem;
+            font-weight: bold;
+        }
+        .metric-pill {
+            background: var(--deep);
+            border: 1px solid var(--border);
+            padding: 3px 8px;
+            border-radius: 5px;
+            color: #e2e8f0;
+        }
+        .metric-pill.good { border-color: var(--green); color: var(--green); }
+        .metric-pill.mid { border-color: var(--amber); color: var(--amber); }
+        .metric-pill.bad { border-color: var(--red); color: var(--red); }
+
+        .debrief-block {
+            background: var(--deep);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            color: #cbd5e1;
+        }
+        .debrief-block:last-child { margin-bottom: 0; }
+        .debrief-block.summary { border-left: 3px solid var(--blue); }
+        .debrief-block.diagnosis {
+            border-left: 3px solid var(--amber);
+            background: rgba(245, 158, 11, 0.06);
+        }
+        .debrief-block.done {
+            border-left: 3px solid var(--green);
+            background: rgba(34, 197, 94, 0.06);
+        }
+        .debrief-block.missing {
+            border-left: 3px solid var(--red);
+            border-color: rgba(239, 68, 68, 0.45);
+            background: rgba(239, 68, 68, 0.10);
+        }
+        .debrief-label {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 800;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .debrief-block.summary .debrief-label { color: var(--blue); }
+        .debrief-block.diagnosis .debrief-label { color: var(--amber); }
+        .debrief-block.done .debrief-label { color: var(--green); }
+        .debrief-block.missing .debrief-label { color: var(--red); }
+
+        .debrief-list {
+            margin: 4px 0 0 0;
+            padding-left: 18px;
+        }
+        .debrief-list li { margin-bottom: 3px; }
+        .debrief-block.missing .debrief-list li {
+            color: #fecaca;
+            font-weight: 600;
+        }
+        .debrief-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 6px;
+        }
+        .chip-done {
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            color: #bbf7d0;
+            font-size: 0.78rem;
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        .btn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
         button {
             background: var(--accent);
             color: #ffffff;
             border: 1px solid rgba(96, 165, 250, 0.35);
             box-shadow: 0 2px 12px rgba(37, 99, 235, 0.35);
-            padding: 14px;
+            padding: 12px;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             font-weight: 600;
             cursor: pointer;
         }
@@ -279,7 +371,7 @@
             box-shadow: none;
             color: #020408;
         }
-        .commands-hint { font-size: 0.8rem; color: var(--muted); line-height: 1.6; }
+        .commands-hint { font-size: 0.78rem; color: var(--muted); line-height: 1.55; }
         .commands-hint strong { color: #cbd5e1; }
         .badge {
             display: inline-block;
@@ -428,24 +520,54 @@
         <div class="dispatch-box hidden" id="dispatchText">Kein aktiver Einsatz.</div>
     </div>
 
-    <div class="card">
-        <div class="log-wrapper">
-            <div class="log-watermark"></div>
-            <div class="log" id="logBox"></div>
-        </div>
-    </div>
-
-    <div class="btn-grid" id="mainControls">
+    <div class="btn-grid" id="mainControls" style="margin-bottom: 10px;">
         <button id="startBtn" type="button" onclick="startScenario()">Einsatzuebernahme</button>
         <button class="secondary" id="handoverBtn" type="button" onclick="triggerHandoverMode()">Uebergabe an den RTW</button>
     </div>
 
-    <div class="btn-grid hidden" id="ratingControls" style="margin-top: 10px;">
+    <!-- Strukturiertes Debriefing -->
+    <div class="debrief-card hidden" id="debriefCard">
+        <div class="debrief-header">
+            <h2>Debriefing</h2>
+            <div class="debrief-metrics">
+                <span class="metric-pill" id="debriefTime">00:00</span>
+                <span class="metric-pill" id="debriefScore">Score: 0%</span>
+            </div>
+        </div>
+
+        <div class="debrief-block summary">
+            <span class="debrief-label">Einsatzzusammenfassung</span>
+            <div id="debriefSummaryText"></div>
+        </div>
+
+        <div class="debrief-block diagnosis">
+            <span class="debrief-label">Verdachtsdiagnose & Leitlinie</span>
+            <div id="debriefDiagnosisText"></div>
+        </div>
+
+        <div class="debrief-block done">
+            <span class="debrief-label">Getroffene Massnahmen</span>
+            <div class="debrief-chips" id="debriefDoneList"></div>
+        </div>
+
+        <div class="debrief-block missing" id="debriefMissingBlock">
+            <span class="debrief-label">Fehlende Massnahmen & Hinweise</span>
+            <ul class="debrief-list" id="debriefMissingList"></ul>
+        </div>
+    </div>
+
+    <div class="btn-grid hidden" id="ratingControls" style="margin-bottom: 10px;">
         <button class="success" id="rateGoodBtn" type="button" onclick="rateScenario(true)">Sicher</button>
         <button class="secondary" id="rateBadBtn" type="button" onclick="rateScenario(false)">Unsicher</button>
     </div>
 
-    <div class="card" style="margin-top: 16px;">
+    <div class="card hidden" id="logCard">
+        <div class="log-wrapper">
+            <div class="log" id="logBox"></div>
+        </div>
+    </div>
+
+    <div class="card">
         <div class="commands-hint">
             <strong>Ansprache & Abschluss:</strong><br>
             <span class="badge">Patient ansprechen</span>
@@ -456,9 +578,10 @@
             <span class="badge">Atemfrequenz / Pulsoximeter / Lunge</span>
             <span class="badge">Puls / Blutdruck / Recap Zeit / BZ / Pupillenreaktion</span><br>
             <strong>Massnahmen & Reanimation:</strong><br>
-            <span class="badge">Manueller Druck → Tourniquet / Druckverband / Tamponade / Chest Seal</span>
+            <span class="badge">Hands on Red / Manueller Druck → Tourniquet / Druckverband / Tamponade / Chest Seal</span>
             <span class="badge">Guedel / Wendl / Larynxtubus / i-gel / Seitenlage</span>
-            <span class="badge">Herzdruckmassage starten / 30 zu 2 / AED holen / AED angelegt / Kein AED / Schock abgeben</span>
+            <span class="badge">Herzdruckmassage starten / Buddy uebernimmt HDM / Wechsel / 30 zu 2 / Beatmungsbeutel</span>
+            <span class="badge">Hol einen AED / Ich klebe Pads / Kein AED / Schock abgeben</span>
             <span class="badge">Sauerstoff [X] Liter / Oberkoerper hoch / Schocklage / Notarzt</span>
             <span class="badge">Uebergabe an den RTW / Uebergabe fertig</span>
         </div>
@@ -485,10 +608,11 @@
             <h3>2. Besonderheiten im xABCDE- & Reanimations-Ablauf</h3>
             <ul>
                 <li><strong>Blood-Sweep (x):</strong> Taste den Patienten systematisch ab und sage 5× <em>„Kein Blut, keine Wunde“</em> (Hals, beide Arme, beide Beine). Versteckte Blutungen werden erst dadurch ausgeloest!</li>
-                <li><strong>Reanimation & smarter AED:</strong>
+                <li><strong>Team-Reanimation & Rollenwechsel:</strong> Sage <strong>„Herzdruckmassage starten“</strong> und wechsle im Einsatz per Sprachbefehl mit deinem Buddy: <strong>„Buddy uebernimmt Herzdruckmassage“</strong> (du uebernimmst Beatmung/Larynxtubus) oder <strong>„Wechsel“ / „Buddy uebernimmt Beatmung“</strong> (du drueckst wieder).</li>
+                <li><strong>Smarter AED:</strong>
                     <ul>
-                        <li><em>Kein AED-Trainer dabei?</em> Sage <strong>„AED holen“</strong> → nach 20–40s bringt dein Buddy den AED und dein Smartphone uebernimmt akustisch Analyse, Schockempfehlung und 2-Minuten-Timer (oder meldet, dass kein AED vor Ort ist).</li>
-                        <li><em>Eigener AED-Trainer vor dir?</em> Sage <strong>„AED angelegt“</strong> oder <strong>„Elektroden geklebt“</strong> → das Handy bleibt leise, damit sich die Geraete nicht stoeren, und startet den 2-Minuten-Zyklus.</li>
+                        <li><em>Kein AED-Trainer dabei?</em> Sage <strong>„Hol einen AED“</strong> → nach 20–40s bringt dein Buddy den AED und dein Smartphone uebernimmt akustisch Analyse, Schockempfehlung und 2-Minuten-Timer (oder meldet, dass kein AED vor Ort ist).</li>
+                        <li><em>Eigener AED-Trainer vor dir?</em> Sage <strong>„Ich klebe Pads“</strong> oder <strong>„AED angelegt“</strong> → das Handy bleibt leise, damit sich die Geraete nicht stoeren, und startet den 2-Minuten-Zyklus.</li>
                         <li><em>Kein AED verfuegbar?</em> Sage <strong>„Kein AED“</strong> und reanimiere durchgehend im Wechsel 30:2 bis der RTW eintrifft.</li>
                     </ul>
                 </li>
@@ -550,7 +674,9 @@ if (typeof SCENARIOS !== 'undefined') {
 var currentScenario = null, startTime = null, timerInterval = null, thoraxSearchTimer = null, speakFallbackTimer = null;
 var interventionDone = false, isWorse = false;
 var schemaDone = { x: false, a: false, b: false, c: false, d: false, e: false };
-var airwayBlocked = false, hiddenBleedActive = false, hiddenBleedStep = 1, bloodSweepCount = 0;
+var completedActions = [];
+var airwayBlocked = false, advancedAirwayPlaced = false;
+var hiddenBleedActive = false, hiddenBleedStep = 1, bloodSweepCount = 0;
 var hiddenBleedLocation = "", hiddenBleedFound = false, hiddenBleedManualPressure = false, hiddenBleedTreated = false;
 var hiddenThoraxActive = false, hiddenThoraxType = "", hiddenThoraxLocation = "";
 var hiddenThoraxSearching = false, hiddenThoraxFound = false, hiddenThoraxTreated = false;
@@ -558,12 +684,32 @@ var waitingForRRCount = false, expectedRR = 16, mode = "idle", handoverTranscrip
 var recognition = null, isSpeaking = false, audioCtx = null;
 var buddyVoice = null, moderatorVoice = null;
 
-// Reanimation, AED & RTW State
+// Reanimation, Team-Rollen, AED & RTW State
 var isReanimation = false, cprStarted = false, ventilationStarted = false;
+var cprPerformer = "none"; // "none" | "user" | "buddy"
 var aedMode = "none"; // "none" | "fetching" | "virtual" | "physical"
 var aedFetchTimer = null, aedCycleInterval = null, aedCycleSeconds = 120;
 var aedShockRecommended = false, aedShockCount = 0, aedAnalysisCount = 0;
 var rtwArrivalTimer = null, rtwArrived = false;
+
+function recordAction(label) {
+    if (completedActions.indexOf(label) === -1) {
+        completedActions.push(label);
+    }
+}
+
+function scheduleRtwArrival() {
+    if (!rtwArrivalTimer && !rtwArrived) {
+        var rtwEtaSec = Math.floor(Math.random() * 181) + 180;
+        addLog("RTW-Anfahrt laeuft im Hintergrund (ETA ca. " + Math.round(rtwEtaSec / 60) + " Min.).", "buddy");
+        rtwArrivalTimer = setTimeout(function() {
+            if (mode !== "active") return;
+            rtwArrived = true;
+            addLog("RTW ist vor Ort eingetroffen (Uebergabe jederzeit per Sprachbefehl moeglich).", "alert");
+            speak("Info vom Buddy: Der Rettungswagen ist gerade eingetroffen. Sage 'Uebergabe an den RTW', sobald du bereit bist – oder arbeite noch weiter.", "buddy");
+        }, rtwEtaSec * 1000);
+    }
+}
 
 function loadVoices() {
     if (!('speechSynthesis' in window)) return;
@@ -609,7 +755,8 @@ function normalizeText(str) {
         .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
         .replace(/[-.,!?;:]/g, " ").replace(/\s+/g, " ").trim();
     clean = clean.replace(/\b(tour|tor|tuer|tur)\s+(ni|ne|nie|nik\w*|nek\w*|ket\w*)\b/g, "tourniquet");
-    clean = clean.replace(/\b(a\s+e\s+d|a\s+ed|ae\s+d)\b/g, "aed");
+    clean = clean.replace(/\b(a\s+e\s+d|a\s+ed|ae\s+d|hd|ad|ard)\b/g, "aed");
+    clean = clean.replace(/\b(larynx|larinx|larings)\s+(tubus|tube)\b/g, "larynxtubus");
     return clean;
 }
 
@@ -647,6 +794,8 @@ function playAedTone(freq, durationMs) {
 }
 
 function addLog(text, type) {
+    var logCard = document.getElementById('logCard');
+    if (logCard) logCard.classList.remove('hidden');
     var div = document.createElement('div');
     div.className = "log-entry " + (type || "app");
     var prefix = type === "user" ? "Du: " : (type === "buddy" ? "Buddy: " : (type === "alert" ? "ACHTUNG: " : "Lage: "));
@@ -801,6 +950,7 @@ function deliverAedShock() {
     aedShockRecommended = false;
     aedShockCount++;
     interventionDone = true;
+    recordAction("AED-Schock (#" + aedShockCount + ")");
     playAedTone(1200, 450);
     addLog("AED-Schock #" + aedShockCount + " abgegeben!", "buddy");
     speak("Schock abgegeben. Sofort mit der Herzdruckmassage fortfahren!", "app");
@@ -907,12 +1057,14 @@ function startScenario() {
         currentScenario = pool[Math.floor(Math.random() * pool.length)] || SCENARIOS[0];
         interventionDone = false; isWorse = false; waitingForRRCount = false;
         isReanimation = !!currentScenario.reanimation;
-        cprStarted = false; ventilationStarted = false;
+        cprStarted = false; ventilationStarted = false; cprPerformer = "none";
+        completedActions = [];
 
         schemaDone = { x: false, a: false, b: false, c: false, d: false, e: false };
         updateSchemaPills();
 
         airwayBlocked = !!currentScenario.a_problem;
+        advancedAirwayPlaced = false;
         hiddenBleedActive = !isReanimation && (Math.random() < 0.40);
         hiddenBleedStep = Math.floor(Math.random() * 5) + 1;
         bloodSweepCount = 0; hiddenBleedFound = false; hiddenBleedManualPressure = false; hiddenBleedTreated = false;
@@ -938,7 +1090,9 @@ function startScenario() {
         hiddenThoraxSearching = false; hiddenThoraxFound = false; hiddenThoraxTreated = false;
 
         mode = "active"; handoverTranscript = ""; logBox.innerHTML = "";
+        document.getElementById('logCard').classList.remove('hidden');
         document.getElementById('rrBanner').classList.add('hidden');
+        document.getElementById('debriefCard').classList.add('hidden');
         document.getElementById('ratingControls').classList.add('hidden');
         document.getElementById('heroBox').classList.add('hidden');
         var dispatchEl = document.getElementById('dispatchText');
@@ -968,7 +1122,7 @@ function updateTimer() {
         if (!isReanimation && currentScenario.canArrest && Math.random() < 0.55) {
             isReanimation = true;
             addLog("90 Sekunden ohne Basismassnahme – KREISLAUFSTILLSTAND!", "alert");
-            speak("Achtung! Der Patient verliert das Bewusstsein und atmet nicht mehr normal. Kreislaufstillstand – starte sofort die Reanimation!", "alert");
+            speak("Achtung! Der Patient verliert das Bewusstsein und atmet nicht mehr normal. Atem- und Kreislaufstillstand – starte sofort die Reanimation!", "alert");
         } else if (isReanimation) {
             addLog("90 Sekunden ohne Reanimationsbeginn – kritischer Zeitverlust!", "alert");
             speak("Achtung, noch keine Herzdruckmassage eingeleitet – sofort mit der Reanimation beginnen!", "alert");
@@ -1047,41 +1201,98 @@ function processCommand(cmd) {
         if (m) {
             waitingForRRCount = false;
             var uRR = parseInt(m[1], 10);
+            recordAction("Atemfrequenz gezaehlt (" + uRR + "/min)");
             if (Math.abs(uRR - expectedRR) <= 3) speak("Verstanden, Atemfrequenz " + uRR + " pro Minute korrekt.", "buddy");
             else speak("Du hast " + uRR + " gezaehlt, tatsaechlich sind es " + expectedRR + " pro Minute.", "alert");
             return;
         }
     }
 
-    // Reanimations- & AED-Sprachbefehle
-    if (hasAny(clean, ["herzdruckmassage", "thoraxkompression", "kompression", "reanimation", "cpr", "druecken"])) {
+    // Team-CPR Rollenwechsel (Buddy uebernimmt Herzdruckmassage oder Beatmung)
+    var buddyTakesCpr = (
+        (hasAny(clean, ["buddy", "partner", "kollege", "du"]) && hasAny(clean, ["herzdruckmassage", "thoraxkompression", "kompression", "drueck", "reanimation"])) ||
+        hasAny(clean, ["uebernimm die herzdruckmassage", "uebernimm das druecken", "ich beatme"])
+    );
+    var buddyTakesVent = (
+        (hasAny(clean, ["buddy", "partner", "kollege", "du"]) && hasAny(clean, ["beatmung", "beatme", "beutel", "maske"])) ||
+        hasAny(clean, ["uebernimm die beatmung", "ich druecke"])
+    );
+    var roleSwap = hasAny(clean, ["wechsel", "tausch", "positionen tauschen", "abloesen", "abloesung"]);
+
+    if (buddyTakesCpr || (roleSwap && cprPerformer === "user")) {
         isReanimation = true;
         cprStarted = true;
+        cprPerformer = "buddy";
+        recordAction("Team-CPR: Buddy drueckt, Du beatmest");
+        if (!interventionDone) {
+            interventionDone = true;
+            addLog("Kritische Basismassnahme (HERZDRUCKMASSAGE durch Buddy) bestaetigt!", "buddy");
+        }
+        scheduleRtwArrival();
+        speak("Verstanden, ich uebernehme sofort die Herzdruckmassage mit 100 bis 120 pro Minute – du uebernimmst Atemweg und Beatmung!", "buddy");
+        return;
+    }
+
+    if (buddyTakesVent || (roleSwap && cprPerformer === "buddy")) {
+        isReanimation = true;
+        cprStarted = true;
+        ventilationStarted = true;
+        cprPerformer = "user";
+        recordAction("Team-CPR: Du drueckst, Buddy beatmet");
         if (!interventionDone) {
             interventionDone = true;
             addLog("Kritische Basismassnahme (HERZDRUCKMASSAGE) bestaetigt!", "buddy");
         }
-        if (!rtwArrivalTimer && !rtwArrived) {
-            var rtwEtaSec = Math.floor(Math.random() * 181) + 180; // 3 bis 6 Minuten
-            addLog("RTW-Anfahrt laeuft im Hintergrund (ETA ca. " + Math.round(rtwEtaSec / 60) + " Min.).", "buddy");
-            rtwArrivalTimer = setTimeout(function() {
-                if (mode !== "active") return;
-                rtwArrived = true;
-                addLog("RTW ist vor Ort eingetroffen (Uebergabe jederzeit per Sprachbefehl moeglich).", "alert");
-                speak("Info vom Buddy: Der Rettungswagen ist gerade eingetroffen. Sage 'Uebergabe an den RTW', sobald du bereit bist – oder arbeite noch weiter.", "buddy");
-            }, rtwEtaSec * 1000);
+        scheduleRtwArrival();
+        if (advancedAirwayPlaced) {
+            speak("Verstanden, ich uebernehme die Beatmung ueber den liegenden Atemweg – alle 6 Sekunden ein Hub, du drueckst durchgehend!", "buddy");
+        } else {
+            speak("Verstanden, ich uebernehme die Beutel-Masken-Beatmung im Wechsel 30 zu 2 – du drueckst!", "buddy");
         }
+        return;
+    }
+
+    // Standard-Start der Herzdruckmassage
+    if (hasAny(clean, ["herzdruckmassage", "thoraxkompression", "reanimation", "cpr", "druecken"])) {
+        isReanimation = true;
+        cprStarted = true;
+        if (cprPerformer === "none") cprPerformer = "user";
+        recordAction("Herzdruckmassage eingeleitet");
+        if (!interventionDone) {
+            interventionDone = true;
+            addLog("Kritische Basismassnahme (HERZDRUCKMASSAGE) bestaetigt!", "buddy");
+        }
+        scheduleRtwArrival();
         speak("Verstanden, Herzdruckmassage laeuft mit 100 bis 120 pro Minute, Drucktiefe 5 bis 6 Zentimeter.", "buddy");
         return;
     }
 
-    if (hasAny(clean, ["30 zu 2", "30 2", "beatmung", "beatmen", "beutel", "maske"])) {
+    // Beatmungsbeutel anschliessen / vorbereiten vs. aktive Beatmung
+    if (hasAny(clean, ["beatmungsbeutel", "ambu beutel", "ambubeutel", "beutel maske", "beutelmaske", "maske beutel"])) {
+        recordAction("Beatmungsbeutel angeschlossen");
+        if (hasAny(clean, ["beatme", "30 zu 2", "30 2", "uebernimm"])) {
+            ventilationStarted = true;
+            if (isReanimation && !interventionDone) {
+                interventionDone = true;
+                addLog("Kritische Basismassnahme (BEATMUNG) bestaetigt!", "buddy");
+            }
+            speak("Verstanden, Beatmungsbeutel angeschlossen – Beatmung im Wechsel 30 zu 2 laeuft.", "buddy");
+        } else {
+            speak("Verstanden, Beatmungsbeutel mit Reservoir und Sauerstoff ist angeschlossen und einsatzbereit.", "buddy");
+        }
+        return;
+    }
+
+    if (hasAny(clean, ["30 zu 2", "30 2", "beatmung", "beatmen"])) {
         ventilationStarted = true;
+        recordAction("Beatmung (30:2 / kontinuierlich)");
         if (isReanimation && !interventionDone) {
             interventionDone = true;
             addLog("Kritische Basismassnahme (BEATMUNG) bestaetigt!", "buddy");
         }
-        speak("Verstanden, Beatmung im Wechsel 30 zu 2 beziehungsweise kontinuierlich bei gesichertem Atemweg.", "buddy");
+        speak(advancedAirwayPlaced
+            ? "Verstanden, kontinuierliche Beatmung alle 6 Sekunden bei durchgehender Herzdruckmassage."
+            : "Verstanden, Beatmung im Wechsel 30 zu 2.", "buddy");
         return;
     }
 
@@ -1090,6 +1301,7 @@ function processCommand(cmd) {
             deliverAedShock();
         } else if (aedMode === "physical") {
             aedShockCount++;
+            recordAction("AED-Schock (#" + aedShockCount + ")");
             addLog("Schock am physischen AED-Trainer dokumentiert.", "buddy");
             speak("Verstanden, Schockabgabe dokumentiert, direkt weiter mit der Herzdruckmassage.", "buddy");
         } else {
@@ -1098,33 +1310,33 @@ function processCommand(cmd) {
         return;
     }
 
-    if (hasAny(clean, ["aed", "defibrillator", "defi", "elektroden"])) {
-        // Variante 3: Bewusst ohne AED trainieren ("Kein AED", "Ohne AED")
+    if (hasAny(clean, ["aed", "defibrillator", "defi", "elektroden", "pads", "peds", "pets", "klebe", "geklebt"])) {
         if (hasAny(clean, ["kein aed", "keinen aed", "ohne aed", "kein defi", "ohne defi"])) {
             clearTimeout(aedFetchTimer);
             aedMode = "none";
+            recordAction("CPR ohne AED (kein AED verfuegbar)");
             addLog("Reanimation ohne AED bis zum Eintreffen des RTW.", "buddy");
             speak("Verstanden, kein AED verfuegbar – wir reanimieren durchgehend im Wechsel 30 zu 2 bis der RTW eintrifft.", "buddy");
             return;
         }
-        // Variante 1: Physischer AED-Trainer liegt vor dir ("AED angelegt", "Elektroden geklebt")
-        if (hasAny(clean, ["angelegt", "geklebt", "aufgeklebt", "angeschaltet", "eingeschaltet", "bereit", "analyse"])) {
+        if (hasAny(clean, ["angelegt", "klebe", "geklebt", "aufgeklebt", "angeschaltet", "eingeschaltet", "bereit", "analyse", "pads", "peds", "pets", "elektroden"])) {
             clearTimeout(aedFetchTimer);
             aedMode = "physical";
+            recordAction("AED-Trainer / Pads angelegt");
             if (isReanimation && !interventionDone) interventionDone = true;
             addLog("Physischer AED-Trainer erkannt – Smartphone-AED bleibt stumm, 2-Minuten-Timer gestartet.", "buddy");
-            speak("Verstanden, AED angelegt. Ich halte den Funk frei fuer deinen AED-Trainer und starte den 2-Minuten-Timer.", "buddy");
+            speak("Verstanden, eigener AED-Trainer angelegt. Ich halte den Funk frei fuer dein Geraet und starte den 2-Minuten-Timer.", "buddy");
             startAedCycleTimer(true);
             return;
         }
-        // Variante 2: Kein AED vor dir -> Buddy / Ersthelfer soll einen AED holen
-        if (hasAny(clean, ["holen", "bringen", "besorgen", "suchen"])) {
+        if (hasAny(clean, ["hol", "hole", "holen", "holt", "bring", "bringe", "bringen", "besorg", "besorgen", "such", "suchen", "organisier", "beschaff"])) {
             if (aedMode === "fetching" || aedMode === "virtual") {
                 speak("AED ist bereits auf dem Weg beziehungsweise schon im Einsatz.", "buddy");
                 return;
             }
             aedMode = "fetching";
-            var fetchSec = Math.floor(Math.random() * 21) + 20; // 20 - 40 Sekunden
+            recordAction("AED angefordert");
+            var fetchSec = Math.floor(Math.random() * 21) + 20;
             addLog("AED wird geholt (Ankunft in ca. " + fetchSec + "s)...", "buddy");
             speak("Verstanden, AED wird geholt – fuehre solange die Herzdruckmassage fort.", "buddy");
             clearTimeout(aedFetchTimer);
@@ -1132,6 +1344,7 @@ function processCommand(cmd) {
                 if (mode !== "active" || aedMode !== "fetching") return;
                 if (Math.random() < 0.80) {
                     aedMode = "virtual";
+                    recordAction("AED eingetroffen & geklebt");
                     addLog("AED eingetroffen! Starte Smartphone-AED-Simulation...", "alert");
                     speak("AED ist da, Elektroden sind auf dem entbloessten Brustkorb geklebt!", "buddy", function() {
                         runVirtualAedAnalysis();
@@ -1147,8 +1360,9 @@ function processCommand(cmd) {
     }
 
     if (hasAny(clean, ["ansprech", "hoeren sie", "alles in ordnung", "hallo", "wach", "reagiert", "reaktion", "schmerzreiz", "bewusstlos"]) && clean.indexOf("bewusstsein") === -1 && clean.indexOf("pupille") === -1) {
+        recordAction("Bewusstseinspruefung");
         if (isReanimation) {
-            speak("Patient reagiert nicht auf Ansprache und Schmerzreiz, keine normale Atmung erkennbar – reanimationspflichtig!", "alert");
+            speak("Patient reagiert nicht auf Ansprache und Schmerzreiz, keine normale Atmung erkennbar – Atem- und Kreislaufstillstand!", "alert");
             return;
         }
         speak(currentScenario.responsive || "Patient reagiert auf Ansprache.", "app");
@@ -1159,7 +1373,10 @@ function processCommand(cmd) {
         return;
     }
     if (hasAny(clean, ["atemfrequenz", "atemzuege", "auszaehlen"])) {
-        if (isReanimation) { speak("Keine normale Atmung vorhanden – Kreislaufstillstand!", "alert"); return; }
+        if (isReanimation) {
+            speak("Atemstillstand – keine normale Eigenatmung feststellbar! Der Brustkorb hebt sich nicht. Sofort mit der Herzdruckmassage beginnen!", "alert");
+            return;
+        }
         if (airwayBlocked) { speak("Achtung, Atemwege verlegt! Keine effektiven Atemzuege hoerbar.", "alert"); return; }
         expectedRR = isWorse ? (currentScenario.rr_worse || currentScenario.rr || 24) : (currentScenario.rr || 18);
         if (hiddenThoraxActive && hiddenThoraxFound) expectedRR = Math.max(expectedRR, 30);
@@ -1168,11 +1385,13 @@ function processCommand(cmd) {
         return;
     }
     if (hasAny(clean, ["recap", "rekap", "rekapillarisierung"])) {
+        recordAction("Recap-Zeit geprueft");
         if (isReanimation) { speak("Kein Kreislauf vorhanden – Reanimation laeuft.", "alert"); return; }
         speak(isWorse ? (currentScenario.recap_worse || currentScenario.recap) : (currentScenario.recap || "Recap-Zeit unauffaellig unter 2 Sekunden."), "app");
         return;
     }
     if (hasAny(clean, ["pupillenreaktion", "pupillen lichtreaktion", "pupillen leuchten", "pupillencheck", "pupillen pruefen", "pupillen untersuchen", "pupillenreaktion pruefen"])) {
+        recordAction("Pupillenreaktion geprueft");
         speak(currentScenario.pupil_reaction || "Pupillen beidseits isokor und mittelweit mit prompter Lichtreaktion.", "app");
         return;
     }
@@ -1188,6 +1407,7 @@ function processCommand(cmd) {
             var hits = (bM && wM) ? Math.max(bM.length, wM.length) : (aM ? aM.length : 1);
             bloodSweepCount += hits;
         }
+        if (bloodSweepCount >= 5) recordAction("Blood-Sweep (x) vollstaendig");
         if (hiddenBleedActive && !hiddenBleedFound && prevCount < hiddenBleedStep && bloodSweepCount >= hiddenBleedStep) {
             hiddenBleedFound = true; schemaDone.x = false; updateSchemaPills();
             addLog("MODERATION (Schritt " + hiddenBleedStep + "): Blut an Handschuhen " + hiddenBleedLocation + "!", "alert");
@@ -1208,6 +1428,7 @@ function processCommand(cmd) {
             return;
         }
         hiddenThoraxSearching = true;
+        recordAction("Oberkoerper/Ruecken/Leiste inspiziert");
         var delaySec = Math.floor(Math.random() * 21) + 10;
         addLog("Oberkoerper-, Ruecken- und Leisteninspektion laeuft (" + delaySec + "s)...", "buddy");
         speak("Suche laeuft, pruefe Vorderseite, Flanken und Ruecken...", "buddy");
@@ -1232,6 +1453,7 @@ function processCommand(cmd) {
     }
 
     if (hasAny(clean, ["pulsoxi", "saettigung", "spo2", "fingerclip", "sauerstoffwert"])) {
+        recordAction("Pulsoximetrie (SpO2)");
         if (isReanimation) { speak("Unter Reanimation keine zuverlaessige Pulsoximetrie ableitbar.", "app"); return; }
         if (hiddenThoraxActive && hiddenThoraxFound) { speak("Pulsoximeter zeigt kritische 84 Prozent bei einer Herzfrequenz von 136 pro Minute.", "alert"); return; }
         speak(isWorse ? (currentScenario.spo2_worse || currentScenario.b_worse) : (currentScenario.spo2_only || currentScenario.b), "app");
@@ -1240,6 +1462,7 @@ function processCommand(cmd) {
 
     if (hasAny(clean, ["sauerstoff", "o2"]) && clean.indexOf("wert") === -1 && clean.indexOf("saettigung") === -1) {
         var lM = clean.match(/(\d+)/);
+        recordAction(lM ? ("Sauerstoff (" + lM[1] + " L/min)") : "Sauerstoffgabe");
         for (var cIdx = 0; cIdx < currentScenario.criticalAction.length; cIdx++) {
             if (currentScenario.criticalAction[cIdx] === "sauerstoff" && !interventionDone) {
                 interventionDone = true; addLog("Kritische Basismassnahme (SAUERSTOFF) bestaetigt!", "buddy");
@@ -1250,23 +1473,23 @@ function processCommand(cmd) {
     }
 
     var actions = [
-        { keywords: ["manueller druck", "manuelle kompression", "direkter druck", "manuell abdruecken", "wunde abdruecken", "blutung abdruecken", "hand auf die wunde", "kompression auf die wunde"], type: "manual_pressure", reply: "Verstanden, manueller Druck auf die Wunde steht." },
-        { keywords: ["chest seal", "chestseal", "thoraxpflaster", "ventilpflaster", "luftdicht abkleben"], type: "thorax", reply: "Verstanden, Chest Seal mit Ventil ist luftdicht aufgeklebt." },
-        { keywords: ["tourniquet", "turniquet", "turniket", "turnikett", "turnikee", "turnike", "toniquet", "tonikett", "tourniket", "tuernik", "tunike", "turni", "abbinder", "abbinden", "abgebunden"], type: "tourniquet", reply: "Verstanden, Tourniquet wird angelegt und Uhrzeit notiert." },
-        { keywords: ["druckverband"], type: "bleed", reply: "Verstanden, Druckverband wird angelegt." },
-        { keywords: ["tamponade", "wundtamponade", "haemostyptikum"], type: "bleed", reply: "Verstanden, Wundtamponade und direkter Druck werden durchgefuehrt." },
-        { keywords: ["guedel", "guedeltubus", "guertel", "mundtubus"], type: "airway", reply: "Verstanden, Guedel-Tubus ist eingesetzt, Atemwege frei." },
-        { keywords: ["wendl", "wendel", "nasentubus"], type: "airway", reply: "Verstanden, Wendl-Tubus ist eingesetzt, Atemwege frei." },
-        { keywords: ["larynxtubus", "larynx tubus", "larynx", "larinx"], type: "airway", reply: "Verstanden, Larynxtubus ist platziert und geblockt." },
-        { keywords: ["igel", "i gel"], type: "airway", reply: "Verstanden, i-gel-Maske ist platziert, Atemwege gesichert." },
-        { keywords: ["esmarch", "ueberstrecken", "kinn anheben"], type: "airway", reply: "Verstanden, Atemwege werden durch Esmarch-Handgriff freigehalten." },
-        { keywords: ["absaugen", "absaugung"], type: "airway", reply: "Verstanden, Mundraum wird abgesaugt." },
-        { keywords: ["seitenlage"], type: "airway", reply: "Verstanden, Patient wird in stabile Seitenlage gedreht." },
-        { keywords: ["kuehlen", "eis", "kuehlpack"], type: "other", reply: "Verstanden, Halsbereich wird vorsichtig gekuehlt." },
-        { keywords: ["oberkoerper hoch", "oberkoerper erhoeht", "oberkoerper lagern", "halbsitzend", "sitzend lagern"], type: "other", reply: "Verstanden, Oberkoerper wird erhoeht gelagert." },
-        { keywords: ["schocklage", "beine hoch"], type: "other", reply: "Verstanden, Patient wird in Schocklage gebracht." },
-        { keywords: ["waerme", "decke", "rettungsdecke"], type: "other", reply: "Verstanden, Waermeerhalt mit Rettungsdecke ist sichergestellt." },
-        { keywords: ["notarzt", "nef"], type: "other", reply: "Verstanden, Notarzt wird ueber Leitstelle nachgefordert." }
+        { keywords: ["hands on red", "hand on red", "hans on red", "hands on read", "hands on rett", "manueller druck", "manuelle kompression", "direkter druck", "direkte kompression", "kompression", "manuell abdruecken", "wunde abdruecken", "blutung abdruecken", "abdruecken", "hand auf die wunde", "hand auf die blutung"], type: "manual_pressure", tag: "Hands on Red / Manueller Druck", reply: "Verstanden, Hands on Red – manueller Druck auf die Blutung steht." },
+        { keywords: ["chest seal", "chestseal", "thoraxpflaster", "ventilpflaster", "luftdicht abkleben"], type: "thorax", tag: "Chest Seal", reply: "Verstanden, Chest Seal mit Ventil ist luftdicht aufgeklebt." },
+        { keywords: ["tourniquet", "turniquet", "turniket", "turnikett", "turnikee", "turnike", "toniquet", "tonikett", "tourniket", "tuernik", "tunike", "turni", "abbinder", "abbinden", "abgebunden"], type: "tourniquet", tag: "Tourniquet angelegt", reply: "Verstanden, Tourniquet wird angelegt und Uhrzeit notiert." },
+        { keywords: ["druckverband"], type: "bleed", tag: "Druckverband", reply: "Verstanden, Druckverband wird angelegt." },
+        { keywords: ["tamponade", "wundtamponade", "haemostyptikum"], type: "bleed", tag: "Wundtamponade", reply: "Verstanden, Wundtamponade und direkter Druck werden durchgefuehrt." },
+        { keywords: ["larynxtubus", "laringstubus", "larynx", "larinx", "larings", "supraglottisch"], type: "advanced_airway", tag: "Larynxtubus platziert", reply: "Verstanden, Larynxtubus ist eingefuehrt, geblockt und lagekontrolliert." },
+        { keywords: ["igel", "i gel"], type: "advanced_airway", tag: "i-gel-Maske platziert", reply: "Verstanden, i-gel-Maske ist platziert, Atemwege gesichert." },
+        { keywords: ["guedel", "guedeltubus", "guertel", "mundtubus"], type: "airway", tag: "Guedel-Tubus", reply: "Verstanden, Guedel-Tubus ist eingesetzt, Atemwege frei." },
+        { keywords: ["wendl", "wendel", "nasentubus"], type: "airway", tag: "Wendl-Tubus", reply: "Verstanden, Wendl-Tubus ist eingesetzt, Atemwege frei." },
+        { keywords: ["esmarch", "ueberstrecken", "kinn anheben"], type: "airway", tag: "Esmarch-Handgriff", reply: "Verstanden, Atemwege werden durch Esmarch-Handgriff freigehalten." },
+        { keywords: ["absaugen", "absaugung"], type: "airway", tag: "Mundraum abgesaugt", reply: "Verstanden, Mundraum wird abgesaugt." },
+        { keywords: ["seitenlage"], type: "airway", tag: "Stabile Seitenlage", reply: "Verstanden, Patient wird in stabile Seitenlage gedreht." },
+        { keywords: ["kuehlen", "eis", "kuehlpack"], type: "other", tag: "Kuehlung", reply: "Verstanden, Halsbereich wird vorsichtig gekuehlt." },
+        { keywords: ["oberkoerper hoch", "oberkoerper erhoeht", "oberkoerper lagern", "halbsitzend", "sitzend lagern"], type: "other", tag: "Oberkoerperhochlagerung", reply: "Verstanden, Oberkoerper wird erhoeht gelagert." },
+        { keywords: ["schocklage", "beine hoch"], type: "other", tag: "Schocklage", reply: "Verstanden, Patient wird in Schocklage gebracht." },
+        { keywords: ["waerme", "decke", "rettungsdecke"], type: "other", tag: "Waermeerhalt (Rettungsdecke)", reply: "Verstanden, Waermeerhalt mit Rettungsdecke ist sichergestellt." },
+        { keywords: ["notarzt", "nef"], type: "other", tag: "Notarzt nachgefordert", reply: "Verstanden, Notarzt wird ueber Leitstelle nachgefordert." }
     ];
 
     var matchedActionReply = null;
@@ -1281,14 +1504,19 @@ function processCommand(cmd) {
                 speak("Achtung, am Hals ist kein Tourniquet moeglich! Nutze Wundtamponade und direkten Druck.", "alert");
                 return;
             }
+            recordAction(act.tag);
             if (act.type === "thorax" && hiddenThoraxFound && !hiddenThoraxTreated) { hiddenThoraxTreated = true; addLog("Thoraxwunde mit Chest Seal versorgt!", "buddy"); }
             if ((act.type === "bleed" || act.type === "tourniquet") && hiddenBleedFound && !hiddenBleedTreated) { hiddenBleedTreated = true; addLog("Entdeckte Blutung versorgt!", "buddy"); }
+            if (act.type === "advanced_airway") {
+                advancedAirwayPlaced = true;
+                if (airwayBlocked) { airwayBlocked = false; addLog("Atemwegsverlegung durch supraglottische Atemwegshilfe behoben!", "buddy"); }
+            }
             if (act.type === "airway" && airwayBlocked) { airwayBlocked = false; addLog("Atemwegsverlegung behoben!", "buddy"); }
             for (var crIdx = 0; crIdx < currentScenario.criticalAction.length; crIdx++) {
                 var crit = currentScenario.criticalAction[crIdx];
-                if ((clean.indexOf(crit) !== -1 || (act.type === "tourniquet" && crit === "tourniquet")) && !interventionDone) {
+                if ((clean.indexOf(crit) !== -1 || (act.type === "tourniquet" && crit === "tourniquet") || (act.type === "manual_pressure" && (crit === "manueller druck" || crit === "manuelle kompression"))) && !interventionDone) {
                     interventionDone = true;
-                    addLog("Kritische Basismassnahme (" + crit.toUpperCase() + ") bestaetigt!", "buddy");
+                    addLog("Kritische Basismassnahme (" + act.tag.toUpperCase() + ") bestaetigt!", "buddy");
                 }
             }
             matchedActionReply = act.reply;
@@ -1341,15 +1569,21 @@ function processCommand(cmd) {
         if (!schemaDone.x) addLog("Buddy-Hinweis: X wurde noch nicht abgeschlossen.", "alert");
         speak(airwayBlocked ? currentScenario.a : (currentScenario.a_problem ? "Mundraum ist frei, Atemweg durch deine Massnahme gesichert." : currentScenario.a), airwayBlocked ? "alert" : "app");
     } else if (hasAny(clean, ["atmung", "lunge", "abhoeren", "auskult", "check b"]) || clean === "b") {
-        if (isReanimation) speak("Keine normale Eigenatmung – Kreislaufstillstand!", "alert");
+        if (isReanimation) speak("Atemstillstand – keine normale Eigenatmung feststellbar! Der Brustkorb hebt sich nicht.", "alert");
         else if (airwayBlocked) speak("Achtung, Atemwege noch verlegt! Kaum Luftaustausch.", "alert");
         else if (hiddenThoraxActive && hiddenThoraxFound) speak("SpO2 84 Prozent, einseitig aufgehobenes Atemgeraeusch und hypersonorer Klopfschall.", "alert");
         else speak(isWorse ? currentScenario.b_worse : currentScenario.b, "app");
     } else if (hasAny(clean, ["puls", "blutdruck", "kreislauf", "haut", "check c"]) || clean === "c") {
+        recordAction("Kreislaufstatus (Puls/RR)");
         if (isReanimation) speak("Kein Puls tastbar – Kreislaufstillstand! Herzdruckmassage einleiten.", "alert");
         else speak(isWorse ? currentScenario.c_worse : currentScenario.c, "app");
-    } else if (hasAny(clean, ["bewusstsein", "pupillen", "blutzucker", "gcs", "check d"]) || clean === "d") speak(currentScenario.d, "app");
-    else if (hasAny(clean, ["temperatur", "bodycheck", "sampler", "check e"]) || clean === "e") speak(currentScenario.e, "app");
+    } else if (hasAny(clean, ["bewusstsein", "pupillen", "blutzucker", "gcs", "check d"]) || clean === "d") {
+        recordAction("Neurologie & Blutzucker");
+        speak(currentScenario.d, "app");
+    } else if (hasAny(clean, ["temperatur", "bodycheck", "sampler", "check e"]) || clean === "e") {
+        recordAction("Bodycheck & SAMPLER");
+        speak(currentScenario.e, "app");
+    }
 }
 
 function triggerHandoverMode() {
@@ -1366,31 +1600,128 @@ function evaluateHandover() {
     mode = "idle"; clearInterval(timerInterval); clearTimeout(thoraxSearchTimer);
     clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval); clearTimeout(rtwArrivalTimer);
     if (recognition) { try { recognition.stop(); } catch (e) {} }
-    var elapsed = Math.floor((Date.now() - startTime) / 1000), hits = 0, missing = [];
+
+    var elapsed = Math.floor((Date.now() - startTime) / 1000);
+    var hits = 0, missingKeywords = [];
     for (var i = 0; i < currentScenario.handoverKeywords.length; i++) {
         var kw = currentScenario.handoverKeywords[i];
         if (handoverTranscript.indexOf(kw) !== -1) hits++;
-        else missing.push(kw);
+        else missingKeywords.push(kw);
     }
-    if (hiddenBleedFound && !hasAny(handoverTranscript, ["zweite", "weitere", "blutung"])) missing.push("entdeckte Blutung");
-    if (hiddenThoraxFound && !hasAny(handoverTranscript, ["thorax", "chest", "pneumothorax", "stich", "ruecken"])) missing.push("Thoraxbefund / Chest Seal");
-    if (isReanimation && !hasAny(handoverTranscript, ["reanimation", "herzdruckmassage", "cpr", "stillstand"])) missing.push("Reanimationsbeginn / CPR");
+    if (hiddenBleedFound && !hasAny(handoverTranscript, ["zweite", "weitere", "blutung"])) missingKeywords.push("entdeckte Blutung (Uebergabe)");
+    if (hiddenThoraxFound && !hasAny(handoverTranscript, ["thorax", "chest", "pneumothorax", "stich", "ruecken"])) missingKeywords.push("Thoraxbefund / Chest Seal (Uebergabe)");
+    if (isReanimation && !hasAny(handoverTranscript, ["reanimation", "herzdruckmassage", "cpr", "stillstand"])) missingKeywords.push("Reanimationsbeginn / CPR (Uebergabe)");
 
     var score = Math.round((hits / currentScenario.handoverKeywords.length) * 100);
-    document.getElementById('ratingControls').classList.remove('hidden');
-    statusText.textContent = "Einsatz beendet. Bewerte deinen Durchlauf.";
 
-    var feedback = "Einsatz beendet nach " + elapsed + " Sekunden. ";
-    if (isReanimation && !cprStarted) feedback += "Achtung: Es wurde keine Herzdruckmassage durchgefuehrt! ";
-    else if (hiddenBleedFound && !hiddenBleedTreated) feedback += "Achtung: Entdeckte Blutung wurde nicht dauerhaft versorgt! ";
-    else if (hiddenThoraxFound && hiddenThoraxType === "open_wound" && !hiddenThoraxTreated) feedback += "Achtung: Offene Thoraxwunde wurde nicht mit Chest Seal versorgt! ";
-    else if (airwayBlocked) feedback += "Achtung: Atemwegsverlegung wurde nicht behoben! ";
-    else feedback += interventionDone ? "Kritische Basismassnahme kam rechtzeitig. " : "Kritische Basismassnahme hat gefehlt. ";
-    if (aedShockCount > 0) feedback += aedShockCount + " AED-Schock(s) abgegeben. ";
-    feedback += "Uebergabe-Score: " + score + " Prozent. ";
-    if (missing.length > 0) feedback += "Fehlende Punkte: " + missing.slice(0, 4).join(", ") + ". ";
-    feedback += "Aufloesung: " + currentScenario.debriefing;
-    speak(feedback, "app");
+    // Fehlende kritische Massnahmen sammeln
+    var criticalIssues = [];
+    if (isReanimation && !cprStarted) {
+        criticalIssues.push("Keine Herzdruckmassage durchgefuehrt!");
+    } else if (!interventionDone) {
+        criticalIssues.push("Kritische Basismassnahme (" + currentScenario.criticalAction[0].toUpperCase() + ") hat gefehlt oder kam nach 90 Sekunden!");
+    }
+    if (hiddenBleedFound && !hiddenBleedTreated) {
+        criticalIssues.push("Entdeckte versteckte Blutung (" + hiddenBleedLocation + ") wurde nicht dauerhaft versorgt!");
+    }
+    if (hiddenThoraxFound && hiddenThoraxType === "open_wound" && !hiddenThoraxTreated) {
+        criticalIssues.push("Offene Thoraxwunde (" + hiddenThoraxLocation + ") wurde nicht mit Chest Seal versorgt!");
+    }
+    if (airwayBlocked) {
+        criticalIssues.push("Atemwegsverlegung wurde nicht behoben!");
+    }
+
+    var schemaKeys = ["x", "a", "b", "c", "d", "e"];
+    var openLayers = [];
+    for (var k = 0; k < schemaKeys.length; k++) {
+        if (!schemaDone[schemaKeys[k]]) openLayers.push(schemaKeys[k].toUpperCase());
+    }
+    if (!isReanimation && openLayers.length > 0) {
+        criticalIssues.push("xABCDE-Ebenen nicht vollstaendig abgeschlossen: " + openLayers.join(", "));
+    }
+
+    // Debriefing-Karte befuellen
+    document.getElementById('debriefTime').textContent = "Zeit: " + formatSec(elapsed) + " (" + elapsed + "s)";
+    var scorePill = document.getElementById('debriefScore');
+    scorePill.textContent = "Uebergabe: " + score + "%";
+    scorePill.className = "metric-pill " + (score >= 75 ? "good" : (score >= 45 ? "mid" : "bad"));
+
+    var cleanDispatch = currentScenario.dispatch.replace(/^Einsatzmeldung:\s*/i, "");
+    document.getElementById('debriefSummaryText').innerHTML =
+        "<strong>" + currentScenario.title + ":</strong> " + cleanDispatch;
+
+    document.getElementById('debriefDiagnosisText').textContent = currentScenario.debriefing;
+
+    // Getroffene Massnahmen als gruene Chips darstellen
+    var doneContainer = document.getElementById('debriefDoneList');
+    doneContainer.innerHTML = "";
+    var doneItems = completedActions.slice();
+    var closedLayers = [];
+    for (var c = 0; c < schemaKeys.length; c++) {
+        if (schemaDone[schemaKeys[c]]) closedLayers.push(schemaKeys[c].toUpperCase());
+    }
+    if (closedLayers.length > 0) {
+        doneItems.push("Ebenen abgeschlossen: " + closedLayers.join(", "));
+    }
+    if (doneItems.length === 0) {
+        doneContainer.innerHTML = "<span style='color:#94a3b8;font-size:0.83rem;'>Keine dokumentierten Massnahmen erfasst.</span>";
+    } else {
+        for (var dIdx = 0; dIdx < doneItems.length; dIdx++) {
+            var chip = document.createElement('span');
+            chip.className = "chip-done";
+            chip.textContent = doneItems[dIdx];
+            doneContainer.appendChild(chip);
+        }
+    }
+
+    // Fehlende Massnahmen & Uebergabe-Luecken klar hervorheben
+    var missingBlock = document.getElementById('debriefMissingBlock');
+    var missingList = document.getElementById('debriefMissingList');
+    missingList.innerHTML = "";
+
+    if (criticalIssues.length === 0 && missingKeywords.length === 0) {
+        missingBlock.style.borderLeftColor = "var(--green)";
+        missingBlock.style.borderColor = "rgba(34, 197, 94, 0.4)";
+        missingBlock.style.background = "rgba(34, 197, 94, 0.08)";
+        missingBlock.querySelector('.debrief-label').style.color = "var(--green)";
+        missingBlock.querySelector('.debrief-label').textContent = "Fehlende Massnahmen & Hinweise";
+        var okLi = document.createElement('li');
+        okLi.style.color = "#bbf7d0";
+        okLi.style.fontWeight = "normal";
+        okLi.textContent = "Keine kritischen Luecken – alle Schluesselmassnahmen und Uebergabepunkte wurden erfasst.";
+        missingList.appendChild(okLi);
+    } else {
+        missingBlock.style.borderLeftColor = "var(--red)";
+        missingBlock.style.borderColor = "rgba(239, 68, 68, 0.45)";
+        missingBlock.style.background = "rgba(239, 68, 68, 0.10)";
+        missingBlock.querySelector('.debrief-label').style.color = "var(--red)";
+        missingBlock.querySelector('.debrief-label').textContent = "Fehlende Massnahmen & Hinweise";
+
+        for (var ci = 0; ci < criticalIssues.length; ci++) {
+            var li = document.createElement('li');
+            li.textContent = criticalIssues[ci];
+            missingList.appendChild(li);
+        }
+        if (missingKeywords.length > 0) {
+            var kwLi = document.createElement('li');
+            kwLi.textContent = "In der RTW-Uebergabe nicht genannt: " + missingKeywords.join(", ");
+            missingList.appendChild(kwLi);
+        }
+    }
+
+    document.getElementById('debriefCard').classList.remove('hidden');
+    document.getElementById('ratingControls').classList.remove('hidden');
+    statusText.textContent = "Einsatz beendet. Pruefe das Debriefing und bewerte deinen Durchlauf.";
+
+    // Kurze Sprachausgabe zum Abschluss
+    var spokenFeedback = "Debriefing fuer " + currentScenario.title + " nach " + elapsed + " Sekunden. ";
+    if (criticalIssues.length > 0) {
+        spokenFeedback += "Achtung: " + criticalIssues[0] + " ";
+    } else {
+        spokenFeedback += "Alle kritischen Massnahmen wurden durchgefuehrt. ";
+    }
+    spokenFeedback += "Uebergabe-Score " + score + " Prozent. " + currentScenario.debriefing;
+    speak(spokenFeedback, "app");
 }
 
 function rateScenario(isConfident) {
