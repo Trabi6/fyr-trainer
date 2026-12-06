@@ -511,7 +511,7 @@
     </header>
 
     <div class="rr-banner hidden" id="rrBanner">
-        Atemgeraeusch laeuft: <span id="rrCountdown">10</span>s
+        <span id="rrLabel">Atemgeraeusch laeuft</span>: <span id="rrCountdown">10</span>s
     </div>
 
     <div class="aed-banner hidden" id="aedBanner">
@@ -570,7 +570,7 @@
         </div>
 
         <div class="debrief-block diagnosis">
-            <span class="debrief-label">Verdachtsdiagnose & Leitlinie</span>
+            <span class="debrief-label">Verdachtsdiagnose &amp; Leitlinie</span>
             <div id="debriefDiagnosisText"></div>
         </div>
 
@@ -580,7 +580,7 @@
         </div>
 
         <div class="debrief-block missing" id="debriefMissingBlock">
-            <span class="debrief-label">Fehlende Massnahmen & Hinweise</span>
+            <span class="debrief-label">Fehlende Massnahmen &amp; Hinweise</span>
             <ul class="debrief-list" id="debriefMissingList"></ul>
         </div>
     </div>
@@ -598,16 +598,19 @@
 
     <div class="card">
         <div class="commands-hint">
-            <strong>Ansprache & Abschluss:</strong><br>
+            <strong>Ansprache &amp; Abschluss:</strong><br>
             <span class="badge">Patient ansprechen</span>
             <span class="badge">Kein Blut, keine Wunde (1-5)</span>
             <span class="badge">Kein X/A/B/C/D/E Problem | [X-E] Problem versorgt / erkannt, weiter mit [A-E]</span><br>
-            <strong>Inspektion & Akustik (B–E):</strong><br>
+            <strong>Inspektion &amp; Diagnostik (B–E):</strong><br>
             <span class="badge">Oberkoerper / Ruecken / Leiste checken (10-30s)</span>
             <span class="badge">Atemfrequenz / Pulsoximeter / Lunge</span>
-            <span class="badge">Puls / Blutdruck / Recap Zeit / BZ / Pupillenreaktion / BEFAST-Schema / Symptombeginn</span><br>
-            <strong>Massnahmen & Reanimation:</strong><br>
-            <span class="badge">Hands on Red / Manueller Druck → Tourniquet / Druckverband / Tamponade / Chest Seal</span>
+            <span class="badge">Radialispuls / Puls auszaehlen / Blutdruck / Recap Zeit</span>
+            <span class="badge">BZ / Pupillenreaktion / BEFAST-Schema / Symptombeginn</span>
+            <span class="badge">SAMPLER / Symptome / Allergien / Medikamente / Vorerkrankungen / Mahlzeit / Ereignis</span>
+            <span class="badge">Ich fuehre einen Bodycheck durch / Koerper komplett von Kopf bis Fuss untersuchen</span><br>
+            <strong>Massnahmen &amp; Reanimation:</strong><br>
+            <span class="badge">Hands on Red / Manueller Druck &rarr; Tourniquet / Druckverband / Tamponade / Chest Seal</span>
             <span class="badge">Guedel / Wendl / Larynxtubus / i-gel / Seitenlage</span>
             <span class="badge">Herzdruckmassage starten / Buddy uebernimmt HDM / Wechsel / 30 zu 2 / Beatmungsbeutel</span>
             <span class="badge">Hol einen AED / Ich klebe Pads / Kein AED / Schock abgeben</span>
@@ -626,7 +629,7 @@
         </div>
 
         <div class="guide-section">
-            <h3>1. Technik & Sprachsteuerung</h3>
+            <h3>1. Technik &amp; Sprachsteuerung</h3>
             <ul>
                 <li><strong>Browser:</strong> Nutze am besten <strong>Chrome</strong> oder <strong>Edge</strong> (Android/Desktop) und erlaube beim Start den Mikrofonzugriff.</li>
                 <li><strong>Funkdisziplin:</strong> Warte kurz, bis die App bzw. dein Buddy fertig ausgesprochen hat. Solange die Sprachausgabe laeuft, ist das Mikrofon stummgeschaltet.</li>
@@ -634,31 +637,26 @@
         </div>
 
         <div class="guide-section">
-            <h3>2. Besonderheiten im xABCDE- & Reanimations-Ablauf</h3>
+            <h3>2. Besonderheiten im xABCDE- &amp; Reanimations-Ablauf</h3>
             <ul>
-                <li><strong>Blood-Sweep (x):</strong> Taste den Patienten systematisch ab und sage 5× <em>„Kein Blut, keine Wunde“</em> (Hals, beide Arme, beide Beine). Versteckte Blutungen werden erst dadurch ausgeloest!</li>
-                <li><strong>Neurologie & Schlaganfall (D/E):</strong> Frage unter D nach dem <strong>„BEFAST-Schema“</strong> (Gleichgewicht, Sehstoerung, Gesicht, Arme, Sprache) und unter E nach dem <strong>„Symptombeginn“</strong> (Last Seen Well) fuer das Lyse-Zeitfenster.</li>
-                <li><strong>Team-Reanimation & Rollenwechsel:</strong> Sage <strong>„Herzdruckmassage starten“</strong> und wechsle im Einsatz per Sprachbefehl mit deinem Buddy: <strong>„Buddy uebernimmt Herzdruckmassage“</strong> (du uebernimmst Beatmung/Larynxtubus) oder <strong>„Wechsel“ / „Buddy uebernimmt Beatmung“</strong> (du drueckst wieder).</li>
-                <li><strong>Smarter AED:</strong>
-                    <ul>
-                        <li><em>Kein AED-Trainer dabei?</em> Sage <strong>„Hol einen AED“</strong> → nach 20–40s bringt dein Buddy den AED und dein Smartphone uebernimmt akustisch Analyse, Schockempfehlung und 2-Minuten-Timer (oder meldet, dass kein AED vor Ort ist).</li>
-                        <li><em>Eigener AED-Trainer vor dir?</em> Sage <strong>„Ich klebe Pads“</strong> oder <strong>„AED angelegt“</strong> → das Handy bleibt leise, damit sich die Geraete nicht stoeren, und startet den 2-Minuten-Zyklus.</li>
-                        <li><em>Kein AED verfuegbar?</em> Sage <strong>„Kein AED“</strong> und reanimiere durchgehend im Wechsel 30:2 bis der RTW eintrifft.</li>
-                    </ul>
-                </li>
-                <li><strong>Thorax-Check erst bei B:</strong> Die Suche nach Stich- oder Schusswunden startest du gezielt unter <strong>B</strong> (<em>„Oberkoerper und Ruecken checken“</em>, dauert 10–30 Sekunden).</li>
+                <li><strong>Blood-Sweep (x):</strong> Taste den Patienten systematisch ab und sage 5&times; <em>„Kein Blut, keine Wunde“</em> (Hals, beide Arme, beide Beine). Versteckte Blutungen werden erst dadurch ausgeloest!</li>
+                <li><strong>Reevaluation bei B (Sauerstoffgabe):</strong> Nach der Sauerstoffgabe steigt die Saettigung auf dem Pulsoximeter zeitverzoegert nach ca. 18 Sekunden an – sofern keine Atemwegsverlegung oder unversorgte Thoraxverletzung den Gasaustausch blockiert.</li>
+                <li><strong>Radialispuls &amp; Puls-Auszählen (C):</strong> Mit <em>„Radialispuls tasten“</em> pruefst du Tastbarkeit (ab ca. 80 mmHg systolisch) und Qualitaet; mit <em>„Puls auszaehlen“</em> laeuft eine 10-Sekunden-Tonmessung zum Mitzaehlen.</li>
+                <li><strong>SAMPLER &amp; Bodycheck (E):</strong> Du kannst entweder gesammelt nach <strong>„SAMPLER“</strong> fragen oder gezielt einzelne Punkte abfragen (<em>Symptome, Allergien, Medikamente, Vorerkrankungen, Letzte Mahlzeit, Ereignis</em>). Mit <strong>„Ich fuehre einen Bodycheck durch“</strong> bzw. <strong>„Ich untersuche den Koerper komplett von Kopf bis Fuß“</strong> pruefst du den Patienten systematisch.</li>
+                <li><strong>Team-Reanimation &amp; Smarter AED:</strong> Starte mit <strong>„Herzdruckmassage starten“</strong>, tausche Rollen per <strong>„Buddy uebernimmt Herzdruckmassage“</strong> / <strong>„Wechsel“</strong> und nutze <strong>„Hol einen AED“</strong> (Smartphone-AED) oder <strong>„Ich klebe Pads“</strong> (eigener AED-Trainer).</li>
             </ul>
         </div>
 
         <div class="guide-section">
             <h3>3. Beispiel-Durchlauf</h3>
             <div class="example-flow">
-                <strong>Du:</strong> „Patient ansprechen.“ → <em>Lage antwortet</em><br>
-                <strong>Du:</strong> 5× „Kein Blut, keine Wunde.“ → „Kein X-Problem, weiter mit A.“<br>
-                <strong>Du:</strong> „Mundraum und Atemweg checken.“ → „Atemweg gesichert, weiter mit B.“<br>
+                <strong>Du:</strong> „Patient ansprechen.“ &rarr; <em>Lage antwortet</em><br>
+                <strong>Du:</strong> 5&times; „Kein Blut, keine Wunde.“ &rarr; „Kein X-Problem, weiter mit A.“<br>
+                <strong>Du:</strong> „Mundraum und Atemweg checken.“ &rarr; „Atemweg gesichert, weiter mit B.“<br>
                 <strong>Du:</strong> „Oberkoerper, Ruecken und Leiste checken. Atemfrequenz. Pulsoximeter.“<br>
-                <strong>Du:</strong> „Puls, Blutdruck und Recap-Zeit. Blutzucker, Pupillenreaktion und BEFAST-Schema. Symptombeginn.“<br>
-                <strong>Du:</strong> „Uebergabe an den RTW.“ → <em>Deine Uebergabe sprechen</em> → „Uebergabe fertig.“
+                <strong>Du:</strong> „Radialispuls tasten, Blutdruck und Recap-Zeit. Blutzucker, Pupillenreaktion und BEFAST-Schema.“<br>
+                <strong>Du:</strong> „Ich fuehre einen Bodycheck durch. SAMPLER und Symptombeginn.“<br>
+                <strong>Du:</strong> „Uebergabe an den RTW.“ &rarr; <em>Deine Uebergabe sprechen</em> &rarr; „Uebergabe fertig.“
             </div>
         </div>
 
@@ -701,17 +699,20 @@ if (typeof SCENARIOS !== 'undefined') {
     }
 }
 
-var currentScenario = null, startTime = null, timerInterval = null, thoraxSearchTimer = null, speakFallbackTimer = null;
+var currentScenario = null, startTime = null, timerInterval = null, thoraxSearchTimer = null, bodycheckTimer = null, speakFallbackTimer = null;
 var interventionDone = false, isWorse = false;
 var schemaDone = { x: false, a: false, b: false, c: false, d: false, e: false };
 var completedActions = [];
 var airwayBlocked = false, advancedAirwayPlaced = false;
-var befastChecked = false, onsetChecked = false;
+var befastChecked = false, onsetChecked = false, samplerChecked = false, bodycheckDone = false, bodycheckRunning = false;
+var oxygenGiven = false, oxygenFlowLiters = 0, oxygenGivenAt = 0;
 var hiddenBleedActive = false, hiddenBleedStep = 1, bloodSweepCount = 0;
 var hiddenBleedLocation = "", hiddenBleedFound = false, hiddenBleedManualPressure = false, hiddenBleedTreated = false;
 var hiddenThoraxActive = false, hiddenThoraxType = "", hiddenThoraxLocation = "";
 var hiddenThoraxSearching = false, hiddenThoraxFound = false, hiddenThoraxTreated = false;
-var waitingForRRCount = false, expectedRR = 16, mode = "idle", handoverTranscript = "";
+var waitingForRRCount = false, expectedRR = 16;
+var waitingForHRCount = false, expectedHR = 80;
+var mode = "idle", handoverTranscript = "";
 var recognition = null, isSpeaking = false, audioCtx = null;
 var buddyVoice = null, moderatorVoice = null;
 
@@ -727,6 +728,197 @@ function recordAction(label) {
     if (completedActions.indexOf(label) === -1) {
         completedActions.push(label);
     }
+}
+
+function stripGcsFromText(text) {
+    if (!text) return "";
+    return text
+        .replace(/,?\s*\b(?:glasgow\s+coma\s+scale|gcs)\b\s*[:=]?\s*\d+(?:\s*\([^)]*\))?/gi, "")
+        .replace(/\b(?:glasgow\s+coma\s+scale|gcs)\b\s*[:=]?\s*\d+(?:\s*\([^)]*\))?\s*,?\s*/gi, "")
+        .replace(/\s+,/g, ",")
+        .replace(/,\s*\./g, ".")
+        .replace(/\s{2,}/g, " ")
+        .trim();
+}
+
+function parseCirculationMetrics() {
+    var src = isWorse
+        ? (currentScenario.c_worse || currentScenario.c || "")
+        : (currentScenario.c || "");
+    var hrMatch = src.match(/(?:puls|herzfrequenz|hf)\s*[:=]?\s*(?:ca\.?\s*)?(\d{2,3})/i);
+    if (!hrMatch) hrMatch = src.match(/(\d{2,3})\s*(?:\/min|schlaege|bpm)/i);
+    var bpMatch = src.match(/(?:blutdruck|rr)\s*[:=]?\s*(?:ca\.?\s*)?(\d{2,3})\s*(?:\/|zu)\s*(\d{2,3})/i);
+    if (!bpMatch) bpMatch = src.match(/(\d{2,3})\s*\/\s*(\d{2,3})\s*(?:mmhg)?/i);
+
+    return {
+        hr: hrMatch ? parseInt(hrMatch[1], 10) : (isWorse ? 124 : 88),
+        sys: bpMatch ? parseInt(bpMatch[1], 10) : (isWorse ? 85 : 125),
+        dia: bpMatch ? parseInt(bpMatch[2], 10) : (isWorse ? 50 : 80),
+        raw: src
+    };
+}
+
+function getRadialPulseAssessment() {
+    if (isReanimation) {
+        return {
+            text: "Kein Radialispuls und kein Karotispuls tastbar – Kreislaufstillstand! Sofort Herzdruckmassage einleiten!",
+            alert: true,
+            palpable: false,
+            hr: 0
+        };
+    }
+    var m = parseCirculationMetrics();
+    var low = m.raw.toLowerCase();
+    var isArrhythmic = low.indexOf("arrhythm") !== -1 || low.indexOf("unregelmaessig") !== -1 || low.indexOf("stolper") !== -1;
+
+    if (m.sys < 80 || low.indexOf("nicht tastbar") !== -1 || low.indexOf("kein radialispuls") !== -1) {
+        return {
+            text: "Radialispuls ist nicht mehr tastbar – Hinweis auf kritische Zentralisation mit systolischem Blutdruck unter 80 mmHg! Pruefe den Karotispuls.",
+            alert: true,
+            palpable: false,
+            hr: m.hr
+        };
+    }
+
+    var quality = (m.sys < 100 || m.hr > 115 || low.indexOf("schwach") !== -1 || low.indexOf("fadenfoermig") !== -1)
+        ? "schwach und fadenfoermig"
+        : "kraeftig und gut fuellbar";
+    var rhythm = isArrhythmic ? "unregelmaessig" : "regelmaessig";
+    var speedDesc = m.hr > 100 ? "deutlich beschleunigt" : (m.hr < 55 ? "verlangsamt" : "normofrequent");
+
+    return {
+        text: "Radialispuls ist beidseits tastbar, " + quality + ", " + rhythm + " und " + speedDesc + ".",
+        alert: (m.sys < 100 || m.hr > 120 || m.hr < 50),
+        palpable: true,
+        hr: m.hr
+    };
+}
+
+function extractSamplerPart(aspect) {
+    if (currentScenario.sampler && currentScenario.sampler[aspect]) {
+        return currentScenario.sampler[aspect];
+    }
+    var eText = currentScenario.e || "";
+    var sentences = eText.split(/(?<=[.!?])\s+/);
+
+    var patterns = {
+        symptome: /(symptom|schmerz|beschwerd|klagt|uebel|schwindel|atemnot|druck|ausstrahl|kribbel|taub)/i,
+        allergien: /(allergi|unvertraeglich|heusch|penicillin|wespe|biene|nuss)/i,
+        medikamente: /(medikament|nimmt|einnahme|tablett|spray|insulin|ass|marcumar|blutverduenn|ramipril|metformin|salbutamol|dauermedikation)/i,
+        vorerkrankungen: /(vorerkrank|bekannt|diabetes|hypertonie|bluthochdruck|khk|asthma|copd|epilepsie|herzinfarkt|schlaganfall|gesund)/i,
+        mahlzeit: /(mahlzeit|gegessen|getrunken|nuechtern|fruehstueck|mittag|abendessen|essen|trinken)/i,
+        ereignis: /(ereignis|passiert|begann|begonnen|ploetzlich|beim|waehrend|ausloeser|sturz|unfall|belastung)/i,
+        risikofaktoren: /(risiko|raucher|raucht|alkohol|uebergewicht|stress|familiaer)/i
+    };
+
+    var rx = patterns[aspect];
+    if (rx) {
+        var matched = [];
+        for (var i = 0; i < sentences.length; i++) {
+            if (rx.test(sentences[i])) matched.push(sentences[i].trim());
+        }
+        if (matched.length > 0) return matched.join(" ");
+    }
+
+    var fallbacks = {
+        symptome: currentScenario.dispatch.replace(/^Einsatzmeldung:\s*/i, ""),
+        allergien: "Keine Allergien oder Unvertraeglichkeiten bekannt.",
+        medikamente: "Keine regelmaessige Dauermedikation bekannt.",
+        vorerkrankungen: "Keine relevanten Vorerkrankungen bekannt.",
+        mahlzeit: "Letzte Mahlzeit vor rund zwei Stunden, unauffaellig.",
+        ereignis: "Akutes Auftreten der Beschwerden kurz vor dem Notruf.",
+        risikofaktoren: "Keine weiteren akuten Risikofaktoren bekannt."
+    };
+    return fallbacks[aspect] || eText;
+}
+
+function getBodycheckResponse() {
+    if (currentScenario.bodycheck) return currentScenario.bodycheck;
+    var eText = currentScenario.e || "";
+    var sentences = eText.split(/(?<=[.!?])\s+/);
+    var traumaHints = /(prell|haematom|bluterguss|schwellung|fehlstellung|fraktur|bruch|wunde|schuerf|verletz|druckschmerz|becken|wirbel|hws|schaedel|abdomen|bauch|haut|exanthem|quaddel|temperatur|fieber|kaltschweiss|blass)/i;
+    var found = [];
+    for (var i = 0; i < sentences.length; i++) {
+        if (traumaHints.test(sentences[i])) found.push(sentences[i].trim());
+    }
+    if (found.length > 0) {
+        return "Bodycheck von Kopf bis Fuß abgeschlossen: Schaedel, HWS und Becken stabil. Folgende Auffaelligkeiten: " + found.join(" ");
+    }
+    return "Bodycheck von Kopf bis Fuß ohne weitere Auffaelligkeiten: Schaedel und Gesicht unauffaellig, HWS ohne Druckschmerz, Thorax und Abdomen weich, Becken stabil, alle vier Extremitaeten frei beweglich ohne Fehlstellungen oder Prellmarken.";
+}
+
+function parseBaselineSpo2() {
+    var src = isWorse
+        ? (currentScenario.spo2_worse || currentScenario.b_worse || currentScenario.spo2_only || currentScenario.b || "")
+        : (currentScenario.spo2_only || currentScenario.b || "");
+    var m = src.match(/(?:spo2|saettigung|sättigung|sauerstoffsaettigung|sauerstoffsättigung)[^0-9]{0,18}(\d{2,3})\s*(?:%|prozent)/i);
+    if (!m) m = src.match(/(\d{2,3})\s*(?:%|prozent)/i);
+    return m ? parseInt(m[1], 10) : null;
+}
+
+function getReevaluatedSpo2Response() {
+    var baseText = isWorse ? (currentScenario.spo2_worse || currentScenario.b_worse) : (currentScenario.spo2_only || currentScenario.b);
+    if (!oxygenGiven) return { text: baseText, alert: false };
+
+    if (airwayBlocked) {
+        return {
+            text: "Trotz Sauerstoffgabe bleibt die Saettigung kritisch niedrig – die verlegten Atemwege verhindern einen ausreichenden Gasaustausch!",
+            alert: true
+        };
+    }
+    if (hiddenThoraxActive && hiddenThoraxFound && !hiddenThoraxTreated) {
+        return {
+            text: "Pulsoximeter zeigt weiterhin kritische 85 Prozent bei Tachykardie – die unversorgte Thoraxverletzung behindert die Belueftung!",
+            alert: true
+        };
+    }
+
+    var secSinceO2 = Math.floor((Date.now() - oxygenGivenAt) / 1000);
+    var baseSpo2 = parseBaselineSpo2();
+
+    if (secSinceO2 < 18) {
+        if (baseSpo2 !== null) {
+            var earlyVal = Math.min(99, baseSpo2 + 1);
+            return {
+                text: "Pulsoximeter zeigt aktuell " + earlyVal + " Prozent mit steigender Tendenz – die Sauerstoffgabe wirkt gerade an.",
+                alert: false
+            };
+        }
+        return {
+            text: "Die Saettigung beginnt unter Sauerstoffgabe langsam zu steigen, stabilisiert sich in wenigen Sekunden.",
+            alert: false
+        };
+    }
+
+    var isCopd = ((currentScenario.id || "") + " " + (currentScenario.title || "")).toLowerCase().indexOf("copd") !== -1;
+    var isHighFlow = oxygenFlowLiters === 0 || oxygenFlowLiters >= 10;
+
+    if (baseSpo2 !== null) {
+        if (baseSpo2 >= 96) {
+            return {
+                text: "Pulsoximeter zeigt unter Sauerstoffgabe stabile " + Math.min(99, baseSpo2 + 1) + " Prozent.",
+                alert: false
+            };
+        }
+        var targetSpo2;
+        if (isCopd) {
+            targetSpo2 = Math.min(92, Math.max(baseSpo2 + 4, 90));
+        } else if (isHighFlow) {
+            targetSpo2 = Math.min(98, Math.max(baseSpo2 + 7, 96));
+        } else {
+            targetSpo2 = Math.min(96, baseSpo2 + 4);
+        }
+        var flowInfo = oxygenFlowLiters > 0 ? (oxygenFlowLiters + " Litern ") : "";
+        return {
+            text: "Reevaluation erfolgreich: Unter " + flowInfo + "Sauerstoff ist die Saettigung auf " + targetSpo2 + " Prozent angestiegen.",
+            alert: false
+        };
+    }
+
+    return {
+        text: "Reevaluation: Unter Sauerstoffgabe hat sich die Saettigung deutlich auf 97 Prozent verbessert.",
+        alert: false
+    };
 }
 
 function scheduleRtwArrival() {
@@ -789,6 +981,8 @@ function normalizeText(str) {
     clean = clean.replace(/\b(a\s+e\s+d|a\s+ed|ae\s+d|hd|ad|ard)\b/g, "aed");
     clean = clean.replace(/\b(larynx|larinx|larings)\s+(tubus|tube)\b/g, "larynxtubus");
     clean = clean.replace(/\b(be\s+fast|b\s+fast|befasst|bi\s+fast|b\s+e\s+f\s+a\s+s\s+t)\b/g, "befast");
+    clean = clean.replace(/\b(sample|sampler\s+schema|sammler)\b/g, "sampler");
+    clean = clean.replace(/\b(body\s+check|ganzkoerpercheck|ganzkoerper\s+check|ganzkoerperuntersuchung)\b/g, "bodycheck");
     return clean;
 }
 
@@ -992,7 +1186,9 @@ function deliverAedShock() {
 function playBreathingAudio(rrPerMin, soundType) {
     try { window.speechSynthesis.cancel(); } catch (e) {}
     var banner = document.getElementById('rrBanner');
+    var labelEl = document.getElementById('rrLabel');
     var countdownEl = document.getElementById('rrCountdown');
+    if (labelEl) labelEl.textContent = "Atemgeraeusch laeuft";
     banner.classList.remove('hidden');
     var secLeft = 10;
     countdownEl.textContent = secLeft;
@@ -1046,6 +1242,52 @@ function playBreathingAudio(rrPerMin, soundType) {
     }
 }
 
+function playPulseAudio(hrPerMin) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    var banner = document.getElementById('rrBanner');
+    var labelEl = document.getElementById('rrLabel');
+    var countdownEl = document.getElementById('rrCountdown');
+    if (labelEl) labelEl.textContent = "Radialispuls-Messung laeuft";
+    banner.classList.remove('hidden');
+    var secLeft = 10;
+    countdownEl.textContent = secLeft;
+    var cdInterval = setInterval(function() {
+        secLeft--;
+        if (secLeft > 0) countdownEl.textContent = secLeft;
+        else { clearInterval(cdInterval); banner.classList.add('hidden'); }
+    }, 1000);
+
+    try {
+        unlockAudioContext();
+        var duration = 10.0, now = audioCtx.currentTime;
+        var intervalSec = 60 / hrPerMin;
+        for (var t = 0.1; t < duration; t += intervalSec) {
+            var osc = audioCtx.createOscillator();
+            var gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(165, now + t);
+            osc.frequency.exponentialRampToValueAtTime(68, now + t + 0.09);
+            gain.gain.setValueAtTime(0.001, now + t);
+            gain.gain.linearRampToValueAtTime(0.45, now + t + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + t + 0.11);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + t);
+            osc.stop(now + t + 0.12);
+        }
+        isSpeaking = true;
+        statusText.textContent = "10-Sekunden-Pulsmessung laeuft... Zaehle mit!";
+        setTimeout(function() {
+            isSpeaking = false; waitingForHRCount = true; banner.classList.add('hidden');
+            statusText.textContent = "Pulsmessung beendet - nenne Pulsfrequenz!";
+            speak("10 Sekunden sind um. Wie hoch ist die Pulsfrequenz pro Minute?", "app");
+        }, 10200);
+    } catch (e) {
+        isSpeaking = false; banner.classList.add('hidden');
+        speak("Audio nicht verfuegbar. Pulsfrequenz betraegt " + hrPerMin + " pro Minute.", "app");
+    }
+}
+
 function initSpeechRecognition() {
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { statusText.textContent = "Browser unterstuetzt keine Spracherkennung."; return false; }
@@ -1055,7 +1297,9 @@ function initSpeechRecognition() {
     recognition.interimResults = false;
     recognition.onstart = function() {
         micDot.classList.add('active');
-        if (!waitingForRRCount) statusText.textContent = mode === "handover" ? "Hoere Uebergabe an den RTW zu... (Sag Uebergabe fertig)" : "Mikrofon aktiv - Buddy hoert zu.";
+        if (!waitingForRRCount && !waitingForHRCount) {
+            statusText.textContent = mode === "handover" ? "Hoere Uebergabe an den RTW zu... (Sag Uebergabe fertig)" : "Mikrofon aktiv - Buddy hoert zu.";
+        }
     };
     recognition.onend = function() {
         micDot.classList.remove('active');
@@ -1079,7 +1323,7 @@ function startScenario() {
         toggleGuide(false);
         loadVoices();
         resetAedState();
-        clearTimeout(thoraxSearchTimer); clearTimeout(speakFallbackTimer);
+        clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer); clearTimeout(speakFallbackTimer);
 
         var pool = [];
         for (var i = 0; i < SCENARIOS.length; i++) {
@@ -1087,10 +1331,12 @@ function startScenario() {
             for (var j = 0; j < w; j++) pool.push(SCENARIOS[i]);
         }
         currentScenario = pool[Math.floor(Math.random() * pool.length)] || SCENARIOS[0];
-        interventionDone = false; isWorse = false; waitingForRRCount = false;
+        interventionDone = false; isWorse = false; waitingForRRCount = false; waitingForHRCount = false;
         isReanimation = !!currentScenario.reanimation;
         cprStarted = false; ventilationStarted = false; cprPerformer = "none";
-        befastChecked = false; onsetChecked = false;
+        befastChecked = false; onsetChecked = false; samplerChecked = false;
+        bodycheckDone = false; bodycheckRunning = false;
+        oxygenGiven = false; oxygenFlowLiters = 0; oxygenGivenAt = 0;
         completedActions = [];
 
         schemaDone = { x: false, a: false, b: false, c: false, d: false, e: false };
@@ -1169,16 +1415,17 @@ function detectClosedLayer(clean) {
     var normLetter = " " + clean + " ";
     normLetter = normLetter
         .replace(/\b(ex|ix)\b/g, " x ")
+        .replace(/\bxproblem\b/g, " x problem ")
         .replace(/\b(ah|ab|haar|art|er)\b(?=\s*(problem|versorgt|erkannt|kritisch|unauffaellig|kontrolliert|fertig|abgeschlossen|weiter))/g, " a ")
-        .replace(/\babproblem\b/g, " a problem ")
+        .replace(/\b(a|ab|ah)problem\b/g, " a problem ")
         .replace(/\b(be|bee)\b/g, " b ")
-        .replace(/\bbproblem\b/g, " b problem ")
+        .replace(/\b(b|be|bee)problem\b/g, " b problem ")
         .replace(/\b(ze|ce|see)\b/g, " c ")
-        .replace(/\bcproblem\b/g, " c problem ")
+        .replace(/\b(c|ce|ze|see)problem\b/g, " c problem ")
         .replace(/\b(de|dee)\b/g, " d ")
-        .replace(/\bdproblem\b/g, " d problem ")
+        .replace(/\b(d|de|dee)problem\b/g, " d problem ")
         .replace(/\b(eh|ee)\b/g, " e ")
-        .replace(/\beproblem\b/g, " e problem ");
+        .replace(/\b(e|eh|ee)problem\b/g, " e problem ");
 
     var layers = [
         { key: "x", names: ["x", "blutung", "blutungsproblem"] },
@@ -1200,7 +1447,7 @@ function detectClosedLayer(clean) {
         var layer = layers[i];
         for (var n = 0; n < layer.names.length; n++) {
             var name = layer.names[n];
-            var reKein = new RegExp("\\bkein[e]?\\s+" + name + "\\b");
+            var reKein = new RegExp("\\bkein[e]?\\s+" + name + "(?:\\s+problem)?\\b");
             if (reKein.test(normLetter)) return layer.key;
 
             var reName = new RegExp("\\b" + name + "\\b");
@@ -1236,6 +1483,18 @@ function processCommand(cmd) {
             recordAction("Atemfrequenz gezaehlt (" + uRR + "/min)");
             if (Math.abs(uRR - expectedRR) <= 3) speak("Verstanden, Atemfrequenz " + uRR + " pro Minute korrekt.", "buddy");
             else speak("Du hast " + uRR + " gezaehlt, tatsaechlich sind es " + expectedRR + " pro Minute.", "alert");
+            return;
+        }
+    }
+
+    if (waitingForHRCount) {
+        var hm = clean.match(/(\d+)/);
+        if (hm) {
+            waitingForHRCount = false;
+            var uHR = parseInt(hm[1], 10);
+            recordAction("Pulsfrequenz gezaehlt (" + uHR + "/min)");
+            if (Math.abs(uHR - expectedHR) <= 4) speak("Verstanden, Pulsfrequenz " + uHR + " pro Minute korrekt.", "buddy");
+            else speak("Du hast " + uHR + " gezaehlt, tatsaechlich sind es " + expectedHR + " pro Minute.", "alert");
             return;
         }
     }
@@ -1404,7 +1663,7 @@ function processCommand(cmd) {
         speak("Der Patient hat leider kein eigenes Notfallset und keinen Autoinjektor dabei.", "app");
         return;
     }
-    if (hasAny(clean, ["atemfrequenz", "atemzuege", "auszaehlen"])) {
+    if (hasAny(clean, ["atemfrequenz", "atemzuege"]) || (clean.indexOf("auszaehlen") !== -1 && clean.indexOf("puls") === -1)) {
         if (isReanimation) {
             speak("Atemstillstand – keine normale Eigenatmung feststellbar! Der Brustkorb hebt sich nicht. Sofort mit der Herzdruckmassage beginnen!", "alert");
             return;
@@ -1416,6 +1675,28 @@ function processCommand(cmd) {
         playBreathingAudio(expectedRR, currentScenario.breathSoundType || "normal");
         return;
     }
+
+    // Radialispuls & Puls-Auszählen (Ebene C)
+    if (hasAny(clean, ["puls auszaehlen", "puls zaehlen", "pulsfrequenz auszaehlen", "pulsfrequenz zaehlen", "radialispuls auszaehlen", "radialispuls zaehlen"])) {
+        var radialEvalCount = getRadialPulseAssessment();
+        if (!radialEvalCount.palpable) {
+            recordAction("Radialispuls geprueft (nicht tastbar)");
+            speak(radialEvalCount.text, "alert");
+            return;
+        }
+        expectedHR = radialEvalCount.hr;
+        addLog("Starte 10-Sekunden-Pulsmessung (Soll: " + expectedHR + "/min)...", "buddy");
+        playPulseAudio(expectedHR);
+        return;
+    }
+
+    if (hasAny(clean, ["radialispuls", "radialis", "handgelenk puls", "puls tasten", "puls fuehlen", "pulsqualitaet", "puls qualitaet"])) {
+        var radialEval = getRadialPulseAssessment();
+        recordAction(radialEval.palpable ? "Radialispuls getastet" : "Radialispuls nicht tastbar");
+        speak(radialEval.text, radialEval.alert ? "alert" : "app");
+        return;
+    }
+
     if (hasAny(clean, ["recap", "rekap", "rekapillarisierung"])) {
         recordAction("Recap-Zeit geprueft");
         if (isReanimation) { speak("Kein Kreislauf vorhanden – Reanimation laeuft.", "alert"); return; }
@@ -1425,6 +1706,23 @@ function processCommand(cmd) {
     if (hasAny(clean, ["pupillenreaktion", "pupillen lichtreaktion", "pupillen leuchten", "pupillencheck", "pupillen pruefen", "pupillen untersuchen", "pupillenreaktion pruefen"])) {
         recordAction("Pupillenreaktion geprueft");
         speak(currentScenario.pupil_reaction || "Pupillen beidseits isokor und mittelweit mit prompter Lichtreaktion.", "app");
+        return;
+    }
+
+    // Gezielte Blutzuckermessung (ohne GCS-Ausgabe)
+    if (hasAny(clean, ["blutzucker", "glukose", "glucose", "zucker"]) || /\bbz\b/.test(clean)) {
+        recordAction("Blutzucker gemessen");
+        if (currentScenario.bz) {
+            speak("Blutzucker betraegt " + currentScenario.bz + ".", "app");
+            return;
+        }
+        var dStr = currentScenario.d || "";
+        var bzMatch = dStr.match(/(?:blutzucker|bz|glukose|glucose)\s*[:=]?\s*(\d+(?:[.,]\d+)?\s*(?:mg\/dl|mmol\/l)?)/i);
+        if (bzMatch) {
+            speak("Blutzucker betraegt " + bzMatch[1].trim() + ".", "app");
+        } else {
+            speak("Blutzucker im Normbereich bei 104 mg/dl.", "app");
+        }
         return;
     }
 
@@ -1466,6 +1764,61 @@ function processCommand(cmd) {
         } else {
             speak("Die Beschwerden haben akut vor etwa 20 Minuten begonnen, vorher war der Patient beschwerdefrei.", "app");
         }
+        return;
+    }
+
+    // Hybrid-SAMPLER: Gesamtabfrage vs. Einzelabfragen (E)
+    if (hasAny(clean, ["sampler", "anamnese", "vorgeschichte"])) {
+        samplerChecked = true;
+        recordAction("SAMPLER-Anamnese erhoben");
+        speak("SAMPLER-Anamnese: " + currentScenario.e, "app");
+        return;
+    }
+
+    var samplerSingleMap = [
+        { aspect: "allergien", keys: ["allergie", "allergien", "unvertraeglichkeit", "unvertraeglichkeiten"] },
+        { aspect: "medikamente", keys: ["medikament", "medikamente", "tabletten", "dauermedikation", "nehmen sie ein", "nimmt er", "nimmt sie"] },
+        { aspect: "vorerkrankungen", keys: ["vorerkrankung", "vorerkrankungen", "krankheiten", "vorbelastung"] },
+        { aspect: "mahlzeit", keys: ["mahlzeit", "gegessen", "getrunken", "nuechtern", "letzte essen", "letztes essen"] },
+        { aspect: "ereignis", keys: ["ereignis", "was ist passiert", "wie ist es passiert", "ausloeser"] },
+        { aspect: "risikofaktoren", keys: ["risikofaktor", "risikofaktoren", "rauchen", "raucher"] },
+        { aspect: "symptome", keys: ["symptome", "beschwerden", "was tut weh", "wo tut es weh"] }
+    ];
+    for (var sMapIdx = 0; sMapIdx < samplerSingleMap.length; sMapIdx++) {
+        if (hasAny(clean, samplerSingleMap[sMapIdx].keys)) {
+            samplerChecked = true;
+            var asp = samplerSingleMap[sMapIdx].aspect;
+            recordAction("SAMPLER (" + asp.charAt(0).toUpperCase() + asp.slice(1) + ")");
+            speak(extractSamplerPart(asp), "app");
+            return;
+        }
+    }
+
+    // Vollständiger Bodycheck von Kopf bis Fuß (E)
+    var bodycheckPhrases = [
+        "bodycheck", "kopf bis fuss", "ganzkoerper", "koerperliche untersuchung", "dcap",
+        "koerper komplett", "komplett untersuchen", "komplett checken", "komplett abchecken"
+    ];
+    if (hasAny(clean, bodycheckPhrases)) {
+        if (bodycheckRunning) {
+            speak("Der Bodycheck von Kopf bis Fuß laeuft noch, einen Moment...", "buddy");
+            return;
+        }
+        if (bodycheckDone) {
+            speak(getBodycheckResponse(), "app");
+            return;
+        }
+        bodycheckRunning = true;
+        recordAction("Bodycheck (Kopf bis Fuß)");
+        addLog("Vollstaendiger Bodycheck (Schaedel, HWS, Thorax/Abdomen, Becken, Extremitaeten) laeuft (12s)...", "buddy");
+        speak("Verstanden, fuehre vollstaendigen Bodycheck von Kopf bis Fuß durch...", "buddy");
+        clearTimeout(bodycheckTimer);
+        bodycheckTimer = setTimeout(function() {
+            bodycheckRunning = false;
+            bodycheckDone = true;
+            if (mode !== "active") return;
+            speak(getBodycheckResponse(), "app");
+        }, 12000);
         return;
     }
 
@@ -1528,20 +1881,34 @@ function processCommand(cmd) {
     if (hasAny(clean, ["pulsoxi", "saettigung", "spo2", "fingerclip", "sauerstoffwert"])) {
         recordAction("Pulsoximetrie (SpO2)");
         if (isReanimation) { speak("Unter Reanimation keine zuverlaessige Pulsoximetrie ableitbar.", "app"); return; }
-        if (hiddenThoraxActive && hiddenThoraxFound) { speak("Pulsoximeter zeigt kritische 84 Prozent bei einer Herzfrequenz von 136 pro Minute.", "alert"); return; }
-        speak(isWorse ? (currentScenario.spo2_worse || currentScenario.b_worse) : (currentScenario.spo2_only || currentScenario.b), "app");
+        if (hiddenThoraxActive && hiddenThoraxFound && !hiddenThoraxTreated) {
+            speak(oxygenGiven
+                ? "Pulsoximeter zeigt trotz Sauerstoffgabe weiterhin kritische 85 Prozent bei einer Herzfrequenz von 136 pro Minute!"
+                : "Pulsoximeter zeigt kritische 84 Prozent bei einer Herzfrequenz von 136 pro Minute.", "alert");
+            return;
+        }
+        var spo2Eval = getReevaluatedSpo2Response();
+        speak(spo2Eval.text, spo2Eval.alert ? "alert" : "app");
         return;
     }
 
     if (hasAny(clean, ["sauerstoff", "o2"]) && clean.indexOf("wert") === -1 && clean.indexOf("saettigung") === -1) {
         var lM = clean.match(/(\d+)/);
-        recordAction(lM ? ("Sauerstoff (" + lM[1] + " L/min)") : "Sauerstoffgabe");
+        var flow = lM ? parseInt(lM[1], 10) : 0;
+        if (!oxygenGiven) {
+            oxygenGiven = true;
+            oxygenGivenAt = Date.now();
+        }
+        if (flow > 0) oxygenFlowLiters = flow;
+        recordAction(flow > 0 ? ("Sauerstoff (" + flow + " L/min)") : "Sauerstoffgabe");
         for (var cIdx = 0; cIdx < currentScenario.criticalAction.length; cIdx++) {
             if (currentScenario.criticalAction[cIdx] === "sauerstoff" && !interventionDone) {
                 interventionDone = true; addLog("Kritische Basismassnahme (SAUERSTOFF) bestaetigt!", "buddy");
             }
         }
-        speak(lM ? ("Verstanden, " + lM[1] + " Liter Sauerstoff werden verabreicht.") : "Verstanden, Sauerstoff wird verabreicht.", "buddy");
+        speak(flow > 0
+            ? ("Verstanden, " + flow + " Liter Sauerstoff werden verabreicht. Reevaluiere das Pulsoximeter in etwa 20 Sekunden.")
+            : "Verstanden, Sauerstoff wird verabreicht. Reevaluiere das Pulsoximeter in etwa 20 Sekunden.", "buddy");
         return;
     }
 
@@ -1615,6 +1982,10 @@ function processCommand(cmd) {
             speak("Stopp, die offene Thoraxwunde zieht noch Luft! Versorge sie zuerst.", "alert");
             return;
         }
+        if (closedKey === "e" && bodycheckRunning) {
+            speak("Warte kurz, der Bodycheck von Kopf bis Fuß laeuft noch!", "alert");
+            return;
+        }
 
         schemaDone[closedKey] = true;
         updateSchemaPills();
@@ -1644,33 +2015,59 @@ function processCommand(cmd) {
     } else if (hasAny(clean, ["atmung", "lunge", "abhoeren", "auskult", "check b"]) || clean === "b") {
         if (isReanimation) speak("Atemstillstand – keine normale Eigenatmung feststellbar! Der Brustkorb hebt sich nicht.", "alert");
         else if (airwayBlocked) speak("Achtung, Atemwege noch verlegt! Kaum Luftaustausch.", "alert");
-        else if (hiddenThoraxActive && hiddenThoraxFound) speak("SpO2 84 Prozent, einseitig aufgehobenes Atemgeraeusch und hypersonorer Klopfschall.", "alert");
-        else speak(isWorse ? currentScenario.b_worse : currentScenario.b, "app");
+        else if (hiddenThoraxActive && hiddenThoraxFound && !hiddenThoraxTreated) speak("SpO2 84 Prozent, einseitig aufgehobenes Atemgeraeusch und hypersonorer Klopfschall.", "alert");
+        else if (oxygenGiven) {
+            var bSpo2Eval = getReevaluatedSpo2Response();
+            speak(bSpo2Eval.text, bSpo2Eval.alert ? "alert" : "app");
+        } else speak(isWorse ? currentScenario.b_worse : currentScenario.b, "app");
     } else if (hasAny(clean, ["puls", "blutdruck", "kreislauf", "haut", "check c"]) || clean === "c") {
         recordAction("Kreislaufstatus (Puls/RR)");
         if (isReanimation) speak("Kein Puls tastbar – Kreislaufstillstand! Herzdruckmassage einleiten.", "alert");
         else speak(isWorse ? currentScenario.c_worse : currentScenario.c, "app");
-    } else if (hasAny(clean, ["bewusstsein", "pupillen", "blutzucker", "gcs", "check d"]) || clean === "d") {
-        recordAction("Neurologie & Blutzucker");
-        speak(currentScenario.d, "app");
-    } else if (hasAny(clean, ["temperatur", "bodycheck", "sampler", "check e"]) || clean === "e") {
-        recordAction("Bodycheck & SAMPLER");
+    } else if (hasAny(clean, ["bewusstsein", "pupillen", "check d"]) || clean === "d") {
+        recordAction("Neurologie");
+        speak(stripGcsFromText(currentScenario.d), "app");
+    } else if (hasAny(clean, ["temperatur", "check e"]) || clean === "e") {
+        samplerChecked = true;
+        recordAction("Erhebung Ebene E");
         speak(currentScenario.e, "app");
     }
 }
 
 function triggerHandoverMode() {
     if (mode !== "active") return;
-    clearTimeout(thoraxSearchTimer); clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval);
+    clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer); clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval);
     clearTimeout(rtwArrivalTimer);
     hiddenThoraxSearching = false;
+    bodycheckRunning = false;
     mode = "handover"; handoverTranscript = "";
     statusText.textContent = "Uebergabe an den RTW aktiv. Sage am Ende Uebergabe fertig.";
     speak("Der Rettungswagen ist eingetroffen. Bitte gib deine Uebergabe an den RTW durch und sage am Ende: Uebergabe fertig.", "app");
 }
 
+function matchesHandoverKeyword(transcript, kw) {
+    var normKw = normalizeText(kw);
+    if (transcript.indexOf(normKw) !== -1) return true;
+
+    var keywordSynonyms = {
+        "akutes koronarsyndrom": ["herzinfarkt", "myokardinfarkt", "infarkt", "acs", "stemi", "nstemi"],
+        "acs": ["herzinfarkt", "myokardinfarkt", "infarkt", "akutes koronarsyndrom", "stemi", "nstemi"],
+        "herzinfarkt": ["akutes koronarsyndrom", "myokardinfarkt", "infarkt", "acs"],
+        "schlaganfall": ["apoplex", "insult", "hirninfarkt", "stroke"],
+        "apoplex": ["schlaganfall", "insult", "hirninfarkt"],
+        "hypoglykaemie": ["unterzucker", "unterzuckerung", "niedriger blutzucker"],
+        "spannungspneumothorax": ["pneumothorax", "pneu", "kollabierte lunge"],
+        "pneumothorax": ["spannungspneumothorax", "pneu", "kollabierte lunge"],
+        "anaphylaxie": ["allergischer schock", "allergische reaktion", "anaphylaktischer schock"]
+    };
+
+    var syns = keywordSynonyms[normKw];
+    if (syns && hasAny(transcript, syns)) return true;
+    return false;
+}
+
 function evaluateHandover() {
-    mode = "idle"; clearInterval(timerInterval); clearTimeout(thoraxSearchTimer);
+    mode = "idle"; clearInterval(timerInterval); clearTimeout(thoraxSearchTimer); clearTimeout(bodycheckTimer);
     clearTimeout(aedFetchTimer); clearInterval(aedCycleInterval); clearTimeout(rtwArrivalTimer);
     if (recognition) { try { recognition.stop(); } catch (e) {} }
 
@@ -1678,7 +2075,7 @@ function evaluateHandover() {
     var hits = 0, missingKeywords = [];
     for (var i = 0; i < currentScenario.handoverKeywords.length; i++) {
         var kw = currentScenario.handoverKeywords[i];
-        if (handoverTranscript.indexOf(kw) !== -1) hits++;
+        if (matchesHandoverKeyword(handoverTranscript, kw)) hits++;
         else missingKeywords.push(kw);
     }
     if (hiddenBleedFound && !hasAny(handoverTranscript, ["zweite", "weitere", "blutung"])) missingKeywords.push("entdeckte Blutung (Uebergabe)");
